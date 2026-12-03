@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>向量的兩個方向</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 給資源班學生的課堂教具，清楚、溫和、一步一步來
+   IDEA: 方格紙上的作圖練習，老師在黑板旁邊一步步加箭頭
+   PICTURE: 大張圖形＋「共同起點 O」比較區，箭頭真的搬過去疊在一起
+   COLOUR and TYPE: 白色方格紙、深藍墨水、每組平行邊一個顏色；Noto Sans TC
+   LAYOUT: 標題 → 分頁 → 圖（大）＋步驟說明卡；窄螢幕上下排 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1726);--ink:light-dark(#14213d,#e8eefc);--mut:light-dark(#5b6b85,#9fb0cc);--grid:light-dark(#e6eef8,#18263c);--card:light-dark(#f2f6fc,#14223a);--line:light-dark(#d4deec,#2a3b57);--red:#e0393e;--soft:light-dark(#fde8e8,#3a1d27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
+header{padding:28px max(4vw,16px) 8px;max-width:1280px;margin:auto}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0 0 6px;font-weight:900;text-wrap:balance}
+.sub{margin:0;color:var(--mut);font-size:15px}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:14px max(4vw,16px);max-width:1280px;margin:auto}
+nav button{font:inherit;font-size:16px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+nav button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;padding:0 max(4vw,16px) 28px;max-width:1280px;margin:auto;align-items:start}
+.fig{border:2px solid var(--line);border-radius:16px;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto;user-select:none}
+.card{background:var(--card);border-radius:16px;padding:22px;position:sticky;top:12px}
+.no{font-size:14px;color:var(--mut);font-weight:500}
+.card h2{font-size:24px;line-height:1.25;margin:4px 0 10px}
+.card p{margin:0 0 12px}
+.card b{color:var(--red)}
+.ans{background:var(--bg);border:2px solid var(--red);border-radius:12px;padding:12px 14px;font-size:18px;font-weight:700;margin:6px 0 14px}
+.ans:empty{display:none}
+.btns{display:flex;gap:10px}
+.btns button{flex:1;font:inherit;font-weight:700;min-height:48px;border-radius:12px;border:0;cursor:pointer;background:var(--ink);color:var(--bg)}
+.btns button.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btns button:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--red)}
+.hint{font-size:14px;color:var(--mut);margin-top:12px}
+.calc{font-variant-numeric:tabular-nums;background:var(--bg);border-radius:10px;padding:10px 12px;font-size:16px;line-height:1.8}
+.hit{cursor:pointer}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}.card{position:static}}
+</style>
+</head>
+<body>
+<header>
+  <h1>一條邊，兩個方向</h1>
+  <p class="sub">平面向量・搭配講義 P.104 例題 1、演練 1-1、演練 1-2、例題 2</p>
+</header>
+<nav id="tabs" role="tablist">
+  <button role="tab" data-k="hex">正六邊形</button>
+  <button role="tab" data-k="pent">正五邊形</button>
+  <button role="tab" data-k="cube">正立方體</button>
+  <button role="tab" data-k="para">例題 2 平行四邊形</button>
+</nav>
+<main>
+  <div class="fig"><svg id="fig" aria-label="向量示意圖"></svg></div>
+  <aside class="card" aria-live="polite">
+    <div class="no" id="no"></div>
+    <h2 id="ct"></h2>
+    <div id="cp"></div>
+    <div class="ans" id="ans"></div>
+    <div class="btns"><button class="alt" id="prev">上一步</button><button id="next">下一步</button></div>
+    <div class="dots" id="dots"></div>
+    <div class="hint">鍵盤的 ← → 也可以換步驟。</div>
+  </aside>
+</main>
+<script>
+{
+/* ===== 資料 ===== */
+const COLORS=['#e0393e','#2f6fd6','#f08a00','#0f9ea8','#d63384'];
+const SHAPES={
+  hex:{name:'正六邊形',edgesN:6,groupText:'正六邊形的<b>對邊互相平行</b>，而且一樣長。顏色一樣的邊是同一組，一共 <b>3 組</b>。'},
+  pent:{name:'正五邊形',edgesN:5,groupText:'正五邊形<b>沒有任何兩條邊平行</b>，所以每條邊自己一組，一共 <b>5 組</b>。'},
+  cube:{name:'正立方體',edgesN:12,groupText:'正立方體的 12 條邊，依方向分成 <b>3 組</b>：橫的、直的、往後斜的，每組 4 條。'}
+};
+const PARA={A:[2,1],B:[-3,2],C:[-1,3],D:[4,2]};
+
+function geom(k){
+  const V=[],E=[];const L='ABCDEFGH';
+  if(k==='hex'){const R=165;for(let i=0;i<6;i++){const a=(240+60*i)*Math.PI/180;V.push({x:R*Math.cos(a),y:-R*Math.sin(a),l:L[i]})}
+    for(let i=0;i<6;i++)E.push({a:i,b:(i+1)%6,g:i%3});return{V,E,G:3}}
+  if(k==='pent'){const R=170;for(let i=0;i<5;i++){const a=(90+72*i)*Math.PI/180;V.push({x:R*Math.cos(a),y:-R*Math.sin(a)+12,l:L[i]})}
+    for(let i=0;i<5;i++)E.push({a:i,b:(i+1)%5,g:i});return{V,E,G:5}}
+  const s=170,dx=85,dy=-65,P=[[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,0,1],[1,0,1],[1,1,1],[0,1,1]];
+  P.forEach((p,i)=>V.push({x:p[0]*s+p[2]*dx-(s+dx)/2,y:-p[1]*s+p[2]*dy+(s-dy)/2,l:L[i]}));
+  [[0,1,0],[1,2,1],[3,2,0],[0,3,1],[4,5,0,1],[5,6,1],[7,6,0],[4,7,1,1],[0,4,2,1],[1,5,2],[2,6,2],[3,7,2]].forEach(e=>E.push({a:e[0],b:e[1],g:e[2],h:!!e[3]}));
+  return{V,E,G:3};
+}
+
+/* ===== 狀態 ===== */
+let tab='hex',step=0,sel=0,P=1,raf=0,narrow=false;
+try{const t=localStorage.getItem('vec2dir-tab');if(t&&(SHAPES[t]||t==='para'))tab=t}catch(e){}
+const $=id=>document.getElementById(id),svg=$('fig');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ===== 畫圖工具 ===== */
+function arw(x1,y1,x2,y2,c,w,dash){const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,h=15,hw=7.5,bx=x2-ux*h,by=y2-uy*h;
+  return `<line x1="${x1}" y1="${y1}" x2="${bx}" y2="${by}" stroke="${c}" stroke-width="${w||4}" stroke-linecap="round" ${dash?'stroke-dasharray="7 6"':''}/><polygon points="${x2},${y2} ${bx-uy*hw},${by+ux*hw} ${bx+uy*hw},${by-ux*hw}" fill="${c}"/>`}
+const txt=(x,y,s,o='')=>`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" style="fill:var(--ink);font:700 22px 'Noto Sans TC',sans-serif" ${o}>${s}</text>`;
+const ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
+const tag=(x,y,s,c)=>`<rect x="${x-24}" y="${y-15}" width="48" height="30" rx="8" style="fill:var(--bg)" stroke="${c}" stroke-width="2"/><text x="${x}" y="${y+1}" text-anchor="middle" dominant-baseline="middle" fill="${c}" style="font:700 18px 'Noto Sans TC',sans-serif">${s}</text>`;
+
+/* ===== 圖形分頁 ===== */
+function drawShape(){
+  const g=geom(tab),W=narrow?540:1000,H=narrow?1020:520;
+  const c={x:270,y:narrow?270:265},o={x:narrow?270:770,y:narrow?770:265};
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const pt=i=>({x:c.x+g.V[i].x,y:c.y+g.V[i].y});
+  let s='';
+  // 比較區
+  s+=narrow?`<line x1="20" y1="525" x2="520" y2="525" style="stroke:var(--line)" stroke-width="2" stroke-dasharray="8 8"/>`:`<line x1="530" y1="20" x2="530" y2="500" style="stroke:var(--line)" stroke-width="2" stroke-dasharray="8 8"/>`;
+  s+=`<text x="${o.x}" y="${narrow?560:40}" text-anchor="middle" style="fill:var(--mut);font:500 18px 'Noto Sans TC',sans-serif">共同起點 O 比較區</text>`;
+  s+=`<circle cx="${o.x}" cy="${o.y}" r="${tab==='cube'?200:180}" fill="none" style="stroke:var(--line)" stroke-dasharray="4 8"/>`;
+  // 邊
+  g.E.forEach((e,i)=>{const a=pt(e.a),b=pt(e.b),col=step===0?'var(--ink)':COLORS[e.g];
+    const w=step===1?7:3,op=step>=2?.35:1;
+    s+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" style="stroke:${col}" stroke-width="${w}" opacity="${op}" stroke-linecap="round" ${e.h?'stroke-dasharray="8 7"':''}/>`;
+    if(step===0)s+=`<line class="hit" data-i="${i}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="transparent" stroke-width="30"/>`;});
+  // 頂點標籤
+  g.V.forEach((v,i)=>{const L=Math.hypot(v.x,v.y)||1,p=pt(i);s+=`<circle cx="${p.x}" cy="${p.y}" r="4.5" style="fill:var(--ink)"/>`+txt(p.x+v.x/L*24,p.y+v.y/L*24,v.l)});
+  // 步驟 0：選到的邊畫兩個方向
+  if(step===0){const e=g.E[sel],a=pt(e.a),b=pt(e.b),dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L;
+    const m={x:(a.x+b.x)/2,y:(a.y+b.y)/2},sg=(nx*(m.x-c.x)+ny*(m.y-c.y))>0?1:-1;
+    const f=9*sg,pad=12,ux=dx/L,uy=dy/L,A=g.V[e.a].l,B=g.V[e.b].l;
+    s+=arw(a.x+nx*f+ux*pad,a.y+ny*f+uy*pad,b.x+nx*f-ux*pad,b.y+ny*f-uy*pad,'#e0393e');
+    s+=arw(b.x-nx*f-ux*pad,b.y-ny*f-uy*pad,a.x-nx*f+ux*pad,a.y-ny*f+uy*pad,'#2f6fd6');
+    s+=tag(m.x+nx*sg*40,m.y+ny*sg*40,A+B,'#e0393e')+tag(m.x-nx*sg*40,m.y-ny*sg*40,B+A,'#2f6fd6');}
+  // 步驟 2、3：所有箭頭
+  if(step>=2){const arrows=[];g.E.forEach(e=>{const a=pt(e.a),b=pt(e.b);arrows.push({a,b,g:e.g},{a:b,b:a,g:e.g})});
+    const n=arrows.length,S=.7;
+    arrows.forEach((r,i)=>{const dx=r.b.x-r.a.x,dy=r.b.y-r.a.y,L=Math.hypot(dx,dy),nx=-dy/L*7,ny=dx/L*7,ux=dx/L*8,uy=dy/L*8;
+      let t=step===3?ease(Math.min(1,Math.max(0,P*(1+S)-S*i/(n-1)))):0;
+      const sx=r.a.x+nx+ux,sy=r.a.y+ny+uy,tx=o.x,ty=o.y;
+      const x1=sx+(tx-sx)*t,y1=sy+(ty-sy)*t,k=1-t;
+      s+=arw(x1,y1,x1+dx-ux*2*k,y1+dy-uy*2*k,COLORS[r.g],3.5);});
+    s+=`<circle cx="${o.x}" cy="${o.y}" r="6" style="fill:var(--ink)"/>`+txt(o.x-18,o.y+20,'O');
+    if(step===3&&P>=1){const m=new Map();arrows.forEach(r=>{const k=Math.round(r.b.x-r.a.x)+','+Math.round(r.b.y-r.a.y);m.set(k,(m.get(k)||0)+1)});
+      m.forEach((v,k)=>{if(v<2)return;const[dx,dy]=k.split(',').map(Number),L=Math.hypot(dx,dy);s+=tag(o.x+dx+dx/L*30,o.y+dy+dy/L*30,'×'+v,'#14213d')});
+      s+=`<text x="${o.x}" y="${narrow?1000:500}" text-anchor="middle" fill="#e0393e" style="font:900 24px 'Noto Sans TC',sans-serif">剩下 ${m.size} 個不同的向量</text>`;}
+  } else s+=`<circle cx="${o.x}" cy="${o.y}" r="6" style="fill:var(--ink)"/>`+txt(o.x-18,o.y+20,'O');
+  svg.innerHTML=s;
+}
+
+function capShape(){
+  const d=SHAPES[tab],G=geom(tab).G,n=d.edgesN*2,g=geom(tab),e=g.E[sel],A=g.V[e.a].l,B=g.V[e.b].l;
+  return [
+    ['一條邊，可以有兩個方向',`<p>點圖上任何一條邊。</p><p>同一條邊可以畫兩個箭頭：<b>${A}${B}</b>（從 ${A} 走到 ${B}）和 <b>${B}${A}</b>（從 ${B} 走到 ${A}）。</p><p>長度一樣，但方向相反，所以 ${A}${B} 和 ${B}${A} 是<b>不相等</b>的向量。</p>`,''],
+    ['先找出平行的邊',`<p>${d.groupText}</p><p>平行的邊方向一樣，等一下會變成相等的向量。</p>`,''],
+    ['每條邊都畫兩個方向',`<p>每條邊畫「去」跟「回」兩個箭頭。</p><p>${d.name}有 ${d.edgesN} 條邊，所以現在一共有 <b>${n} 個箭頭</b>。</p><p>可是這 ${n} 個裡面，有些其實是同一個向量。</p>`,''],
+    ['搬到同一個起點比比看',`<p>向量只看<b>長度</b>和<b>方向</b>，不看位置。</p><p>把所有箭頭都搬到起點 O，疊在一起的就是相等的向量。${G<d.edgesN?'':'這次沒有任何箭頭疊在一起。'}</p>`,`${G} 組平行邊 × 2 個方向 = ${G*2} 個不相等的向量`]
+  ];
+}
+
+/* ===== 例題 2 ===== */
+const px=x=>40+(x+5)*40,py=y=>24+(5-y)*40;
+function drawPara(){
+  svg.setAttribute('viewBox','0 0 520 300');let s='';
+  for(let x=-5;x<=6;x++)s+=`<line x1="${px(x)}" y1="${py(5)}" x2="${px(x)}" y2="${py(-1)}" style="stroke:${x===0?'var(--mut)':'var(--line)'}" stroke-width="${x===0?2:1}"/>`;
+  for(let y=-1;y<=5;y++)s+=`<line x1="${px(-5)}" y1="${py(y)}" x2="${px(6)}" y2="${py(y)}" style="stroke:${y===0?'var(--mut)':'var(--line)'}" stroke-width="${y===0?2:1}"/>`;
+  s+=`<text x="${px(0)-12}" y="${py(0)+16}" style="fill:var(--mut);font:500 15px sans-serif">O</text>`;
+  const Q=k=>({x:px(PARA[k][0]),y:py(PARA[k][1])}),A=Q('A'),B=Q('B'),C=Q('C'),D=Q('D');
+  if(step===3)s+=`<polygon points="${A.x},${A.y} ${B.x},${B.y} ${C.x},${C.y} ${D.x},${D.y}" style="fill:var(--soft)" opacity=".8"/>`;
+  if(step>=1){
+    s+=`<polyline points="${A.x},${A.y} ${B.x},${A.y} ${B.x},${B.y}" fill="none" style="stroke:var(--mut)" stroke-width="2" stroke-dasharray="5 5"/>`;
+    s+=`<polyline points="${B.x},${B.y} ${C.x},${B.y} ${C.x},${C.y}" fill="none" style="stroke:var(--mut)" stroke-width="2" stroke-dasharray="5 5"/>`;
+    s+=`<text x="${(A.x+B.x)/2}" y="${A.y+18}" text-anchor="middle" style="fill:var(--mut);font:500 14px 'Noto Sans TC',sans-serif">往左 5</text>`;
+    s+=`<text x="${(B.x+C.x)/2}" y="${B.y+18}" text-anchor="middle" style="fill:var(--mut);font:500 14px 'Noto Sans TC',sans-serif">往右 2</text>`;
+    s+=arw(A.x,A.y,B.x,B.y,'#e0393e',4)+arw(B.x,B.y,C.x,C.y,'#2f6fd6',4);
+  }
+  if(step>=2){const t=step===2?ease(P):1,sx=B.x+(A.x-B.x)*t,sy=B.y+(A.y-B.y)*t;
+    s+=arw(sx,sy,sx+(C.x-B.x),sy+(C.y-B.y),'#2f6fd6',4,true);
+    if(step===2&&P>=1)s+=`<circle cx="${D.x}" cy="${D.y}" r="5" fill="#2f6fd6"/><text x="${D.x+16}" y="${D.y-8}" fill="#2f6fd6" style="font:700 18px 'Noto Sans TC',sans-serif">D(?, ?)</text>`;}
+  const lab=(p,t,dx,dy)=>`<circle cx="${p.x}" cy="${p.y}" r="5" style="fill:var(--ink)"/><text x="${p.x+dx}" y="${p.y+dy}" style="fill:var(--ink);font:700 17px 'Noto Sans TC',sans-serif">${t}</text>`;
+  s+=lab(A,'A(2, 1)',8,22)+lab(B,'B(−3, 2)',-70,22)+lab(C,'C(−1, 3)',-36,-12);
+  if(step===3)s+=lab(D,'D(4, 2)',10,-10);
+  svg.innerHTML=s;
+}
+const capPara=()=>[
+  ['先把三個點畫出來','<p>已知 A(2, 1)、B(−3, 2)、C(−1, 3)，而且 ABCD 是平行四邊形。</p><p>要求：向量 AB、BC，還有 D 點的坐標。</p>',''],
+  ['向量 ＝ 終點 − 始點',`<div class="calc">AB = (−3−2, 2−1) = <b>(−5, 1)</b><br>　→ 往左 5、往上 1<br>BC = (−1−(−3), 3−2) = <b>(2, 1)</b><br>　→ 往右 2、往上 1</div><p></p><p>AB 是從 A 出發到 B，方向很重要，不能寫成 BA。</p>`,''],
+  ['平行四邊形：對邊的向量相等','<p>平行四邊形的對邊<b>一樣長、方向也一樣</b>，所以 <b>AD = BC</b>。</p><p>把藍色的 BC 平移到 A 點出發，箭頭的終點就是 D。</p>',''],
+  ['從 A 走 (2, 1) 就到 D',`<div class="calc">設 D(x, y)<br>AD = BC<br>(x−2, y−1) = (2, 1)<br>x = 4、y = 2</div><p></p><p>從 A(2, 1) 往右 2、往上 1，就到 D。</p>`,'D 點的坐標是 (4, 2)']
+];
+
+/* ===== 控制 ===== */
+function render(){
+  if(tab==='para')drawPara();else drawShape();
+  const caps=tab==='para'?capPara():capShape(),c=caps[step];
+  $('no').textContent=`步驟 ${step+1} / ${caps.length}`;$('ct').textContent=c[0];$('cp').innerHTML=c[1];$('ans').textContent=(step===caps.length-1&&P>=1)||tab!=='para'&&step===3&&P>=1?c[2]:'';
+  $('prev').disabled=step===0;$('next').textContent=step===caps.length-1?'從頭再看':'下一步';
+  $('dots').innerHTML=caps.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('');
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===tab));
+}
+function animate(){
+  cancelAnimationFrame(raf);
+  const need=(tab==='para'&&step===2)||(tab!=='para'&&step===3);
+  if(!need||reduce){P=1;render();return}
+  P=0;const t0=performance.now(),dur=tab==='para'?1200:2200;
+  const tick=now=>{P=Math.min(1,(now-t0)/dur);render();if(P<1)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);
+}
+function go(d){const n=4;step=d===1&&step===n-1?0:Math.max(0,Math.min(n-1,step+d));animate()}
+$('next').addEventListener('click',()=>go(1));
+$('prev').addEventListener('click',()=>go(-1));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.k;step=0;sel=0;
+  try{localStorage.setItem('vec2dir-tab',tab)}catch(x){}animate()});
+svg.addEventListener('click',e=>{const h=e.target.closest('.hit');if(!h)return;sel=+h.dataset.i;render()});
+const ro=new ResizeObserver(()=>{const nw=svg.parentElement.clientWidth<560;if(nw!==narrow){narrow=nw;render()}});
+ro.observe(svg.parentElement);
+render();
+}
+</script>
+</body>
+</html>
