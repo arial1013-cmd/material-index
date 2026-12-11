@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>身障甄試英文｜詞彙線索練習</title>
+<style>
+:root{--main:#0F766E;--light:#E6F4F2;--mid:#B7E0DA;--warn:#B45309;--warnbg:#FDF3E1;--bad:#B91C1C;--badbg:#FDECEC;--ink:#1f2937;--sub:#6b7280;--line:#d1d5db}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Arial","Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;color:var(--ink);background:#f7faf9;font-size:18px;line-height:1.6}
+header{background:var(--main);color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:20px}
+header .who{font-size:15px;opacity:.9}
+main{max-width:860px;margin:0 auto;padding:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+h2{margin:0 0 12px;font-size:20px;color:var(--main)}
+label{display:block;margin:12px 0 6px;font-weight:bold}
+input[type=text]{width:100%;font-size:18px;padding:10px;border:1px solid var(--line);border-radius:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.pick{flex:1 1 180px;border:2px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;background:#fff;text-align:left;font-size:17px}
+.pick.on{border-color:var(--main);background:var(--light)}
+.pick small{display:block;color:var(--sub);font-size:14px}
+button{font-family:inherit}
+.btn{background:var(--main);color:#fff;border:none;border-radius:10px;padding:12px 22px;font-size:18px;cursor:pointer}
+.btn:disabled{background:#9ca3af;cursor:default}
+.btn.ghost{background:#fff;color:var(--main);border:2px solid var(--main)}
+.btn.small{padding:6px 12px;font-size:15px}
+.progress{display:flex;justify-content:space-between;color:var(--sub);font-size:15px;margin-bottom:8px}
+.bar{height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden;margin-bottom:16px}
+.bar>div{height:100%;background:var(--main)}
+.steps{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.steps span{font-size:14px;padding:4px 10px;border-radius:20px;background:#e5e7eb;color:var(--sub)}
+.steps span.now{background:var(--main);color:#fff}
+.steps span.done{background:var(--mid);color:var(--main)}
+.src{font-size:14px;color:var(--sub)}
+.stem{font-size:21px;line-height:2.1;margin:8px 0 14px}
+.tok{display:inline;padding:3px 4px;border-radius:6px;cursor:pointer;border-bottom:2px solid transparent}
+.tok:hover{background:#f1f5f9}
+.tok.sel{background:#FEF3C7;border-bottom-color:#D97706}
+.tok.clue{background:var(--light);border-bottom-color:var(--main);font-weight:bold;color:var(--main)}
+.tok.hint{border-bottom:2px dashed var(--warn)}
+.tok.miss{background:#f3f4f6;color:var(--sub)}
+.blank{font-weight:bold;letter-spacing:1px}
+.locked .tok{cursor:default}
+.ask{font-weight:bold;margin:6px 0 10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{border:2px solid var(--line);border-radius:10px;padding:12px;font-size:19px;background:#fff;cursor:pointer;text-align:left}
+.opt small{display:block;color:var(--sub);font-size:15px}
+.opt.right{border-color:var(--main);background:var(--light)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:17px}
+.fb.ok{background:var(--light);border-left:5px solid var(--main)}
+.fb.no{background:var(--warnbg);border-left:5px solid var(--warn)}
+.actions{margin-top:16px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{border:1px solid var(--line);padding:8px;text-align:center}
+th{background:var(--light);color:var(--main);white-space:nowrap}
+td.l{text-align:left}
+.vocab{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;font-size:16px}
+.vocab div{background:#f9fafb;border-radius:6px;padding:6px 10px}
+.muted{color:var(--sub);font-size:15px}
+@media(max-width:600px){.opts,.vocab{grid-template-columns:1fr}.stem{font-size:19px}}
+</style>
+</head>
+<body>
+<header><h1>身障甄試英文｜詞彙線索練習</h1><div class="who" id="who"></div></header>
+<main id="app"></main>
+
+<!-- ===== 題目資料（與介面分離；新增題目只改這裡） ===== -->
+<script id="quiz-data" type="application/json">[
+ {
+  "no": 2,
+  "title": "第 2 節｜句內線索・同義線索",
+  "types": [
+   "句內線索",
+   "同義線索"
+  ],
+  "items": [
+   {
+    "id": "113-1",
+    "src": "113-1",
+    "stem": "Heavy rain ______ the start of that baseball game by one hour.",
+    "opts": [
+     [
+      "cancelled",
+      "取消"
+     ],
+     [
+      "scheduled",
+      "排定"
+     ],
+     [
+      "delayed",
+      "延後"
+     ],
+     [
+      "removed",
+      "移除"
+     ]
+    ],
+    "ans": "C",
+    "clue": [
+     "Heavy rain",
+     "by one hour"
+    ],
+    "type": "句內線索",
+    "meaning": "大雨讓比賽「晚了」一小時（負面）",
+    "trap": "選答案：只有 delayed（延後）跟「晚一小時」有關。cancelled 取消就不會有 by one hour。"
+   },
+   {
+    "id": "110-1",
+    "src": "110-1",
+    "stem": "At the job interview, Linda talked about her _____ to help the company start an overseas business.",
+    "opts": [
+     [
+      "ambition",
+      "抱負、雄心"
+     ],
+     [
+      "expression",
+      "表達"
+     ],
+     [
+      "impression",
+      "印象"
+     ],
+     [
+      "observation",
+      "觀察"
+     ]
+    ],
+    "ans": "A",
+    "clue": [
+     "job interview",
+     "to help the company start an overseas business"
+    ],
+    "type": "句內線索",
+    "meaning": "想幫公司做大事的「志向」",
+    "trap": "impression 常和 make a good impression 連用，但後面不能接 to help。"
+   },
+   {
+    "id": "110-3",
+    "src": "110-3",
+    "stem": "Our teacher keeps telling us that people can take many things from us, but they can't take away our _____.",
+    "opts": [
+     [
+      "continuity",
+      "連續性"
+     ],
+     [
+      "dignity",
+      "尊嚴"
+     ],
+     [
+      "humidity",
+      "濕度"
+     ],
+     [
+      "popularity",
+      "受歡迎程度"
+     ]
+    ],
+    "ans": "B",
+    "clue": [
+     "take away"
+    ],
+    "type": "句內線索",
+    "meaning": "別人拿不走的、很重要的東西（正面）",
+    "trap": "popularity 是可以被拿走的，和 can't take away 矛盾。"
+   },
+   {
+    "id": "110-7",
+    "src": "110-7",
+    "stem": "Nancy's oil painting showed a _____ figure, maybe a street cleaner, picking up litter all alone on a dark street.",
+    "opts": [
+     [
+      "contagious",
+      "有傳染性的"
+     ],
+     [
+      "majestic",
+      "雄偉的"
+     ],
+     [
+      "passionate",
+      "熱情的"
+     ],
+     [
+      "solitary",
+      "孤單的"
+     ]
+    ],
+    "ans": "D",
+    "clue": [
+     "all alone",
+     "dark street"
+    ],
+    "type": "同義線索",
+    "meaning": "「孤單一人」的身影",
+    "trap": "all alone 就是 solitary 的白話說法。"
+   },
+   {
+    "id": "111-2",
+    "src": "111-2",
+    "stem": "The chefs in that restaurant use fresh organic herbs to _____ the soup.",
+    "opts": [
+     [
+      "glance",
+      "瞥一眼"
+     ],
+     [
+      "flavor",
+      "調味"
+     ],
+     [
+      "drown",
+      "淹沒"
+     ],
+     [
+      "spill",
+      "灑出"
+     ]
+    ],
+    "ans": "B",
+    "clue": [
+     "chefs",
+     "herbs",
+     "soup"
+    ],
+    "type": "句內線索",
+    "meaning": "廚師用香草「讓湯有味道」",
+    "trap": "spill 灑出也跟湯有關，但廚師不會故意用香草把湯灑出來。"
+   },
+   {
+    "id": "111-6",
+    "src": "111-6",
+    "stem": "TVs, computers, and cellphones are all essential electronic _____ in modern society.",
+    "opts": [
+     [
+      "agencies",
+      "機構"
+     ],
+     [
+      "devices",
+      "裝置"
+     ],
+     [
+      "manufactures",
+      "製造品"
+     ],
+     [
+      "editions",
+      "版本"
+     ]
+    ],
+    "ans": "B",
+    "clue": [
+     "TVs, computers, and cellphones",
+     "electronic"
+    ],
+    "type": "同義線索",
+    "meaning": "電視、電腦、手機都是電子「產品／裝置」",
+    "trap": "前面舉的例子就是答案的意思。"
+   },
+   {
+    "id": "111-7",
+    "src": "111-7",
+    "stem": "People from the Middle East, _____ between 3,000 and 4,000, are camped along the border of Poland and Belarus.",
+    "opts": [
+     [
+      "estimated",
+      "估計"
+     ],
+     [
+      "resolved",
+      "解決"
+     ],
+     [
+      "demanded",
+      "要求"
+     ],
+     [
+      "occupied",
+      "占據"
+     ]
+    ],
+    "ans": "A",
+    "clue": [
+     "between 3,000 and 4,000"
+    ],
+    "type": "句內線索",
+    "meaning": "人數「大約」三千到四千",
+    "trap": "看到一個範圍的數字，就是「估計」。"
+   },
+   {
+    "id": "111-10",
+    "src": "111-10",
+    "stem": "During the pandemic, teachers have found new ways to _____ the Internet for education, such as offering online classes.",
+    "opts": [
+     [
+      "exploit",
+      "利用"
+     ],
+     [
+      "portray",
+      "描繪"
+     ],
+     [
+      "underline",
+      "畫底線"
+     ],
+     [
+      "browse",
+      "瀏覽"
+     ]
+    ],
+    "ans": "A",
+    "clue": [
+     "the Internet for education",
+     "offering online classes"
+    ],
+    "type": "句內線索",
+    "meaning": "老師「使用」網路來教學",
+    "trap": "browse 是「瀏覽」網頁，開線上課不是瀏覽。"
+   },
+   {
+    "id": "113-2",
+    "src": "113-2",
+    "stem": "Our health is ______ in part by what we eat and how much exercise we do.",
+    "opts": [
+     [
+      "awarded",
+      "頒獎"
+     ],
+     [
+      "determined",
+      "決定"
+     ],
+     [
+      "summarized",
+      "總結"
+     ],
+     [
+      "observed",
+      "觀察"
+     ]
+    ],
+    "ans": "B",
+    "clue": [
+     "in part by what we eat",
+     "how much exercise we do"
+    ],
+    "type": "句內線索",
+    "meaning": "健康「受…影響／由…決定」",
+    "trap": "be ___ by 後面是原因，選「決定」。"
+   },
+   {
+    "id": "113-4",
+    "src": "113-4",
+    "stem": "After the accident, the company is taking new steps to ______ the safety of its employees at work.",
+    "opts": [
+     [
+      "advise",
+      "建議"
+     ],
+     [
+      "resist",
+      "抵抗"
+     ],
+     [
+      "withdraw",
+      "撤回"
+     ],
+     [
+      "ensure",
+      "確保"
+     ]
+    ],
+    "ans": "D",
+    "clue": [
+     "After the accident",
+     "the safety"
+    ],
+    "type": "句內線索",
+    "meaning": "出事後要「確保」安全（正面）",
+    "trap": "safety 是好東西，resist、withdraw 都是負面動作。"
+   }
+  ]
+ },
+ {
+  "no": 3,
+  "title": "第 3 節｜因果線索",
+  "types": [
+   "因果線索"
+  ],
+  "items": [
+   {
+    "id": "113-9",
+    "src": "113-9",
+    "stem": "Bird flu killed thousands of chickens in this country. A ______ of eggs in the near future is a real possibility.",
+    "opts": [
+     [
+      "vacancy",
+      "空缺（職位、房間）"
+     ],
+     [
+      "distribution",
+      "分配"
+     ],
+     [
+      "formula",
+      "公式"
+     ],
+     [
+      "shortage",
+      "短缺"
+     ]
+    ],
+    "ans": "D",
+    "clue": [
+     "Bird flu killed thousands of chickens"
+    ],
+    "type": "因果線索",
+    "meaning": "雞死了 → 蛋會「不夠」（負面）",
+    "trap": "選答案：shortage 短缺。vacancy 也是「空」，但用在職位或房間。"
+   },
+   {
+    "id": "110-2",
+    "src": "110-2",
+    "stem": "Thanks to our leader's _____ idea, we got to solve the problem and finish the group project on time.",
+    "opts": [
+     [
+      "liberal",
+      "開明的"
+     ],
+     [
+      "domestic",
+      "國內的"
+     ],
+     [
+      "brilliant",
+      "絕妙的"
+     ],
+     [
+      "sensitive",
+      "敏感的"
+     ]
+    ],
+    "ans": "C",
+    "clue": [
+     "Thanks to",
+     "solve the problem",
+     "on time"
+    ],
+    "type": "因果線索",
+    "meaning": "因為點子「很好」，才準時完成（正面）",
+    "trap": "Thanks to 後面一定是好的原因。"
+   },
+   {
+    "id": "110-5",
+    "src": "110-5",
+    "stem": "Many athletes want to win a gold medal at the Olympics so _____ that they practice long hours every day without taking any holidays.",
+    "opts": [
+     [
+      "brutally",
+      "殘忍地"
+     ],
+     [
+      "precisely",
+      "精確地"
+     ],
+     [
+      "desperately",
+      "極度渴望地"
+     ],
+     [
+      "spiritually",
+      "精神上地"
+     ]
+    ],
+    "ans": "C",
+    "clue": [
+     "so _____ that",
+     "practice long hours every day"
+    ],
+    "type": "因果線索",
+    "meaning": "「非常非常」想贏，所以每天苦練",
+    "trap": "so…that 的 that 後面是結果，從結果推回程度。"
+   },
+   {
+    "id": "110-6",
+    "src": "110-6",
+    "stem": "Jack failed to sell his NT$60 million apartment because he refused to _____ with potential buyers on the price.",
+    "opts": [
+     [
+      "alternate",
+      "輪流"
+     ],
+     [
+      "compromise",
+      "妥協、讓步"
+     ],
+     [
+      "interfere",
+      "干涉"
+     ],
+     [
+      "mingle",
+      "交際"
+     ]
+    ],
+    "ans": "B",
+    "clue": [
+     "failed to sell",
+     "because he refused to",
+     "on the price"
+    ],
+    "type": "因果線索",
+    "meaning": "賣不掉，因為不肯在價格上「讓步」",
+    "trap": "on the price 是價格談判，選 compromise。"
+   },
+   {
+    "id": "113-5",
+    "src": "113-5",
+    "stem": "Maria Curie was honored with two Nobel Prizes for her great ______ as a researcher in both physics and chemistry.",
+    "opts": [
+     [
+      "exposures",
+      "暴露"
+     ],
+     [
+      "accomplishments",
+      "成就"
+     ],
+     [
+      "constructions",
+      "建造"
+     ],
+     [
+      "landmarks",
+      "地標"
+     ]
+    ],
+    "ans": "B",
+    "clue": [
+     "honored with two Nobel Prizes for"
+    ],
+    "type": "因果線索",
+    "meaning": "得獎是因為她的「成就」（正面）",
+    "trap": "這裡的 for 是「因為」：因為成就而得獎。"
+   },
+   {
+    "id": "仿題 1",
+    "src": "仿題 1",
+    "stem": "Because Tom practiced the piano every day for ten years, he became a ______ pianist.",
+    "opts": [
+     [
+      "nervous",
+      "緊張的"
+     ],
+     [
+      "lazy",
+      "懶惰的"
+     ],
+     [
+      "skilled",
+      "熟練的"
+     ],
+     [
+      "silent",
+      "安靜的"
+     ]
+    ],
+    "ans": "C",
+    "clue": [
+     "Because",
+     "practiced the piano every day for ten years"
+    ],
+    "type": "因果線索",
+    "meaning": "練了十年 → 彈得很「好」（正面）",
+    "trap": "原因是正面的努力，結果選正面的字。"
+   },
+   {
+    "id": "仿題 2",
+    "src": "仿題 2",
+    "stem": "The road was so ______ after the heavy snow that many cars slid off it.",
+    "opts": [
+     [
+      "narrow",
+      "窄的"
+     ],
+     [
+      "slippery",
+      "滑的"
+     ],
+     [
+      "quiet",
+      "安靜的"
+     ],
+     [
+      "modern",
+      "現代的"
+     ]
+    ],
+    "ans": "B",
+    "clue": [
+     "so ______",
+     "heavy snow",
+     "slid off"
+    ],
+    "type": "因果線索",
+    "meaning": "下大雪 → 路很「滑」 → 車子滑出去",
+    "trap": "slid（滑）就是答案的提示。"
+   },
+   {
+    "id": "仿題 3",
+    "src": "仿題 3",
+    "stem": "Thanks to the doctor's quick ______, the injured man survived the accident.",
+    "opts": [
+     [
+      "complaint",
+      "抱怨"
+     ],
+     [
+      "mistake",
+      "錯誤"
+     ],
+     [
+      "holiday",
+      "假期"
+     ],
+     [
+      "treatment",
+      "治療"
+     ]
+    ],
+    "ans": "D",
+    "clue": [
+     "Thanks to the doctor's",
+     "survived"
+    ],
+    "type": "因果線索",
+    "meaning": "多虧醫生快速「治療」，才活下來",
+    "trap": "Thanks to 後面是好的原因，mistake 不可能。"
+   },
+   {
+    "id": "仿題 4",
+    "src": "仿題 4",
+    "stem": "Kevin wanted to save money to buy a new bike, so he ______ his spending on snacks.",
+    "opts": [
+     [
+      "reduced",
+      "減少"
+     ],
+     [
+      "doubled",
+      "加倍"
+     ],
+     [
+      "enjoyed",
+      "享受"
+     ],
+     [
+      "forgot",
+      "忘記"
+     ]
+    ],
+    "ans": "A",
+    "clue": [
+     "save money",
+     "so he"
+    ],
+    "type": "因果線索",
+    "meaning": "想存錢 → 「減少」零食花費",
+    "trap": "so 後面是結果：要存錢，花費就要變少。"
+   }
+  ]
+ },
+ {
+  "no": 4,
+  "title": "第 4 節｜轉折線索・前後句說明",
+  "types": [
+   "轉折線索",
+   "前後句說明"
+  ],
+  "items": [
+   {
+    "id": "111-3",
+    "src": "111-3",
+    "stem": "The police _____ that the man stole the money, but they cannot prove it.",
+    "opts": [
+     [
+      "request",
+      "要求"
+     ],
+     [
+      "pretend",
+      "假裝"
+     ],
+     [
+      "confirm",
+      "證實"
+     ],
+     [
+      "suspect",
+      "懷疑"
+     ]
+    ],
+    "ans": "D",
+    "clue": [
+     "but they cannot prove it"
+    ],
+    "type": "轉折線索",
+    "meaning": "覺得是他偷的，「但是」證明不了 → 只是懷疑",
+    "trap": "選答案：suspect。confirm（證實）是陷阱，和 cannot prove 互相矛盾。"
+   },
+   {
+    "id": "111-4",
+    "src": "111-4",
+    "stem": "Rainforests are being severely destroyed for agriculture or economic reasons. This _____ worries environmentalists around the world.",
+    "opts": [
+     [
+      "function",
+      "功能"
+     ],
+     [
+      "project",
+      "計畫"
+     ],
+     [
+      "battle",
+      "戰鬥"
+     ],
+     [
+      "crisis",
+      "危機"
+     ]
+    ],
+    "ans": "D",
+    "clue": [
+     "severely destroyed",
+     "worries"
+    ],
+    "type": "前後句說明",
+    "meaning": "雨林被嚴重破壞，這個「危機」讓人擔心（負面）",
+    "trap": "This ___ 指的是前一句發生的事。"
+   },
+   {
+    "id": "111-5",
+    "src": "111-5",
+    "stem": "I don't have the answer yet. But _____ we will raise enough money. Don't worry.",
+    "opts": [
+     [
+      "somewhat",
+      "有點"
+     ],
+     [
+      "somehow",
+      "總會想辦法、不知怎麼地"
+     ],
+     [
+      "largely",
+      "大部分"
+     ],
+     [
+      "roughly",
+      "大約"
+     ]
+    ],
+    "ans": "B",
+    "clue": [
+     "don't have the answer yet",
+     "But",
+     "Don't worry"
+    ],
+    "type": "轉折線索",
+    "meaning": "還沒有辦法，「但總有辦法」籌到錢",
+    "trap": "somewhat 和 somehow 長得很像，要看中文。"
+   },
+   {
+    "id": "111-8",
+    "src": "111-8",
+    "stem": "Holly's health is _____. She has been in the hospital for two months.",
+    "opts": [
+     [
+      "offensive",
+      "冒犯人的"
+     ],
+     [
+      "splendid",
+      "極好的"
+     ],
+     [
+      "delicate",
+      "虛弱的"
+     ],
+     [
+      "ambitious",
+      "有抱負的"
+     ]
+    ],
+    "ans": "C",
+    "clue": [
+     "in the hospital for two months"
+    ],
+    "type": "前後句說明",
+    "meaning": "住院兩個月 → 健康「不好」（負面）",
+    "trap": "splendid 是正面，和住院矛盾。"
+   },
+   {
+    "id": "111-9",
+    "src": "111-9",
+    "stem": "Use of nuclear power is _____. Some people like the efficiency and zero carbon footprint; others worry about the chance of radiation and explosion.",
+    "opts": [
+     [
+      "fiscal",
+      "財政的"
+     ],
+     [
+      "allergic",
+      "過敏的"
+     ],
+     [
+      "controversial",
+      "有爭議的"
+     ],
+     [
+      "experimental",
+      "實驗性的"
+     ]
+    ],
+    "ans": "C",
+    "clue": [
+     "Some people like",
+     "others worry"
+    ],
+    "type": "前後句說明",
+    "meaning": "有人喜歡、有人擔心 → 「有爭議」",
+    "trap": "下一句的 some…others… 就是「意見不同」。"
+   },
+   {
+    "id": "113-6",
+    "src": "113-6",
+    "stem": "The audience in Jay Chou's concerts was composed ______ of young people. You could hardly see middle-aged and old adults there.",
+    "opts": [
+     [
+      "nearly",
+      "幾乎"
+     ],
+     [
+      "largely",
+      "大部分"
+     ],
+     [
+      "perfectly",
+      "完美地"
+     ],
+     [
+      "barely",
+      "幾乎沒有"
+     ]
+    ],
+    "ans": "B",
+    "clue": [
+     "hardly see middle-aged and old adults"
+    ],
+    "type": "前後句說明",
+    "meaning": "幾乎看不到中老年人 → 觀眾「大部分」是年輕人",
+    "trap": "barely 是「幾乎沒有」，意思剛好相反。"
+   },
+   {
+    "id": "113-7",
+    "src": "113-7",
+    "stem": "Genetically modified crops are ______ for their low production costs and high productivity. They may thus be a tool to reduce world hunger.",
+    "opts": [
+     [
+      "advocated",
+      "提倡、支持"
+     ],
+     [
+      "enclosed",
+      "圍起來"
+     ],
+     [
+      "consulted",
+      "諮詢"
+     ],
+     [
+      "negotiated",
+      "協商"
+     ]
+    ],
+    "ans": "A",
+    "clue": [
+     "low production costs and high productivity",
+     "reduce world hunger"
+    ],
+    "type": "前後句說明",
+    "meaning": "便宜又高產，可以減少飢餓 → 被「支持」（正面）",
+    "trap": "後一句都是優點，選正面的動詞。"
+   },
+   {
+    "id": "113-8",
+    "src": "113-8",
+    "stem": "The first three bomb alerts were ______ alarms, but the fourth was real.",
+    "opts": [
+     [
+      "wrong",
+      "錯的"
+     ],
+     [
+      "bitter",
+      "苦的"
+     ],
+     [
+      "false",
+      "假的"
+     ],
+     [
+      "silent",
+      "無聲的"
+     ]
+    ],
+    "ans": "C",
+    "clue": [
+     "but the fourth was real"
+    ],
+    "type": "轉折線索",
+    "meaning": "第四次是真的 → 前三次是「假的」",
+    "trap": "real 的相反是 false；false alarm 是固定說法（假警報）。"
+   },
+   {
+    "id": "113-10",
+    "src": "113-10",
+    "stem": "This old temple is still structurally ______. It could stand another five hundred years.",
+    "opts": [
+     [
+      "sound",
+      "堅固的"
+     ],
+     [
+      "valuable",
+      "有價值的"
+     ],
+     [
+      "suitable",
+      "適合的"
+     ],
+     [
+      "confident",
+      "有自信的"
+     ]
+    ],
+    "ans": "A",
+    "clue": [
+     "could stand another five hundred years"
+    ],
+    "type": "前後句說明",
+    "meaning": "還能再撐五百年 → 結構「很穩固」",
+    "trap": "sound 在這裡不是「聲音」，是「堅固的」，要靠下一句推出來。"
+   }
+  ]
+ }
+]</script>
+
+<!-- ===== 介面邏輯 ===== -->
+<script>
+const DATA = JSON.parse(document.getElementById('quiz-data').textContent);
+const ALL_TYPES = ["句內線索","同義線索","因果線索","轉折線索","前後句說明"];
+const STORE = 'clueQuiz.v2';
+const $app = document.getElementById('app');
+
+// ---------- 儲存 ----------
+function load(){ try{ return JSON.parse(localStorage.getItem(STORE)) || {log:[], wrong:[]}; }catch(e){ return {log:[], wrong:[]}; } }
+function save(db){ try{ localStorage.setItem(STORE, JSON.stringify(db)); }catch(e){} }
+let db = load();
+
+// ---------- 工具 ----------
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function allQs(){ const out=[]; DATA.forEach(s => s.items.forEach(q => out.push(Object.assign({session:s.no}, q)))); return out; }
+function qById(id){ return allQs().find(q => q.id === id); }
+
+// 題幹切成可點的字，標記哪些字在線索範圍內
+function tokenize(q){
+  const spans = q.clue.map(c => { const i = q.stem.indexOf(c); return [i, i + c.length]; }).filter(s => s[0] >= 0);
+  const toks = []; const re = /\S+/g; let m;
+  while((m = re.exec(q.stem))){
+    const s = m.index, e = s + m[0].length;
+    toks.push({ text: m[0], blank: /^_+[.,]?$/.test(m[0]), clue: spans.some(([a,b]) => s < b && e > a) });
+  }
+  return toks;
+}
+
+// ---------- 狀態 ----------
+let S = null; // 進行中的練習
+
+// ---------- 首頁 ----------
+function home(){
+  document.getElementById('who').textContent = '';
+  const sess = DATA.map(s => `<button class="pick" data-s="${s.no}"><b>${esc(s.title)}</b><small>${s.items.length} 題｜${esc(s.types.join('、'))}</small></button>`).join('');
+  $app.innerHTML = `
+  <div class="card">
+    <h2>開始練習</h2>
+    <label>選擇範圍</label>
+    <div class="row" id="sess">${sess}<button class="pick" data-s="mix"><b>混合練習</b><small>全部 ${allQs().length} 題隨機</small></button><button class="pick" data-s="wrong"><b>錯題重做</b><small>只做之前錯過的題目</small></button></div>
+    <label>模式</label>
+    <div class="row" id="mode">
+      <button class="pick on" data-m="scaffold"><b>鷹架模式</b><small>找不到線索會給提示；可以看選項中文</small></button>
+      <button class="pick" data-m="advanced"><b>進階模式</b><small>沒有中文提示，提示較少</small></button>
+    </div>
+    <div class="actions"><button class="btn ghost" id="rec">練習紀錄</button><button class="btn" id="go" disabled>開始</button></div>
+    <p class="muted" id="msg"></p>
+  </div>
+  <div class="card"><h2>每題四步驟</h2>
+    <p>① 點出線索詞　② 判斷線索類型　③ 選空格的中文意思　④ 選英文答案</p>
+    <p class="muted">③ 選對、④ 選錯，代表推理對了，是單字還不熟。</p></div>`;
+  let pickS = null, pickM = 'scaffold';
+  const go = document.getElementById('go');
+  const upd = () => { go.disabled = !pickS; };
+  document.querySelectorAll('#sess .pick').forEach(b => b.onclick = () => { document.querySelectorAll('#sess .pick').forEach(x=>x.classList.remove('on')); b.classList.add('on'); pickS = b.dataset.s; upd(); });
+  document.querySelectorAll('#mode .pick').forEach(b => b.onclick = () => { document.querySelectorAll('#mode .pick').forEach(x=>x.classList.remove('on')); b.classList.add('on'); pickM = b.dataset.m; });
+  document.getElementById('rec').onclick = records;
+  go.onclick = () => start(pickS, pickM);
+}
+
+function start(which, mode){
+  let qs, types;
+  if(which === 'mix'){ qs = shuffle(allQs()); types = ALL_TYPES; }
+  else if(which === 'wrong'){
+    qs = shuffle(db.wrong.map(qById).filter(Boolean)); types = ALL_TYPES;
+    if(!qs.length){ document.getElementById('msg').textContent = '目前沒有錯題紀錄，先做其他範圍吧！'; return; }
+  } else { const s = DATA.find(x => String(x.no) === which); qs = s.items.map(q => Object.assign({session:s.no}, q)); types = s.types; }
+  S = { mode, types, qs, i: 0, results: [], label: which === 'mix' ? '混合練習' : which === 'wrong' ? '錯題重做' : DATA.find(x=>String(x.no)===which).title };
+  document.getElementById('who').textContent = mode === 'scaffold' ? '鷹架模式' : '進階模式';
+  question();
+}
+
+// ---------- 作答 ----------
+function question(){
+  const q = S.qs[S.i];
+  const r = { id: q.id, clueFirst: null, clueTries: 0, type: null, meaning: null, answer: null, zhHint: false };
+  S.cur = { q, r, step: 1, toks: tokenize(q), sel: new Set(), zh: shuffle(q.opts.map(o => o[1])) };
+  render();
+}
+
+function stepsBar(step){
+  return `<div class="steps">${['① 線索詞','② 類型','③ 中文意思','④ 答案'].map((t,i)=>`<span class="${i+1<step?'done':i+1===step?'now':''}">${t}</span>`).join('')}</div>`;
+}
+
+function stemHTML(c, reveal){
+  return c.toks.map((t,i) => {
+    if(t.blank) return `<span class="blank">${esc(t.text)}</span> `;
+    let cls = 'tok';
+    if(reveal){ if(t.clue) cls += ' clue'; else if(c.sel.has(i)) cls += ' miss'; }
+    else { if(c.sel.has(i)) cls += ' sel'; if(c.hint && t.clue) cls += ' hint'; }
+    return `<span class="${cls}" data-i="${i}">${esc(t.text)}</span> `;
+  }).join('');
+}
+
+function render(){
+  const c = S.cur, q = c.q, n = S.qs.length;
+  const reveal = c.step > 1;
+  let body = '';
+  if(c.step === 1){
+    body = `<p class="ask">① 點出題目裡的線索詞（可以點好幾個字），再按「確認」</p>${c.fb||''}
+      <div class="actions"><button class="btn ghost small" id="clr">清除</button><button class="btn" id="ok1" ${c.sel.size?'':'disabled'}>確認</button></div>`;
+  } else if(c.step === 2){
+    body = `${c.fb1||''}<p class="ask">② 這題是哪一種線索？</p><div class="opts">${S.types.map(t=>`<button class="opt" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
+  } else if(c.step === 3){
+    body = `${c.fb2||''}<p class="ask">③ 空格最可能是什麼意思？</p><div class="opts">${c.zh.map(z=>`<button class="opt" data-z="${esc(z)}">${esc(z)}</button>`).join('')}</div>`;
+  } else if(c.step === 4){
+    body = `${c.fb3||''}<p class="ask">④ 選出英文答案</p><div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-a="${'ABCD'[i]}">(${'ABCD'[i]}) ${esc(o[0])}${c.r.zhHint?`<small>${esc(o[1])}</small>`:''}</button>`).join('')}</div>${S.mode==='scaffold'&&!c.r.zhHint?`<div class="actions"><button class="btn ghost small" id="zh">看中文提示</button></div>`:''}`;
+  } else {
+    body = c.final;
+  }
+  $app.innerHTML = `<div class="progress"><span>${esc(S.label)}</span><span>第 ${S.i+1} / ${n} 題</span></div>
+    <div class="bar"><div style="width:${S.i/n*100}%"></div></div>
+    <div class="card">${stepsBar(c.step)}<div class="src">[${esc(q.src)}]</div>
+    <div class="stem ${reveal?'locked':''}">${stemHTML(c, reveal)}</div>${body}</div>`;
+  bind();
+}
+
+function bind(){
+  const c = S.cur, q = c.q;
+  if(c.step === 1){
+    document.querySelectorAll('.tok').forEach(el => el.onclick = () => { const i = +el.dataset.i; c.sel.has(i) ? c.sel.delete(i) : c.sel.add(i); render(); });
+    document.getElementById('clr').onclick = () => { c.sel.clear(); render(); };
+    document.getElementById('ok1').onclick = checkClue;
+  }
+  if(c.step === 2) document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => {
+    c.r.type = b.dataset.t === q.type;
+    c.fb2 = c.r.type ? `<div class="fb ok">✓ 對，是「${esc(q.type)}」。</div>` : `<div class="fb no">這題是「${esc(q.type)}」。你選了「${esc(b.dataset.t)}」，回去看看線索詞的位置和信號詞。</div>`;
+    c.step = 3; render();
+  });
+  if(c.step === 3) document.querySelectorAll('[data-z]').forEach(b => b.onclick = () => {
+    const right = q.opts['ABCD'.indexOf(q.ans)][1];
+    c.r.meaning = b.dataset.z === right;
+    c.fb3 = c.r.meaning ? `<div class="fb ok">✓ 對！空格的意思是「${esc(right)}」。${esc(q.meaning)}</div>` : `<div class="fb no">空格應該是「${esc(right)}」：${esc(q.meaning)}</div>`;
+    c.step = 4; render();
+  });
+  if(c.step === 4){ document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => finishQ(b.dataset.a)); const z = document.getElementById('zh'); if(z) z.onclick = () => { c.r.zhHint = true; render(); }; }
+  if(c.step === 5){ document.getElementById('next').onclick = next; }
+}
+
+function checkClue(){
+  const c = S.cur, picked = [...c.sel];
+  const hit = picked.some(i => c.toks[i].clue);
+  c.r.clueTries++;
+  if(c.r.clueFirst === null) c.r.clueFirst = hit;
+  const clueText = c.q.clue.map(esc).join('」、「');
+  if(hit){
+    c.fb1 = `<div class="fb ok">✓ 找到了！完整的線索是「${clueText}」（綠色）。</div>`;
+    c.step = 2; render(); return;
+  }
+  if(c.r.clueTries < 2){
+    c.hint = S.mode === 'scaffold';
+    c.sel.clear();
+    c.fb = `<div class="fb no">再找一次。${S.mode==='scaffold'?'線索在虛線底線附近。':'想想：哪些字在說明空格的原因、相反、或例子？'}</div>`;
+    render(); return;
+  }
+  c.fb1 = `<div class="fb no">線索是「${clueText}」（綠色）。下次先找這類字。</div>`;
+  c.step = 2; render();
+}
+
+function finishQ(a){
+  const c = S.cur, q = c.q, r = c.r;
+  r.answer = a === q.ans;
+  db.wrong = db.wrong.filter(id => id !== q.id);
+  if(!r.answer || !r.clueFirst || r.zhHint) db.wrong.push(q.id);
+  S.results.push(r);
+  save(db);
+  let diag = '';
+  r.vocabGap = r.meaning && (!r.answer || r.zhHint);
+  if(!r.answer && r.meaning) diag = '<b>推理對了，單字還不熟</b>：看上面四個選項的中文，記住正確答案這個字。';
+  else if(r.answer && r.zhHint) diag = '<b>答對了</b>，不過有看中文提示，這個字要再熟一點。';
+  else if(!r.answer) diag = '<b>推理需要再練</b>：回到線索詞，再想一次空格是什麼意思。';
+  else diag = '<b>答對了！</b>';
+  const opts = q.opts.map((o,i)=>{ const L='ABCD'[i]; const cls = L===q.ans?'right':(L===a?'wrong':''); return `<button class="opt ${cls}" disabled>(${L}) ${esc(o[0])}<small>${esc(o[1])}</small></button>`; }).join('');
+  c.final = `${c.fb3||''}<div class="opts" style="margin-top:12px">${opts}</div>
+    <div class="fb ${r.answer?'ok':'no'}">${diag}<br>${esc(q.trap)}</div>
+    <div class="actions"><button class="btn" id="next">${S.i+1<S.qs.length?'下一題':'看結果'}</button></div>`;
+  c.step = 5; render();
+}
+
+function next(){ S.i++; if(S.i < S.qs.length) question(); else summary(); }
+
+// ---------- 結果 ----------
+function pct(arr, k){ const v = arr.filter(r => r[k] !== null); return v.length ? Math.round(v.filter(r=>r[k]).length / v.length * 100) : 0; }
+function summary(){
+  const R = S.results;
+  const reasonOnly = R.filter(r => r.vocabGap).length;
+  const entry = { date: new Date().toLocaleString('zh-TW'), label: S.label, mode: S.mode, n: R.length,
+    clue: pct(R,'clueFirst'), type: pct(R,'type'), meaning: pct(R,'meaning'), answer: pct(R,'answer'), vocabGap: reasonOnly };
+  db.log.push(entry); save(db);
+  const wrongRows = R.filter(r => !r.answer || !r.clueFirst || r.zhHint).map(r => { const q = qById(r.id); return `<tr><td>${esc(q.src)}</td><td>${r.clueFirst?'✓':'✗'}</td><td>${r.type?'✓':'✗'}</td><td>${r.meaning?'✓':'✗'}</td><td>${r.answer?(r.zhHint?'✓（看中文）':'✓'):'✗'}</td></tr>`; }).join('');
+  $app.innerHTML = `<div class="card"><h2>練習結果｜${esc(S.label)}</h2>
+    <table><tr><th>① 第一次就找到線索</th><th>② 類型判斷</th><th>③ 中文意思</th><th>④ 答對</th></tr>
+    <tr><td>${entry.clue}%</td><td>${entry.type}%</td><td>${entry.meaning}%</td><td>${entry.answer}%</td></tr></table>
+    <p>共 ${R.length} 題。其中 <b>${reasonOnly}</b> 題是「中文意思選對、英文答錯」，或看了中文提示，代表卡在單字。</p>
+    ${wrongRows?`<h2 style="margin-top:16px">需要再看的題目</h2><table><tr><th>題目</th><th>①</th><th>②</th><th>③</th><th>④</th></tr>${wrongRows}</table><p class="muted">這些題目已加進「錯題重做」。</p>`:'<p>全部第一次就找到線索而且答對！</p>'}
+    <div class="actions"><button class="btn ghost" id="rec">練習紀錄</button><button class="btn" id="home">回首頁</button></div></div>`;
+  document.getElementById('home').onclick = home;
+  document.getElementById('rec').onclick = records;
+}
+
+// ---------- 紀錄（老師看） ----------
+function records(){
+  const rows = db.log.map(e => `<tr><td class="l">${esc(e.date)}</td><td class="l">${esc(e.label)}</td><td>${e.mode==='scaffold'?'鷹架':'進階'}</td><td>${e.n}</td><td>${e.clue}%</td><td>${e.type}%</td><td>${e.meaning}%</td><td>${e.answer}%</td><td>${e.vocabGap}</td></tr>`).reverse().join('');
+  $app.innerHTML = `<div class="card"><h2>練習紀錄（這台裝置）</h2>
+    ${rows?`<div style="overflow-x:auto"><table><tr><th>時間</th><th>範圍</th><th>模式</th><th>題數</th><th>①線索</th><th>②類型</th><th>③意思</th><th>④答對</th><th>卡在單字</th></tr>${rows}</table></div>`:'<p>還沒有紀錄。</p>'}
+    <p class="muted">「卡在單字」＝中文意思選對，但英文答錯或看了中文提示的題數。不記錄姓名；紀錄只存在這台裝置的瀏覽器裡，不會上傳，換裝置或清除瀏覽資料就會不見。</p>
+    <div class="actions"><button class="btn ghost" id="csv">下載 CSV</button><button class="btn ghost" id="clear">清除全部紀錄</button><button class="btn" id="home">回首頁</button></div></div>`;
+  document.getElementById('home').onclick = home;
+  document.getElementById('clear').onclick = () => { if(confirm('確定要清除這台裝置上的練習紀錄和錯題嗎？')){ db = {log:[], wrong:[]}; save(db); records(); } };
+  document.getElementById('csv').onclick = () => {
+    const lines = [['時間','範圍','模式','題數','線索%','類型%','意思%','答對%','卡在單字題數']];
+    db.log.forEach(e => lines.push([e.date,e.label,e.mode==='scaffold'?'鷹架':'進階',e.n,e.clue,e.type,e.meaning,e.answer,e.vocabGap]));
+    const csv = '﻿' + lines.map(l => l.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.download = '詞彙線索練習紀錄.csv'; a.click();
+  };
+}
+
+home();
+</script>
+</body>
+</html>
