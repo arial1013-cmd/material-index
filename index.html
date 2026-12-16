@@ -16,6 +16,7 @@
     --g12:#B98530;
     --basic:#A45C46;
     --math:#5B4F8A;
+    --exam:#2F6F6A;
     --font-serif:"Noto Serif TC","PMingLiU",serif;
     --font-sans:"Noto Sans TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;
   }
@@ -67,6 +68,7 @@
   .tab[data-cat="g12"].active{background:var(--g12);border-color:var(--g12);color:#fff;}
   .tab[data-cat="basic"].active{background:var(--basic);border-color:var(--basic);color:#fff;}
   .tab[data-cat="math"].active{background:var(--math);border-color:var(--math);color:#fff;}
+  .tab[data-cat="exam"].active{background:var(--exam);border-color:var(--exam);color:#fff;}
   .tab[data-cat="all"].active{background:var(--ink);border-color:var(--ink);color:#fff;}
   .tab:focus, #searchInput:focus{outline:2px solid var(--ink);outline-offset:1px;}
   #searchInput{
@@ -94,6 +96,7 @@
   .card[data-cat="g12"]{border-left-color:var(--g12);}
   .card[data-cat="basic"]{border-left-color:var(--basic);}
   .card[data-cat="math"]{border-left-color:var(--math);}
+  .card[data-cat="exam"]{border-left-color:var(--exam);}
   .card-main{flex:1;min-width:0;}
   .card-title{
     font-family:var(--font-serif);
@@ -163,7 +166,7 @@
     <summary>如何新增教材</summary>
     <p>在下方 &lt;script&gt; 裡的 <code>materialsData</code> 陣列新增一筆資料即可,格式如下:</p>
     <pre>{
-  grade: 'g10',        // g10 / g11 / g12 / basic / math
+  grade: 'g10',        // g10 / g11 / g12 / basic / math / exam
   title: '教材名稱',
   unit: 'Unit 3',      // 單元或課次,沒有可留空字串
   tags: ['文法','時態'], // 標籤,用於搜尋
@@ -192,13 +195,14 @@ const materialsData = [
   { grade:'basic', title:'Be動詞綜合練習(all)', unit:'', tags:['文法','be動詞'], url:'materials/basic/be-verb-comprehensive-practice.html' },
   { grade:'basic', title:'Be動詞否定句練習', unit:'', tags:['文法','be動詞','否定句'], url:'materials/basic/be-verb-negative-practice.html' },
   { grade:'math', title:'三角比探索(Level 0)', unit:'', tags:['三角函數','基礎'], url:'math/triangle-ratio-explorer.html' },
+  { grade:'exam', title:'身障甄試 高頻字練習（英文＋國文，110–115）', unit:'身障甄試', tags:['身障甄試','單字','成語','國文'], url:'materials/exam/exam-high-freq-words.html' },
   { grade:'math', title:'單位圓探索(Level 1)', unit:'', tags:['三角函數'], url:'math/trig-explorer.html' },
   { grade:'math', title:'正弦函數的圖形(轉圈的高度)', unit:'高二上·第二單元', tags:['三角函數','正弦函數'], url:'math/sine-graph.html' },
   { grade:'math', title:'向量的兩個方向(一條邊，兩個方向)', unit:'高二上·平面向量', tags:['平面向量','向量相等'], url:'math/vector-two-directions.html' }
 ];
 // -------------------------------------------
 
-const gradeLabels = { g10:'高一英文', g11:'高二英文', g12:'高三英文', basic:'基礎練習', math:'數學' };
+const gradeLabels = { g10:'高一英文', g11:'高二英文', g12:'高三英文', basic:'基礎練習', math:'數學', exam:'大考複習' };
 
 const tabsEl = document.getElementById('tabs');
 const cardListEl = document.getElementById('cardList');
@@ -210,7 +214,8 @@ const tabDefs = [
   { key:'g11', label:'高二英文' },
   { key:'g12', label:'高三英文' },
   { key:'basic', label:'基礎練習' },
-  { key:'math', label:'數學' }
+  { key:'math', label:'數學' },
+  { key:'exam', label:'大考複習' }
 ];
 
 let activeTab = localStorage.getItem('materialsActiveTab') || 'all';
