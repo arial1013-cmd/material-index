@@ -20,6 +20,7 @@
     --g12:#E25A8C; --g12-tint:#FBE1EC; --g12-deep:#A8305F;
     --basic:#5FB05B; --basic-tint:#E3F3DE; --basic-deep:#357A33;
     --math:#9178D6; --math-tint:#ECE5FA; --math-deep:#5E459E;
+    --exam:#2F6F6A; --exam-tint:#DCEEEC; --exam-deep:#1D4A47;
 
     --font-display:"Baloo 2","Noto Sans TC",sans-serif;
     --font-body:"Noto Sans TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;
@@ -38,7 +39,7 @@
   .wave{
     height:16px;
     margin:0 0 28px;
-    background:linear-gradient(90deg,var(--g10),var(--g11),var(--g12),var(--basic),var(--math));
+    background:linear-gradient(90deg,var(--g10),var(--g11),var(--g12),var(--basic),var(--math),var(--exam));
     border-radius:0 0 16px 16px;
     position:relative;
     overflow:visible;
@@ -104,6 +105,7 @@
   .tab[data-cat="g12"].active{background:var(--g12);border-color:var(--g12);color:#fff;}
   .tab[data-cat="basic"].active{background:var(--basic);border-color:var(--basic);color:#fff;}
   .tab[data-cat="math"].active{background:var(--math);border-color:var(--math);color:#fff;}
+  .tab[data-cat="exam"].active{background:var(--exam);border-color:var(--exam);color:#fff;}
   .tab[data-cat="all"].active{background:var(--ink);border-color:var(--ink);color:#fff;}
   .tab:focus-visible, #searchInput:focus-visible{outline:3px solid var(--g11);outline-offset:2px;}
 
@@ -162,6 +164,7 @@
   .card[data-cat="g12"]{--tint:var(--g12-tint); --deep:var(--g12-deep); --accent:var(--g12);}
   .card[data-cat="basic"]{--tint:var(--basic-tint); --deep:var(--basic-deep); --accent:var(--basic);}
   .card[data-cat="math"]{--tint:var(--math-tint); --deep:var(--math-deep); --accent:var(--math);}
+  .card[data-cat="exam"]{--tint:var(--exam-tint); --deep:var(--exam-deep); --accent:var(--exam);}
   .card:hover{
     transform:translateY(-3px);
     box-shadow:0 12px 20px -10px var(--accent);
@@ -266,7 +269,7 @@
   <div class="wave" aria-hidden="true"><span class="fish">🐟</span></div>
   <header>
     <h1>教材索引</h1>
-    <p class="subtitle">高一到高三的英文互動練習,加上基礎練習和數學 —— 想找哪一份教材,點一下卡片就打開(學習單另外放在 Google Drive)。</p>
+    <p class="subtitle">高一到高三的英文互動練習,加上基礎練習、數學和大考複習 —— 想找哪一份教材,點一下卡片就打開(學習單另外放在 Google Drive)。</p>
   </header>
   <div class="controls">
     <div class="tabs" id="tabs"></div>
@@ -280,13 +283,13 @@
     <summary>如何新增教材</summary>
     <p>在下方 &lt;script&gt; 裡的 <code>materialsData</code> 陣列新增一筆資料即可,格式如下:</p>
     <pre>{
-  grade: 'g10',        // g10 / g11 / g12 / basic / math
+  grade: 'g10',        // g10 / g11 / g12 / basic / math / exam
   title: '教材名稱',
   unit: 'Unit 3',      // 單元或課次,沒有可留空字串
   tags: ['文法','時態'], // 標籤,用於搜尋
   url: 'materials/g10/xxx.html' // repo 裡 materials/年級/ 資料夾中該檔案的相對路徑
 }</pre>
-    <p>教材本體(HTML檔)請放在這個 repo 的 <code>materials/年級代碼/</code> 資料夾裡(例如 <code>materials/g11/</code>、<code>materials/basic/</code>),url 填相對路徑即可。</p>
+    <p>教材本體(HTML檔)請放在這個 repo 的 <code>materials/年級代碼/</code> 資料夾裡(例如 <code>materials/g11/</code>、<code>materials/basic/</code>、<code>materials/exam/</code>),url 填相對路徑即可。</p>
   </details>
 </div>
 
@@ -295,23 +298,30 @@
 const materialsData = [
   { grade:'g11', title:'高二第三冊 L1 片語文法', unit:'L1', tags:['文法','片語'], url:'materials/g11/g11-l1-phrases-grammar.html' },
   { grade:'g11', title:'高二第三冊 L1 單字', unit:'L1', tags:['單字'], url:'materials/g11/g11-l1-vocab.html' },
+  { grade:'g11', title:'高二 L4 Day of the Dead 練習', unit:'L4', tags:['文法','片語','單字'], url:'materials/g11/g11-l4-day-of-the-dead.html' },
+  { grade:'g11', title:'高二 L5 Kyoto 練習', unit:'L5', tags:['文法','片語','單字'], url:'materials/g11/g11-l5-kyoto.html.html' },
+  { grade:'g11', title:'高二 L7 Bodies Speak Louder Than Words 練習(標題待確認)', unit:'L7', tags:['文法','片語','單字'], url:'materials/g11/g11-l7-Bodies-Speak-Louder-Than-Words.html' },
+  { grade:'g11', title:'高二 L8 Elephant Abuse 練習(標題待確認)', unit:'L8', tags:['文法','片語','單字'], url:'materials/g11/g11-l8-Elephant-Abuse.html' },
+  { grade:'g12', title:'身障甄試英文 詞彙線索練習', unit:'身障甄試', tags:['身障甄試','單字'], url:'materials/g12/g12-exam-vocab-clues.html' },
   { grade:'g12', title:'高三第五冊 L1 單字(The Road Not Taken)', unit:'L1', tags:['單字'], url:'materials/g12/g12-l1-road-not-taken-vocab.html' },
   { grade:'g12', title:'高三第五冊 L1 片語文法(The Road Not Taken)', unit:'L1', tags:['文法','片語'], url:'materials/g12/g12-l1-road-not-taken-phrases-grammar.html' },
-  { grade:'g11', title:'高二 L4 Day of the Dead 練習', unit:'L4', tags:['文法','片語','單字'], url:'materials/g11/g11-l4-day-of-the-dead.html' },
-  { grade:'g11', title:'高二 L5 Kyoto 練習', unit:'L5', tags:['文法','片語','單字'], url:'materials/g11/g11-l5-kyoto.html' },
   { grade:'g12', title:'高三 L4 Lab-Grown Meat 練習', unit:'L4', tags:['文法','片語','單字'], url:'materials/g12/g12-l4-lab-grown-meat.html' },
   { grade:'g12', title:'複合形容詞三判斷(L4 補充)', unit:'L4', tags:['文法','複合形容詞'], url:'materials/g12/g12-l4-compound-adjectives.html' },
+  { grade:'g12', title:'高三 L5 Venice 練習(標題待確認)', unit:'L5', tags:['文法','片語','單字'], url:'materials/g12/g12-l5-venice.html' },
   { grade:'basic', title:'高中基礎文法總複習', unit:'', tags:['文法','基礎'], url:'materials/basic/high-school-grammar-review.html' },
   { grade:'basic', title:'Be動詞綜合練習(all)', unit:'', tags:['文法','be動詞'], url:'materials/basic/be-verb-comprehensive-practice.html' },
   { grade:'basic', title:'Be動詞否定句練習', unit:'', tags:['文法','be動詞','否定句'], url:'materials/basic/be-verb-negative-practice.html' },
   { grade:'math', title:'三角比探索(Level 0)', unit:'', tags:['三角函數','基礎'], url:'math/triangle-ratio-explorer.html' },
   { grade:'math', title:'單位圓探索(Level 1)', unit:'', tags:['三角函數'], url:'math/trig-explorer.html' },
-  { grade:'math', title:'正弦函數的圖形(轉圈的高度)', unit:'高二上·第二單元', tags:['三角函數','正弦函數'], url:'math/sine-graph.html' }
+  { grade:'math', title:'正弦函數的圖形(轉圈的高度)', unit:'高二上·第二單元', tags:['三角函數','正弦函數'], url:'math/sine-graph.html' },
+  { grade:'math', title:'向量的兩個方向(標題待確認)', unit:'', tags:['向量'], url:'math/vector-two-directions.html' },
+  { grade:'exam', title:'身障甄試 高頻字練習(英文＋國文,110–115)', unit:'身障甄試', tags:['身障甄試','單字','成語','國文'], url:'materials/exam/exam-high-freq-words.html' },
+  { grade:'exam', title:'大考單字 Level 1–5(標題待確認)', unit:'', tags:['單字'], url:'materials/exam/exam-vocab-levels-1-5.html' }
 ];
 // -------------------------------------------
 
-const gradeLabels = { g10:'高一英文', g11:'高二英文', g12:'高三英文', basic:'基礎練習', math:'數學' };
-const gradeIcons  = { g10:'🌱', g11:'🌿', g12:'🎯', basic:'📘', math:'📐' };
+const gradeLabels = { g10:'高一英文', g11:'高二英文', g12:'高三英文', basic:'基礎練習', math:'數學', exam:'大考複習' };
+const gradeIcons  = { g10:'🌱', g11:'🌿', g12:'🎯', basic:'📘', math:'📐', exam:'📝' };
 
 const tabsEl = document.getElementById('tabs');
 const cardListEl = document.getElementById('cardList');
@@ -323,7 +333,8 @@ const tabDefs = [
   { key:'g11', label:'高二英文' },
   { key:'g12', label:'高三英文' },
   { key:'basic', label:'基礎練習' },
-  { key:'math', label:'數學' }
+  { key:'math', label:'數學' },
+  { key:'exam', label:'大考複習' }
 ];
 
 let activeTab = localStorage.getItem('materialsActiveTab') || 'all';
