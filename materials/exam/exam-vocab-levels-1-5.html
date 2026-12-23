@@ -156,9 +156,10 @@ const STORE = 'pawVocab.v1';
 const $app = document.getElementById('app');
 
 // ---------- 儲存 ----------
-const blank = () => ({ pet: '', treats: 0, best: {}, known: {}, wrong: [], pets: {}, petCount: 0, feeds: {}, owned: {}, wear: {}, buddy: null, reported: {}, repQueue: [], order: 2 });
+const blank = () => ({ pet: '', treats: 0, best: {}, known: {}, wrong: [], pets: {}, petCount: 0, feeds: {}, owned: {}, wear: {}, buddy: null, reported: {}, repQueue: [], order: 2, won: {} });
 function load(){ try{ const o = JSON.parse(localStorage.getItem(STORE)) || {order: 2};
   if(o.order !== 2){ o.best = {}; o.order = 2; }   // 分組重新打亂過，舊的各組最佳分數對不上，歸零
+  if(!o.won){ o.won = {}; Object.keys(o.best || {}).forEach(k => { if(o.best[k] >= 80) o.won[k] = 1; }); }   // 舊紀錄：過關的組算已經領過
   return Object.assign(blank(), o); }catch(e){ return blank(); } }
 function save(){ try{ localStorage.setItem(STORE, JSON.stringify(db)); }catch(e){} }
 let db = load();
@@ -656,6 +657,29 @@ async function sendReports(){
 sendReports();
 addEventListener('online', sendReports);
 
+// ---------- 老師在試算表「改成」欄填的中文 ----------
+const FIX_STORE = 'pawVocab.fix';
+const ORIGINAL = WORDS.map(w => w[3]);
+function tidyZh(t, old){   // 統一標點；沒寫詞性時，只換第一個意思，詞性照舊
+  t = t.replace(/[;\n]+/g, '；').replace(/[,，]/g, '、').replace(/([a-z]\.)\s+/g, '$1').replace(/\s*([；、])\s*/g, '$1').trim();
+  if(/^[a-z]+\./.test(t)) return t;
+  const segs = old.split('；'); segs[0] = posOf(segs[0]) + t; return segs.join('；');
+}
+function applyFixes(list){
+  WORDS.forEach((w, i) => { w[3] = ORIGINAL[i]; });
+  list.forEach(f => { if(!Array.isArray(f) || typeof f[3] !== 'string' || !f[3].trim()) return;
+    WORDS.forEach((w, i) => { if(w[0] === f[0] && (!f[1] || w[1] === f[1]) && (!f[2] || w[2] === f[2])) w[3] = tidyZh(f[3], ORIGINAL[i]); }); });
+}
+async function loadFixes(){
+  if(!canReport()) return;
+  try{ applyFixes(JSON.parse(localStorage.getItem(FIX_STORE)) || []); }catch(e){}   // 先用上次下載的，沒有網路也能用
+  try{
+    const r = await (await fetch(REPORT_URL + '?fix=1')).json();
+    if(r.ok && Array.isArray(r.fixes)){ applyFixes(r.fixes); localStorage.setItem(FIX_STORE, JSON.stringify(r.fixes)); }
+  }catch(e){}
+}
+loadFixes();
+
 // ---------- 共用元件 ----------
 function topbar(){
   ensureBuddy();
@@ -682,7 +706,7 @@ function home(){
   const lv = [1,2,3,4,5].map(l => { const idx = LEVELS[l-1], k = knownIn(idx);
     return `<button class="tile" data-l="${l}"><b>第 ${l} 級</b><span class="muted">${idx.length} 字｜已會 ${k}</span><div class="bar"><div style="width:${k/idx.length*100}%"></div></div></button>`; }).join('');
   const petsGot = Object.keys(db.pets).length;
-  $app.innerHTML = `<div class="card">${mascot('happy', `今天想練哪一級？每一組 ${GROUP_SIZE} 個字，一組練完分數 80 分以上，就會有一位新朋友來找你！`)}</div>
+  $app.innerHTML = `<div class="card">${mascot('happy', `今天想練哪一級？每一組 ${GROUP_SIZE} 個字，第一次拿到 80 分以上，就會有一位新朋友來找你！`)}</div>
     <div class="card"><h2>選擇級別</h2><div class="grid g5">${lv}</div></div>
     <div class="card"><div class="row">
       <button class="btn" id="care">${treatIcon()} 照顧${partner().n}</button>
@@ -705,9 +729,9 @@ function levelPage(l){
   topbar();
   const gs = GROUPS[l-1];
   const cells = gs.map((g,i) => { const b = db.best[l+'-'+i]; const k = knownIn(g);
-    return `<button class="tile grp" data-g="${i}"><b>第 ${i+1} 組</b><div class="paws">${paws(b)}</div><span class="muted">${k}/${g.length}</span></button>`; }).join('');
+    return `<button class="tile grp" data-g="${i}"><b>第 ${i+1} 組${db.won[l+'-'+i] ? '' : ' 🎁'}</b><div class="paws">${paws(b)}</div><span class="muted">${k}/${g.length}</span></button>`; }).join('');
   $app.innerHTML = `<div class="card"><div class="row"><button class="btn ghost small" id="back">← 回首頁</button><h2 style="margin:0">第 ${l} 級｜${LEVELS[l-1].length} 字</h2></div>
-    <p class="muted">🐾 代表最佳分數：60 分一個、80 分兩個、95 分三個。</p><div class="grid gg">${cells}</div></div>`;
+    <p class="muted">🐾 代表最佳分數：60 分一個、80 分兩個、95 分三個。<br>🎁 代表這一組還有一隻動物在等你，拿到 80 分就會出現，每組只有一次。</p><div class="grid gg">${cells}</div></div>`;
   document.getElementById('back').onclick = home;
   document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => groupPage(l, +b.dataset.g));
 }
@@ -753,10 +777,15 @@ function cards(ids, back){
 }
 
 // ---------- 測驗 ----------
+// 意思重疊或發音相同的字，不能同時當選項，不然會有兩個答案都對
+const senses = i => W(i)[3].split('；').flatMap(x => meanOf(x).split('、')).map(x => x.trim()).filter(Boolean);
+const SOUND = 'see sea|two too to|right write|hear here|by buy bye|for four|know no|new knew|one won|son sun|week weak|meet meat|eye I|our hour|their there|wear where|wait weight|way weigh|whole hole|wood would|road rode|sail sale|tail tale|mail male|pair pear pare|plane plain|piece peace|flour flower|blue blew|red read|sew so sow|steal steel|break brake|bear bare|deer dear|hair hare|heal heel|knight night|not knot|principal principle|role roll|root route|sight site cite|stair stare|waist waste|war wore|which witch|board bored|cell sell|cent scent sent|course coarse|die dye|fair fare|great grate|heard herd|higher hire|idle idol|in inn|key quay|lesson lessen|made maid|main mane|passed past|pause paws|pray prey|rain reign rein|raise rays|sauce source|scene seen|sole soul|some sum|storey story|threw through|toe tow|vain vein|bury berry|council counsel|cereal serial|aisle isle|altar alter|ate eight|ball bawl|band banned|beat beet|be bee|berth birth|bow bough|bread bred|ceiling sealing|check cheque|chord cord|complement compliment|desert dessert|dual duel|fir fur|flea flee|foul fowl|gene jean|hi high|loan lone|mussel muscle|mist missed|naval navel|pole poll|pore pour|profit prophet|sweet suite|tire tyre|wine whine|yoke yolk'.split('|').map(x => x.split(' '));
+const soundOf = i => { const w = base(i).toLowerCase(); return SOUND.findIndex(g => g.includes(w)); };
+function clash(i, j){ const a = senses(i), so = soundOf(i); return senses(j).some(x => a.includes(x)) || (so >= 0 && so === soundOf(j)); }
 function distractors(i, field){
   // 同級、優先同詞性；避免中文或英文重複
   const lvl = W(i)[2], pos = posOf(firstSeg(i));
-  const pool = LEVELS[lvl-1].filter(j => j !== i);
+  const pool = LEVELS[lvl-1].filter(j => j !== i && !clash(i, j));
   const same = shuffle(pool.filter(j => posOf(firstSeg(j)) === pos));
   const other = shuffle(pool);
   const out = [], seen = new Set([field(i)]);
@@ -861,7 +890,9 @@ function quiz(mode, ids, ctx){
       const key = ctx.l + '-' + ctx.g;
       const before = db.best[key];
       db.best[key] = Math.max(before || 0, score);
-      if(score >= 80){
+      if(score >= 80 && db.won[key]) petMsg = '<div class="card"><p style="margin:0">這一組的動物已經來過了。換一組有 🎁 的，就能遇見新朋友！</p></div>';
+      else if(score >= 80){   // 每一組只會來一隻
+        db.won[key] = 1;
         // 隨機出現：先從還沒收集到的抽，全部收集完才會重複
         const left = PETS.map((_, k) => k).filter(k => !db.pets[k] && k !== LEGEND);
         const from = left.length ? left : db.pets[LEGEND] ? PETS.map((_, k) => k).filter(k => k !== LEGEND) : [LEGEND];
@@ -915,7 +946,7 @@ function album(){
   const parts = Object.keys(KINDS).map(kd => { const ks = PETS.map((_, k) => k).filter(k => PETS[k].k === kd);
     return `<h3 class="kd">${KINDS[kd].t} <span class="muted">${ks.filter(k => db.pets[k]).length} / ${ks.length}</span></h3><div class="grid ga">${ks.map(k => cell(PETS[k], k)).join('')}</div>`; }).join('');
   $app.innerHTML = `<div class="card"><div class="row"><button class="btn ghost small" id="back">← 回首頁</button><h2 style="margin:0">動物圖鑑｜${Object.keys(db.pets).length} / ${PETS.length}</h2></div>
-    <p class="muted">任何一組測驗拿到 80 分以上，就會隨機來一隻還沒收集到的動物。收集完全部，牠們還會再來玩（數量會增加）。點一隻動物，可以餵牠、幫牠打扮。</p>
+    <p class="muted">每一組第一次拿到 80 分以上，就會隨機來一隻還沒收集到的動物；同一組重複練習不會再來。點一隻動物，可以餵牠、幫牠打扮。</p>
     ${parts}</div>`;
   document.getElementById('back').onclick = home;
   document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => room(+b.dataset.k, album));
