@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>毛孩單字屋｜高中英文參考詞彙 1–5 級</title>
+<title>單字動物所｜高中英文參考詞彙 1–5 級</title>
 <style>
 :root{
   --bg:#FFF8EE; --card:#ffffff; --ink:#3b2f2a; --sub:#8a776c; --line:#eadcc9;
@@ -12,6 +12,13 @@
   --ok:#2F9E6E; --okl:#E3F5EC; --no:#D0573F; --nol:#FBE7E2;
 }
 body.cat{ --main:var(--cat); --mainl:var(--catl); }
+body.turtle{ --main:#3F8F5C; --mainl:#E2F2E6; }
+body.bird{ --main:#2F7FB8; --mainl:#E0EFF9; }
+body.farm{ --main:#A8692F; --mainl:#F8EBD8; }
+body.wild{ --main:#4F7F3A; --mainl:#E8F2DF; }
+body.sea{ --main:#1F7F95; --mainl:#DFF2F5; }
+body.legend{ --main:#A8202C; --mainl:#FBEFD0; }
+body.dino{ --main:#C9553F; --mainl:#FBE8E2; }
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:"Arial","Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;color:var(--ink);font-size:18px;line-height:1.55;
@@ -45,7 +52,7 @@ button{font-family:inherit;font-size:inherit;color:inherit}
 .grp{text-align:center;padding:10px 6px}
 .grp b{font-size:16px}
 .paws{font-size:14px;letter-spacing:1px;min-height:20px}
-.pick{display:flex;gap:12px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .pick .tile{flex:1;text-align:center}
 .pick .tile>svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto 8px}
 .mascot{display:flex;align-items:center;gap:12px}
@@ -77,16 +84,42 @@ button{font-family:inherit;font-size:inherit;color:inherit}
 table{width:100%;border-collapse:collapse;font-size:16px}
 th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
 th{color:var(--main)}
+.pet.legendary{border-color:#D9A520;box-shadow:0 0 0 3px #F6E2A0}
+.pet.legendary:not(.locked){background:#FFF9E6;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 18px 6px #F6C832}}
+.kd{margin:22px 0 10px;font-size:19px}
 .pet{text-align:center;border:2px solid var(--line);border-radius:14px;padding:8px;background:#fff}
 .pet>svg{width:100%;max-width:200px;height:auto;display:block;margin:0 auto 4px}
 .ga{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .pet.locked>svg{filter:brightness(0);opacity:.16}
 .pet small{display:block;font-size:16px}
 .pet small .muted{display:block;font-size:14px}
+.pet{color:inherit;width:100%;display:block}
+button.pet:not(:disabled){cursor:pointer}
+button.pet:not(:disabled):hover{border-color:var(--main)}
+.room{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:center;margin-top:14px}
+.stage{position:relative}
+.stage>svg{width:100%;height:auto;display:block}
+.stage i{position:absolute;bottom:45%;font-style:normal;font-size:28px;opacity:0;pointer-events:none;animation:rise 1.1s ease-out}
+@keyframes rise{0%{opacity:0;transform:translateY(30px)}25%{opacity:1}100%{opacity:0;transform:translateY(-90px)}}
+.lvl{margin:0 0 6px;font-size:20px}
+.says{list-style:none;margin:0;padding:0}
+.say{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);min-height:62px}
+.say:first-child{border-top:0}
+.say .speak{flex:none}
+.shop{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.item{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px;cursor:pointer;text-align:center}
+.item svg{width:100%;height:auto;display:block;margin-bottom:4px}
+.item b,.item span{display:block}
+.item:hover,.item.on{border-color:var(--main)}
+.item.on{background:var(--mainl)}
+.item.try{border-style:dashed;border-color:var(--main)}
+@media(prefers-reduced-motion:reduce){.stage i,.pop,.wiggle,.pet.legendary{animation:none!important}}
 .pop{animation:pop .5s}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1)}}
 .wiggle{animation:wig .5s}
 @keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@media(max-width:640px){.room{grid-template-columns:1fr}.stage{max-width:260px;margin:0 auto;width:100%}.shop{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.mascot>div>svg{width:92px}.ga{grid-template-columns:1fr 1fr}.opts{grid-template-columns:1fr}.qword{font-size:34px}.g2{grid-template-columns:1fr}}
 </style>
 </head>
@@ -106,7 +139,7 @@ const STORE = 'pawVocab.v1';
 const $app = document.getElementById('app');
 
 // ---------- 儲存 ----------
-const blank = () => ({ pet: '', treats: 0, best: {}, known: {}, wrong: [], pets: {}, petCount: 0 });
+const blank = () => ({ pet: '', treats: 0, best: {}, known: {}, wrong: [], pets: {}, petCount: 0, feeds: {}, owned: {}, wear: {}, buddy: null });
 function load(){ try{ return Object.assign(blank(), JSON.parse(localStorage.getItem(STORE)) || {}); }catch(e){ return blank(); } }
 function save(){ try{ localStorage.setItem(STORE, JSON.stringify(db)); }catch(e){} }
 let db = load();
@@ -125,9 +158,21 @@ const LEVELS = [1,2,3,4,5].map(levelIdx);
 function groupsOf(l){ const idx = LEVELS[l-1], gs=[]; const n = Math.floor(idx.length/GROUP_SIZE);
   for(let g=0; g<n; g++) gs.push(idx.slice(g*GROUP_SIZE, g===n-1 ? idx.length : (g+1)*GROUP_SIZE)); return gs; }
 const GROUPS = [1,2,3,4,5].map(groupsOf);
-const isDog = () => db.pet !== 'cat';
-const treatName = () => isDog() ? '骨頭' : '小魚乾';
-const treatIcon = () => isDog() ? '🦴' : '🐟';
+// 各類動物：名稱、點心、答對和答錯時說的話
+const KINDS = {
+  dog:    { t:'狗狗', food:'骨頭', i:'🦴', ok:['汪！答對了！','好棒，尾巴搖不停！','汪汪，再來一題！'], no:['汪？再想想看','沒關係，我們再記一次','嗅嗅…正確答案在這裡'] },
+  cat:    { t:'貓貓', food:'小魚乾', i:'🐟', ok:['喵～答對了！','真厲害，呼嚕呼嚕～','喵嗚，繼續加油！'], no:['喵？差一點點','別擔心，再看一次就記住了','喵嗚…答案是這個喔'] },
+  turtle: { t:'烏龜', food:'菜葉', i:'🥬', ok:['答對了，穩穩前進！','慢慢來，你做得很好！','又往前一步了！'], no:['不急，我們慢慢看','沒關係，再走一次','伸長脖子看…答案在這裡'] },
+  bird:   { t:'小鳥', food:'種子', i:'🌻', ok:['啾啾！答對了！','拍拍翅膀，好厲害！','啾～再飛高一點！'], no:['啾？再看一次','沒關係，休息一下再飛','啾啾…答案是這個'] },
+  dino:   { t:'恐龍', food:'肉肉', i:'🍖', ok:['吼！答對了！','太強了，地都在震！','吼吼，下一題！'], no:['吼？好像不太對','沒關係，恐龍也會忘記','吼…答案在這裡'] },
+  farm:   { t:'農場動物', food:'點心', i:'🌾', ok:['答對了，大豐收！','好棒，繞農場跑一圈！','做得好，下一題！'], no:['咦？再看一次','沒關係，慢慢學','答案在這裡，一起記住'] },
+  wild:   { t:'野生動物', food:'點心', i:'🌿', ok:['答對了，太厲害了！','整座森林都在拍手！','好眼力，再來一題！'], no:['嗯？差一點點','沒關係，再找找看','答案躲在這裡'] },
+  sea:    { t:'海洋動物', food:'小魚', i:'🐟', ok:['答對了，濺起大浪花！','好棒，游得真快！','咕嚕咕嚕，再來一題！'], no:['咕嚕？再想想看','沒關係，浮上來換口氣','答案在海底這裡'] },
+  legend: { t:'傳說動物', food:'龍珠', i:'🔮', ok:['答對了，風雲為你讓路！','了不起，金光閃閃！','好本事，再來一題！'], no:['無妨，再看一次','連我也花了千年才學會','答案在此，記住它'] },
+};
+const kindNow = () => KINDS[db.pet] || KINDS.dog;
+const treatName = () => iconName(partner());
+const treatIcon = () => icon(partner());
 
 // ---------- 發音 ----------
 let voice = null;
@@ -135,19 +180,21 @@ function pickVoice(){ try{ const vs = speechSynthesis.getVoices(); voice = vs.fi
 try{ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }catch(e){}
 function say(text){ try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=.85; if(voice) u.voice=voice; speechSynthesis.speak(u); }catch(e){} }
 
-// ---------- 毛孩插圖（和「資源班工作犬隊」入口網站同一套畫風） ----------
+// ---------- 動物插圖（和「資源班工作犬隊」入口網站同一套畫風） ----------
 const INK = '#1d1a1a', LINE = '#1b2b4b';
 const both = s => s + `<g transform="matrix(-1 0 0 1 220 0)">${s}</g>`;
 const smileEye = (x, y, c) => `<path d="M${x-10} ${y+3}q10 -13 20 0" fill="none" stroke="${c}" stroke-width="4.6" stroke-linecap="round"/>`;
+const heartEye = (x, y) => `<path d="M${x} ${y+13}C${x-22} ${y-2} ${x-12} ${y-16} ${x} ${y-6}C${x+12} ${y-16} ${x+22} ${y-2} ${x} ${y+13}z" fill="#e2405f" stroke="#fff" stroke-width="2.5"/>`;
 const dogEye = (x, y, c) => `<circle cx="${x}" cy="${y}" r="8.5" fill="${c||INK}"/>${c?`<circle cx="${x}" cy="${y}" r="4.8" fill="${INK}"/>`:''}<circle cx="${x+2.8}" cy="${y-3}" r="2.7" fill="#fff"/>`;
 const catEye = (x, y, c) => `<ellipse cx="${x}" cy="${y}" rx="11.5" ry="12" fill="${c}"/><ellipse cx="${x}" cy="${y}" rx="6" ry="9.5" fill="${INK}"/><circle cx="${x+3}" cy="${y-4.5}" r="3" fill="#fff"/>`;
-// mood：normal 睜眼、happy 瞇眼笑＋吐舌、think 眨一隻眼
+// mood：normal 睜眼、happy 瞇眼笑＋吐舌、think 眨一隻眼、love 愛心眼（感情滿級）
 const pairEyes = (draw, xl, xr, y, mood, cl, cr, line) =>
+  mood==='love' ? heartEye(xl,y) + heartEye(xr,y) :
   (mood==='happy' ? smileEye(xl,y,line) : draw(xl,y,cl)) + (mood==='normal' ? draw(xr,y,cr) : smileEye(xr,y,line));
 const dEyes = (m, c, y=92, line=INK) => pairEyes(dogEye, 83, 137, y, m, c, c, line);
 const cEyes = (m, c, line=INK, c2) => pairEyes(catEye, 80, 140, 96, m, c, c2||c, line);
-const dNose = (m, line=INK) => `${m==='happy'?'<path d="M101 134h18v14a9 9 0 0 1-18 0z" fill="#ef7f8d"/>':''}<path d="M110 122v10M110 132q-9 9-18 2M110 132q9 9 18 2" fill="none" stroke="${line}" stroke-width="3.4" stroke-linecap="round"/><path d="M97 113q13-8 26 0q1 11-13 14q-14-3-13-14z" fill="${INK}"/>`;
-const cNose = (m, line=INK, tip='#ec8f94', wh=line) => `${m==='happy'?'<path d="M103 131h14v9a7 7 0 0 1-14 0z" fill="#ef7f8d"/>':''}<path d="M110 121v7M110 128q-8 8-16 2M110 128q8 8 16 2" fill="none" stroke="${line}" stroke-width="3.2" stroke-linecap="round"/><path d="M101 113q9-4 18 0q-1 7-9 10q-8-3-9-10z" fill="${tip}"/>`
+const dNose = (m, line=INK) => `${m==='happy'||m==='love'?'<path d="M101 134h18v14a9 9 0 0 1-18 0z" fill="#ef7f8d"/>':''}<path d="M110 122v10M110 132q-9 9-18 2M110 132q9 9 18 2" fill="none" stroke="${line}" stroke-width="3.4" stroke-linecap="round"/><path d="M97 113q13-8 26 0q1 11-13 14q-14-3-13-14z" fill="${INK}"/>`;
+const cNose = (m, line=INK, tip='#ec8f94', wh=line) => `${m==='happy'||m==='love'?'<path d="M103 131h14v9a7 7 0 0 1-14 0z" fill="#ef7f8d"/>':''}<path d="M110 121v7M110 128q-8 8-16 2M110 128q8 8 16 2" fill="none" stroke="${line}" stroke-width="3.2" stroke-linecap="round"/><path d="M101 113q9-4 18 0q-1 7-9 10q-8-3-9-10z" fill="${tip}"/>`
   + both(`<path d="M62 116L34 111M62 124L35 128" stroke="${wh}" stroke-width="2.6" stroke-linecap="round" opacity=".6"/>`);
 const dBody = (c, chest, collar) => `<path d="M52 200q2-52 58-52t58 52z" fill="${c}"/>${chest?`<path d="M82 200q2-44 28-44t28 44z" fill="${chest}"/>`:''}<path d="M72 157q38 20 76 0l3 11q-41 21-82 0z" fill="${collar}"/><circle cx="110" cy="177" r="8" fill="#fff" stroke="${collar}" stroke-width="3"/>`;
 const cBody = (c, chest, collar) => `<path d="M58 200q2-52 52-52t52 52z" fill="${c}"/>${chest?`<path d="M86 200q2-44 24-44t24 44z" fill="${chest}"/>`:''}<path d="M74 153q36 16 72 0l2 10q-38 18-76 0z" fill="${collar}"/><circle cx="110" cy="171" r="7.5" fill="#f6c832" stroke="#a87c10" stroke-width="2"/><path d="M110 171v5" stroke="#a87c10" stroke-width="2.4" stroke-linecap="round"/>`;
@@ -162,7 +209,34 @@ const cSkull = c => `<path d="M42 100q0-56 68-56t68 56q0 54-68 54t-68-54z" fill=
 const cMuzzle = c => `<path d="M110 112q8-9 20-5q14 6 10 21q-6 17-30 17t-30-17q-4-15 10-21q12-4 20 5z" fill="${c}"/>`;
 const tabby = c => `<g fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"><path d="M110 49v20M94 51l4 15M126 51l-4 15"/>${both('<path d="M46 92l15 3M46 109l13-1M52 126l12-5"/>')}</g>`;
 
-const BG = { orange:'#E08A3C', purple:'#7B6FD0', blue:'#2f6fc4', red:'#d9483b', yellow:'#f6c832', green:'#3f9560', navy:'#24427c', sky:'#7fc0e4' };
+// ---------- 烏龜、鳥類、恐龍的共用零件 ----------
+const blush = (y=116, c='#f08f8f') => `<ellipse cx="68" cy="${y}" rx="9" ry="6" fill="${c}" opacity=".65"/><ellipse cx="152" cy="${y}" rx="9" ry="6" fill="${c}" opacity=".65"/>`;
+const bigMouth = (m, y=122, line=INK, teeth) => (m==='happy'||m==='love'
+  ? `<path d="M88 ${y}q22 7 44 0q-2 25-22 25t-22-25z" fill="#8c2f3a"/><path d="M97 ${y+18}q13-9 26 0q-5 7-13 7t-13-7z" fill="#ef7f8d"/>`+(teeth?`<path d="M91 ${y+1}l4 8 4-7zM121 ${y+2}l4 7 4-8z" fill="#fff"/>`:'')
+  : `<path d="M88 ${y}q22 18 44 0" fill="none" stroke="${line}" stroke-width="3.8" stroke-linecap="round"/>`+(teeth?`<path d="M94 ${y+4}l3 8 5-5zM118 ${y+7}l5 5 3-8z" fill="#fff"/>`:''));
+const nostril = (y=108, c=INK, gap=7) => `<ellipse cx="${110-gap}" cy="${y}" rx="2.800" ry="2.200" fill="${c}"/><ellipse cx="${110+gap}" cy="${y}" rx="2.800" ry="2.200" fill="${c}"/>`;
+// 烏龜：殼在頭後面
+const shell = (c, rim, mark) => `<path d="M8 200V128Q10 22 110 22T212 128V200z" fill="${rim}"/><path d="M20 200V130Q22 34 110 34T200 130V200z" fill="${c}"/>${mark}`;
+const scutes = c => `<g fill="none" stroke="${c}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${both('<path d="M62 52L50 84L22 100M50 84L60 112L44 142L18 140M44 142L52 170"/>')}</g>`;
+const tHead = c => `<path d="M58 106q0-60 52-60t52 60q0 48-52 48t-52-48z" fill="${c}"/>`;
+const tBody = (c, collar) => `<path d="M76 200q0-52 34-52t34 52z" fill="${c}"/><path d="M78 157q32 16 64 0l2 10q-34 17-68 0z" fill="${collar}"/>`;
+// 鳥：圓頭、尖嘴、腳爪抓著邊緣
+const bBody = (c, chest) => `<path d="M46 200q0-56 64-56t64 56z" fill="${c}"/>${chest?`<path d="M76 200q0-48 34-48t34 48z" fill="${chest}"/>`:''}`;
+const bHead = c => `<path d="M48 100q0-58 62-58t62 58q0 58-62 58t-62-58z" fill="${c}"/>`;
+const beak = (m, c, dk, w=15) => `${m==='happy'||m==='love'?`<path d="M${110-w+4} 114h${2*w-8}q-1 24-${w-4} 24t-${w-4}-24z" fill="${dk}"/><path d="M104 124h12q0 9-6 9t-6-9z" fill="#ef7f8d"/>`:`<path d="M${110-w+5} 116h${2*w-10}q-2 13-${w-5} 13t-${w-5}-13z" fill="${dk}"/>`}<path d="M${110-w} 109q${w}-14 ${2*w} 0q-3 12-${w} 17q-${w-3}-5-${w}-17z" fill="${c}"/>`;
+// 恐龍：大鼻口
+const rHead = c => `<path d="M52 98q0-56 58-56t58 56q8 58-58 58t-58-58z" fill="${c}"/>`;
+const snout = c => `<path d="M62 122q2-26 48-26t48 26q0 34-48 34t-48-34z" fill="${c}"/>`;
+
+// ---------- 農場、野生動物的共用零件 ----------
+const rEar = (o, i, x=62, y=52, r=21) => both(`<circle cx="${x}" cy="${y}" r="${r}" fill="${o}"/><circle cx="${x+2}" cy="${y+2}" r="${r*.55}" fill="${i}"/>`);
+const sideEar = (o, i, y=78) => both(`<path d="M66 ${y-14}Q34 ${y-26} 14 ${y-6}Q24 ${y+18} 64 ${y+12}z" fill="${o}"/><path d="M58 ${y-7}Q38 ${y-14} 25 ${y-4}Q34 ${y+8} 57 ${y+5}z" fill="${i}"/>`);
+const plainBody = (c, chest) => `<path d="M46 200q2-54 64-54t64 54z" fill="${c}"/>${chest||''}`;
+const muzzle = (c, rx=32, ry=26, y=127) => `<ellipse cx="110" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}"/>`;
+
+const bubbles = '<g fill="#fff" opacity=".55"><circle cx="24" cy="40" r="6"/><circle cx="36" cy="22" r="3.500"/><circle cx="196" cy="58" r="5"/><circle cx="186" cy="34" r="8"/><circle cx="204" cy="82" r="3"/></g>';
+const smallO = m => m==='normal' ? '<ellipse cx="110" cy="124" rx="7" ry="6" fill="#8c2f3a"/>' : '<path d="M96 118h28q-1 19-14 19t-14-19z" fill="#8c2f3a"/><path d="M102 130q8-5 16 0q-3 6-8 6t-8-6z" fill="#ef7f8d"/>';
+const BG = { night:'#151b3a', orange:'#E08A3C', purple:'#7B6FD0', blue:'#2f6fc4', red:'#d9483b', yellow:'#f6c832', green:'#3f9560', navy:'#24427c', sky:'#7fc0e4' };
 // 順序不要更動：圖鑑紀錄是用順序存的
 const PETS = [
   {k:'dog', n:'柴柴', b:'柴犬', bg:'sky', p:'#fff', s:m => dBody('#d9843b','#fff',BG.red)+upEar('#d9843b','#f7dcc0')+skull('#d9843b')+`<path d="M58 118q8-20 28-12q12-10 24-10t24 10q20-8 28 12q-10 38-52 38t-52-38z" fill="#fff"/><ellipse cx="85" cy="70" rx="8" ry="5" fill="#fff"/><ellipse cx="135" cy="70" rx="8" ry="5" fill="#fff"/>`+dEyes(m)+dNose(m)},
@@ -185,27 +259,333 @@ const PETS = [
   {k:'cat', n:'咪咪', b:'布偶貓', bg:'red', p:'#fff', s:m => cBody('#fff','',BG.sky)+both(dots('#fff',[[48,122,17],[62,140,17]]))+cEars('#8a7264','#e9b9b4')+cSkull('#f6efe6')+`<path d="M110 82Q100 50 80 48Q46 58 43 96Q48 120 74 118Q100 112 110 82Q120 112 146 118Q172 120 177 96Q174 58 140 48Q120 50 110 82z" fill="#a08877"/>`+cMuzzle('#fff')+cEyes(m,'#6ec1ee')+cNose(m)},
   {k:'dog', n:'花生', b:'米格魯', bg:'yellow', p:'#fff', s:m => dBody('#38302c','#fff',BG.blue)+skull('#c67c3a')+`<path d="M104 40h12q0 34 14 56q18 14 14 36q-8 24-34 24t-34-24q-4-22 14-36q14-22 14-56z" fill="#fff"/>`+flop('#854a22',72)+dEyes(m)+dNose(m)},
   {k:'cat', n:'牛奶', b:'賓士貓', bg:'sky', p:'#fff', s:m => cBody('#2f2c33','#fff',BG.red)+cEars('#2f2c33','#c99a9c')+cSkull('#2f2c33')+`<path d="M110 62q6 26 24 44q16 14 8 32q-10 16-32 16t-32-16q-8-18 8-32q18-18 24-44z" fill="#fff"/>`+cEyes(m,'#a5d65a','#f3e7d6')+cNose(m)},
+  // ---- 第二批（新的動物請一直往後加） ----
+  {k:'dog', n:'奧利奧', b:'邊境牧羊犬', bg:'green', p:'#fff', s:m => dBody('#26282e','#fff',BG.red)+both(`<path d="M58 80Q42 46 56 18Q86 26 100 48z" fill="#26282e"/><path d="M56 18Q34 28 38 54Q54 52 70 34z" fill="#454850"/>`)+skull('#26282e')+`<path d="M104 40h12q0 36 7 54q30 10 29 32q-3 30-42 30t-42-30q-1-22 29-32q7-18 7-54z" fill="#fff"/>`+dEyes(m,'#9a5a1e',90,'#f3e7d6')+dNose(m)},
+  {k:'cat', n:'柳丁', b:'橘白貓', bg:'sky', p:'#fff', s:m => cBody('#fff','',BG.green)+cEars('#ee9a45')+cSkull('#ee9a45')+`<path d="M106 43h8Q116 74 132 92Q150 110 178 105Q174 155 110 155T42 105Q70 110 88 92Q104 74 106 43z" fill="#fff"/>`+both('<path d="M46 88l14 3M46 101l12 0M86 53l3 12" stroke="#cf7424" stroke-width="6" stroke-linecap="round"/>')+cEyes(m,'#e8c23a')+cNose(m)},
+  {k:'dog', n:'波波', b:'法國鬥牛犬', bg:'purple', p:'#f4ead9', s:m => dBody('#f4ead9','',BG.blue)+both(`<path d="M58 84Q36 50 48 20Q62 6 78 22Q92 36 94 54z" fill="#e3d3ba"/><path d="M64 70Q48 46 55 29Q64 22 72 34Q80 44 80 54z" fill="#e9a9a0"/>`)+`<path d="M46 100q0-58 64-58t64 58q0 56-64 56t-64-56z" fill="#f4ead9"/><path d="M112 42q62 0 62 58q0 16-8 30q-38 2-48-28q-8-30-6-60z" fill="#5a5252"/><path d="M66 128q6-24 44-24t44 24q0 27-22 27q-14 0-22-10q-8 10-22 10q-22 0-22-27z" fill="#fff"/><path d="M98 84q12-7 24 0" fill="none" stroke="#b9a68c" stroke-width="3.4" stroke-linecap="round"/>`+dEyes(m,'#b87a3a',93,'#f3e7d6').replace('#f3e7d6', m==='happy' ? INK : '#f3e7d6')+dNose(m)},
+  {k:'cat', n:'乳牛', b:'乳牛貓', bg:'green', p:'#fff', s:m => cBody('#fff','',BG.red)+cEar('#2f2c33','#c99a9c')+`<g transform="matrix(-1 0 0 1 220 0)">${cEar('#fff','#f0b3b0')}</g>`+cSkull('#fff')+`<path d="M43 92Q46 48 100 44Q108 60 98 78Q88 92 66 84Q52 82 43 92z" fill="#2f2c33"/><ellipse cx="156" cy="124" rx="16" ry="11" fill="#2f2c33" transform="rotate(-35 156 124)"/><circle cx="141" cy="58" r="9" fill="#2f2c33"/><ellipse cx="124" cy="117" rx="6" ry="5" fill="#2f2c33"/>`+cEyes(m,'#8fc45a')+cNose(m)},
+  {k:'dog', n:'阿伯', b:'雪納瑞', bg:'red', p:'#e9ebee', s:m => dBody('#7b838d','#f1f2f4',BG.yellow)+both(`<path d="M58 78Q40 60 52 34Q84 34 98 54z" fill="#5f666f"/><path d="M52 34Q32 54 40 82Q58 78 72 52z" fill="#474d55"/>`)+skull('#7b838d')+`<path d="M66 114q8-16 44-16t44 16q8 26-4 50l-12-7l-9 11l-10-8l-9 9l-9-9l-10 8l-9-11l-12 7q-12-24-4-50z" fill="#f1f2f4"/>`+dEyes(m,'',94)+both(`<path d="M100 82Q84 64 62 74L60 88Q80 78 100 88z" fill="#f1f2f4"/>`)+dNose(m)},
+  {k:'cat', n:'焦糖', b:'玳瑁貓', bg:'yellow', p:'#3a3034', d:1, s:m => cBody('#3a3034','#c9742e',BG.blue)+cEar('#3a3034','#a98276')+`<g transform="matrix(-1 0 0 1 220 0)">${cEar('#c9742e','#f0c3a8')}</g>`+cSkull('#3a3034')+`<path d="M110 44q66 0 68 54q-20 10-30-4q-8-14-24-10q-16-2-14-40zM56 128q16-12 30 0q10 14-4 21q-20-8-26-21zM66 62q12-10 20 0q2 12-10 12q-12 0-10-12zM132 130q14-10 26 2q-8 12-20 17q-12-6-6-19z" fill="#c9742e"/><path d="M150 60q12 4 14 16q-12 2-14-16z" fill="#3a3034"/>`+cMuzzle('#5a4a4a')+cEyes(m,'#e8c23a','#f3e7d6')+cNose(m,'#f3e7d6','#c98288')},
+  {k:'dog', n:'麻糬', b:'巴哥犬', bg:'sky', p:'#e6c08d', s:m => dBody('#e6c08d','',BG.red)+`<path d="M48 100q0-58 62-58t62 58q0 56-62 56t-62-56z" fill="#e6c08d"/>`+both(`<path d="M76 46Q44 42 42 66Q42 84 52 92Q70 78 84 54z" fill="#3a3231"/>`)+`<path d="M90 64q20-10 40 0M96 75q14-7 28 0" fill="none" stroke="#b98d58" stroke-width="4" stroke-linecap="round"/><path d="M64 98q4-18 24-14q22 8 44 0q20-4 24 14q4 50-46 54q-50-4-46-54z" fill="#3a3231"/>`+dEyes(m,'#b8793a',97,'#f3e7d6')+dNose(m,'#a08f8a')},
+  {k:'cat', n:'銀寶', b:'美國短毛貓', bg:'red', p:'#d5dae1', s:m => cBody('#c3cad4','#eef1f5',BG.navy)+cEars('#c3cad4')+cSkull('#c3cad4')+tabby('#4a515c')+`<path d="M70 82q-10-14-4-24M150 82q10-14 4-24" fill="none" stroke="#4a515c" stroke-width="6" stroke-linecap="round"/>`+cMuzzle('#fff')+cEyes(m,'#5fbf8a')+cNose(m)},
+  {k:'dog', n:'阿勇', b:'德國牧羊犬', bg:'yellow', p:'#c98a45', s:m => dBody('#33302f','#c98a45',BG.red)+both(`<path d="M56 86Q44 36 58 8Q88 24 102 50z" fill="#33302f"/><path d="M64 68Q56 40 62 25Q80 36 88 52z" fill="#c99a86"/>`)+skull('#c98a45')+`<path d="M53 88q4-48 57-48t57 48q-16-12-34-8q-14 6-23 18q-9-12-23-18q-18-4-34 8z" fill="#33302f"/><path d="M80 122q4-32 30-32t30 32q2 32-30 33q-32-1-30-33z" fill="#33302f"/>`+dEyes(m,'',95)+dNose(m,'#a89a92')},
+  {k:'cat', n:'公主', b:'波斯貓', bg:'blue', p:'#fff', s:m => cBody('#fff','',BG.purple)+both(dots('#fff',[[44,104,20],[46,128,21],[62,146,19],[84,154,16]]))+both(`<path d="M52 74Q46 48 56 34Q78 40 92 54z" fill="#fff"/><path d="M61 62Q57 50 62 43Q74 47 82 56z" fill="#f0b3b0"/>`)+cSkull('#fff')+`<path d="M84 50q12 16 26 4q14 12 26-4" fill="none" stroke="#dcd6e6" stroke-width="4" stroke-linecap="round"/>`+cMuzzle('#f0ecf5')+cEyes(m,'#e8963a')+cNose(m)},
+  {k:'dog', n:'熱狗', b:'臘腸狗', bg:'sky', p:'#c98146', s:m => dBody('#8a4a24','#c98146',BG.yellow)+`<path d="M62 92q0-50 48-50t48 50q0 64-48 64t-48-64z" fill="#8a4a24"/>`+both(`<path d="M78 50Q42 50 40 96Q38 146 54 148Q72 144 74 94z" fill="#5f2f15"/>`)+`<path d="M82 126q2-26 28-26t28 26q0 29-28 29t-28-29z" fill="#c98146"/><ellipse cx="88" cy="72" rx="7" ry="4.500" fill="#c98146"/><ellipse cx="132" cy="72" rx="7" ry="4.500" fill="#c98146"/>`+dEyes(m,'',92,'#f6e4d0')+dNose(m)},
+  {k:'cat', n:'法老', b:'斯芬克斯貓', bg:'green', p:'#efc4b4', s:m => cBody('#efc4b4','',BG.yellow)+both(`<path d="M54 92Q22 52 30 14Q36 8 44 13Q82 32 100 58z" fill="#efc4b4"/><path d="M58 74Q38 46 40 27Q66 38 84 60z" fill="#d98f8a"/>`)+`<path d="M48 96q0-52 62-52t62 52q-6 58-62 58t-62-58z" fill="#efc4b4"/><path d="M88 58q22-8 44 0M84 69q26-9 52 0M92 80q18-6 36 0" fill="none" stroke="#d6a08f" stroke-width="3.600" stroke-linecap="round"/>`+cMuzzle('#f7d8cc')+cEyes(m,'#58aee0')+cNose(m,INK,'#d9777b','#efc4b4')},
+  {k:'dog', n:'棉花', b:'馬爾濟斯', bg:'red', p:'#fff', s:m => dBody('#fff','',BG.blue)+skull('#fff')+both(`<path d="M80 44Q40 42 36 92Q32 138 44 160L52 150L60 162Q74 134 72 88z" fill="#ece8f2"/>`)+`<path d="M74 122q8-16 36-16t36 16q8 24-2 40l-11-7l-11 8l-12-7l-12 7l-11-8l-11 7q-10-16-2-40z" fill="#f4f1f8"/><path d="M110 44q-26 6-34 30M110 44q26 6 34 30" fill="none" stroke="#dcd6e6" stroke-width="4" stroke-linecap="round"/>`+dEyes(m)+dNose(m)},
+  {k:'cat', n:'森森', b:'緬因貓', bg:'orange', p:'#8a6848', s:m => cBody('#8a6848','#e2d3bb',BG.green)+both(dots('#9d7a56',[[46,116,18],[56,136,19],[76,150,17]]))+both(`<path d="M48 90Q36 44 48 12L56 2L62 14Q86 32 98 52z" fill="#8a6848"/><path d="M58 64Q50 42 56 28Q74 40 84 54z" fill="#e3b5a6"/>`)+cSkull('#8a6848')+tabby('#46331f')+cMuzzle('#efe3cf')+cEyes(m,'#d8c23a')+cNose(m,INK,'#b8645c')},
+  {k:'dog', n:'小不點', b:'吉娃娃', bg:'navy', p:'#e3bd8c', s:m => dBody('#e3bd8c','#fbf0df',BG.red)+both(`<path d="M58 92Q14 60 24 20Q30 12 40 18Q82 32 98 58z" fill="#d3a56e"/><path d="M60 76Q30 52 36 32Q66 42 84 62z" fill="#efb9b4"/>`)+`<path d="M52 92q0-52 58-52t58 52q0 30-24 48q-16 16-34 16t-34-16q-24-18-24-48z" fill="#e3bd8c"/><ellipse cx="110" cy="128" rx="25" ry="24" fill="#fbf0df"/>`+dEyes(m)+dNose(m)},
+  {k:'cat', n:'豹豹', b:'豹貓', bg:'sky', p:'#e0a95c', s:m => cBody('#e0a95c','#fbeed6',BG.red)+cEars('#e0a95c')+cSkull('#e0a95c')+`<g fill="#b87432" stroke="#4a2f1a" stroke-width="4">${[[92,58,5],[128,58,5],[110,70,5],[72,66,5],[148,66,5],[55,116,5],[165,116,5],[66,134,5],[154,134,5]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g><path d="M110 46v13" stroke="#4a2f1a" stroke-width="5" stroke-linecap="round"/>`+cMuzzle('#fdf4e2')+cEyes(m,'#7fc45a')+cNose(m,INK,'#c9675f')},
+  {k:'dog', n:'小約', b:'約克夏', bg:'green', p:'#c98a45', s:m => dBody('#5d6570','#d9a05a',BG.purple)+upEar('#c98a45','#e9b9a0')+skull('#d9a05a')+both(`<path d="M104 42Q58 44 52 92Q46 136 54 164L64 152Q66 100 84 74Q96 60 104 42z" fill="#b8793a"/>`)+`<path d="M76 122q8-14 34-14t34 14q6 22-2 38l-12-6l-10 7l-10-6l-10 6l-10-7l-12 6q-8-16-2-38z" fill="#ecc084"/>`+dEyes(m)+dNose(m)},
+  {k:'cat', n:'珍珠', b:'金吉拉', bg:'purple', p:'#eef0f3', s:m => cBody('#e4e7ec','#fff',BG.red)+both(dots('#eef0f3',[[46,118,18],[60,138,18]]))+cEars('#d3d8df')+cSkull('#eef0f3')+`<path d="M110 48v14M98 50l3 10M122 50l-3 10" stroke="#b4bbc6" stroke-width="5" stroke-linecap="round"/>`+cMuzzle('#fff')+(m==='happy'||m==='love'?'':`<g fill="none" stroke="#3b3f47" stroke-width="4"><ellipse cx="80" cy="96" rx="13.500" ry="14"/><ellipse cx="140" cy="96" rx="13.500" ry="14"/></g>`)+cEyes(m,'#3fb07a')+cNose(m,INK,'#c9675f')},
+  {k:'dog', n:'毛球', b:'博美犬', bg:'blue', p:'#eda553', s:m => dBody('#eda553','#fbe3c0',BG.red)+both(dots('#e0903a',[[48,84,17],[40,106,19],[44,130,20],[64,148,19],[88,156,16],[62,62,15]]))+both(`<path d="M64 62Q58 34 68 22Q86 30 96 48z" fill="#d9822f"/><path d="M72 52Q69 38 73 32Q82 38 88 48z" fill="#f7dcc0"/>`)+skull('#f0ad60')+`<ellipse cx="110" cy="127" rx="29" ry="23" fill="#fdebd0"/>`+dEyes(m)+dNose(m)},
+  {k:'cat', n:'饅頭', b:'白底虎斑貓', bg:'orange', p:'#fff', s:m => cBody('#fff','',BG.blue)+cEars('#8f8478')+cSkull('#8f8478')+`<path d="M106 43h8Q116 74 132 92Q150 110 178 105Q174 155 110 155T42 105Q70 110 88 92Q104 74 106 43z" fill="#fff"/>`+both('<path d="M46 86l14 3M45 98l12 0M84 54l4 13M70 60l5 10" stroke="#4a423a" stroke-width="6" stroke-linecap="round"/>')+cEyes(m,'#a5c85a')+cNose(m)},
+  // ---- 烏龜 ----
+  {k:'turtle', n:'慢慢', b:'斑龜', bg:'yellow', p:'#7fae5a', s:m => shell('#7a6a3c','#5a4d2a',scutes('#5a4d2a'))+tBody('#7fae5a',BG.red)+tHead('#7fae5a')+both('<path d="M61 92q10-4 14-22M59 108q12 2 20 16M66 132q10 0 18 12" fill="none" stroke="#dbe88a" stroke-width="4.500" stroke-linecap="round"/>')+dEyes(m,'',94)+blush(118)+nostril()+bigMouth(m)},
+  {k:'turtle', n:'阿壯', b:'蘇卡達象龜', bg:'sky', p:'#c9a36a', s:m => shell('#b98a4e','#8a6232',scutes('#8a6232'))+tBody('#c9a36a',BG.blue)+tHead('#edd3a4')+'<g fill="#b98f56"><circle cx="98" cy="62" r="5"/><circle cx="112" cy="58" r="6"/><circle cx="125" cy="63" r="5"/><circle cx="105" cy="74" r="4"/><circle cx="118" cy="74" r="4"/></g>'+dEyes(m,'',94)+blush(118)+nostril()+bigMouth(m)},
+  {k:'turtle', n:'海海', b:'綠蠵龜', bg:'blue', p:'#4f9a86', s:m => shell('#3f8f6a','#2b6a4e',scutes('#8fd0a0'))+tBody('#e9e2b8',BG.yellow)+tHead('#8cc9b0')+`<g fill="#3d7f6d"><path d="M98 50h24l6 14-18 12-18-12z"/>${both('<path d="M88 58l-14 10 2 14 14-6zM64 84l-6 14 6 12 8-12zM64 118l4 14 10 4-4-14z"/>')}</g>`+dEyes(m,'',96)+blush(120)+nostril(109)+bigMouth(m)},
+  {k:'turtle', n:'星星', b:'星龜', bg:'purple', p:'#d8bc72', s:m => shell('#3a2f28','#e3c36a',`<g stroke="#e3c36a" stroke-width="4.500" stroke-linecap="round">${both('<path d="M42 92l-16-10M42 92l-20 4M42 92l-12 18M42 92l6 20M42 92l14-12M42 92l0-22M36 146l-16-8M36 146l-16 8M36 146l-4 20M36 146l12 14M36 146l12-12M72 52l-14-4M72 52l-8 12M72 52l10-12"/>')}</g>`)+tBody('#d8bc72',BG.red)+tHead('#e3cb87')+'<path d="M92 60q18-9 36 0M97 71q13-6 26 0" fill="none" stroke="#b7964a" stroke-width="4" stroke-linecap="round"/>'+dEyes(m,'',94)+blush(118)+nostril()+bigMouth(m)},
+  {k:'turtle', n:'小蛋', b:'食蛇龜', bg:'green', p:'#8a7a5a', s:m => shell('#5b3a26','#3f2718','<path d="M110 26v30" stroke="#e2b84a" stroke-width="9" stroke-linecap="round"/>'+scutes('#3f2718'))+tBody('#8a7a5a',BG.yellow)+tHead('#c3cf7a')+'<path d="M58 100q2-54 52-54t52 54q-16-24-52-24t-52 24z" fill="#8f9a55"/>'+both('<path d="M78 82Q66 84 60 104L64 122Q66 100 78 96z" fill="#f2d44e"/>')+dEyes(m,'',98)+blush(121)+nostril(110)+bigMouth(m,124)},
+  // ---- 鳥類 ----
+  {k:'bird', n:'啾啾', b:'玄鳳鸚鵡', bg:'purple', p:'#e9a3a0', s:m => bBody('#a9b0ba','')+'<path d="M96 50Q84 24 96 2Q100 22 108 34Q106 14 122 4Q116 26 122 48z" fill="#f4d44a"/><path d="M104 48Q98 30 104 14Q108 28 112 48z" fill="#e0b72a"/>'+bHead('#f8e27a')+both('<circle cx="66" cy="120" r="14" fill="#ee7f3a"/>')+dEyes(m,'',92)+beak(m,'#c9b8a8','#8f7f72',12)},
+  {k:'bird', n:'比比', b:'虎皮鸚鵡', bg:'red', p:'#8fa0b8', s:m => bBody('#5cb85c','')+bHead('#f7e04a')+both('<path d="M52 82q14-4 22-22M49 98q10-2 14-8M60 66q8-2 14-12" fill="none" stroke="#3a4a3a" stroke-width="4" stroke-linecap="round"/><circle cx="82" cy="142" r="5" fill="#2b2b33"/><ellipse cx="66" cy="132" rx="9" ry="7" fill="#4a7fd0"/>')+dEyes(m,'',92)+beak(m,'#e8b04a','#a8762a',12)+'<path d="M96 104q14-10 28 0q-2 7-14 7t-14-7z" fill="#5b8fe0"/>'},
+  {k:'bird', n:'米米', b:'文鳥', bg:'green', p:'#f0a0a0', s:m => bBody('#8f9bb0','#e3c6c0')+bHead('#26262c')+both('<ellipse cx="68" cy="120" rx="21" ry="19" fill="#fff"/>')+(m==='happy'||m==='love'?'':both('<circle cx="83" cy="92" r="12.500" fill="#e8596a"/>'))+dEyes(m,'',92,'#f3e7d6')+beak(m,'#ee6a7c','#b83e52',18)},
+  {k:'bird', n:'咕咕', b:'貓頭鷹', bg:'navy', p:'#f0b03c', s:m => bBody('#8a5f3c','#d9b98c')+both('<path d="M56 80Q40 40 48 16Q76 26 96 48z" fill="#6f4a2c"/>')+bHead('#8a5f3c')+both('<circle cx="82" cy="96" r="30" fill="#f0dcb8"/>')+'<path d="M110 60l-16-14h32z" fill="#6f4a2c"/><g stroke="#e8cfa4" stroke-width="4" stroke-linecap="round"><path d="M96 178l4 6 4-6M116 178l4 6 4-6" fill="none"/></g>'+pairEyes((x,y)=>`<circle cx="${x}" cy="${y}" r="16" fill="#f4b93a"/><circle cx="${x}" cy="${y}" r="10" fill="${INK}"/><circle cx="${x+4}" cy="${y-4}" r="3.500" fill="#fff"/>`,82,138,95,m,'','',INK)+beak(m,'#f0a030','#b06a18',11)},
+  {k:'bird', n:'冰冰', b:'企鵝', bg:'sky', p:'#f0a030', s:m => bBody('#27303f','#fff')+bHead('#27303f')+'<path d="M110 76q12-16 30-12q24 8 20 42q-6 44-50 44t-50-44q-4-34 20-42q18-4 30 12z" fill="#fff"/>'+blush(118,'#f7a86a')+dEyes(m,'',94)+beak(m,'#f0a030','#b8681a',13)},
+  {k:'bird', n:'呱呱', b:'柯爾鴨', bg:'blue', p:'#f0922e', s:m => bBody('#fff','')+'<path d="M104 48Q92 28 104 16Q108 30 112 34Q114 24 124 20Q124 36 118 48z" fill="#fff"/>'+bHead('#fff')+dEyes(m,'',88)+blush(112)+`${m==='happy'||m==='love'?'<path d="M80 118h60q-4 30-30 30t-30-30z" fill="#b8681a"/><path d="M96 134h28q-3 10-14 10t-14-10z" fill="#ef7f8d"/>':'<path d="M80 120h60q-4 18-30 18t-30-18z" fill="#c9761e"/>'}<path d="M98 104q12-7 24 0q4 8 20 12q6 8-4 10q-28 7-56 0q-10-2-4-10q16-4 20-12z" fill="#f5a83a"/><ellipse cx="103" cy="110" rx="2.500" ry="2" fill="#a8641a"/><ellipse cx="117" cy="110" rx="2.500" ry="2" fill="#a8641a"/>`},
+  {k:'bird', n:'小藍', b:'台灣藍鵲', bg:'orange', p:'#d9483b', s:m => both('<path d="M58 200Q4 150 14 74Q18 62 28 70Q40 110 84 140z" fill="#3d82dc"/><path d="M14 88Q12 78 15 70Q20 62 28 70L32 84z" fill="#fff"/><path d="M60 190Q26 150 24 104" fill="none" stroke="#24427c" stroke-width="4" stroke-linecap="round"/>')+'<path d="M34 200q0-66 76-66t76 66z" fill="#2f6fc4"/>'+bHead('#1f232c')+(m==='happy'||m==='love'?'':both('<circle cx="83" cy="92" r="13" fill="#f4d44a"/>'))+dEyes(m,'',92,'#f3e7d6')+beak(m,'#e2483a','#a02a22',16)},
+  {k:'bird', n:'阿雀', b:'麻雀', bg:'yellow', p:'#c98f5a', s:m => bBody('#b58a5c','#f0e2cc')+bHead('#f3e8d6')+'<path d="M48 98q0-56 62-56t62 56q-14-22-34-22q-14 0-28 10q-14-10-28-10q-20 0-34 22z" fill="#8f4f2a"/>'+both('<ellipse cx="66" cy="122" rx="11" ry="10" fill="#2f2a28"/>')+'<path d="M94 146q16 8 32 0l-4 12h-24z" fill="#2f2a28"/>'+dEyes(m,'',96)+beak(m,'#4a4442','#2b2726',12)},
+  // ---- 恐龍 ----
+  {k:'dino', n:'阿暴', b:'暴龍', bg:'orange', p:'#5fa85a', s:m => dBody('#5fa85a','#dbe8a8',BG.red)+rHead('#5fa85a')+'<g fill="#3f8040"><path d="M92 46h36l-7 11h-22zM97 61h26l-6 9h-14z"/></g>'+both('<path d="M68 80q12-12 28-6" fill="none" stroke="#3f8040" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="104" r="4" fill="#3f8040"/>')+snout('#8cc97a')+dEyes(m,'#f0b83a',92)+nostril(108,'#3f6a35',12)+bigMouth(m,121,INK,1)},
+  {k:'dino', n:'角角', b:'三角龍', bg:'green', p:'#e2934a', s:m => dBody('#e2934a','#f7dcb0',BG.blue)+'<path d="M110 8Q190 4 204 78Q206 122 172 142H48Q14 122 16 78Q30 4 110 8z" fill="#c9702f"/><path d="M110 20Q178 18 190 80Q190 112 166 130H54Q30 112 30 80Q42 18 110 20z" fill="#f0b46a"/>'+both('<circle cx="42" cy="82" r="8" fill="#c9702f"/><circle cx="54" cy="52" r="7" fill="#c9702f"/><path d="M82 72Q58 52 60 14Q82 30 98 58z" fill="#fff6e2"/>')+rHead('#e2934a')+both('<path d="M80 66Q58 48 60 14Q82 30 98 56z" fill="#fff6e2"/>')+snout('#f3bf82')+'<path d="M99 104Q104 88 110 82Q116 88 121 104z" fill="#fff6e2"/>'+dEyes(m,'',92)+nostril(112,'#a85a22',17)+bigMouth(m,124)},
+  {k:'dino', n:'板板', b:'劍龍', bg:'purple', p:'#6fb8a8', s:m => dBody('#6fb8a8','#e0f0d8',BG.yellow)+'<g fill="#f08a4a"><path d="M110-2l20 30-20 26-20-26z"/><path d="M62 10l28 20-6 30-28-14zM158 10l-28 20 6 30 28-14z"/><path d="M24 48l32 4 6 32-30-4zM196 48l-32 4-6 32 30-4z"/></g>'+rHead('#6fb8a8')+'<g fill="#4a9485"><circle cx="98" cy="60" r="5"/><circle cx="120" cy="56" r="4"/><circle cx="114" cy="70" r="4.500"/></g>'+snout('#9ed6c6')+dEyes(m,'',92)+blush(114)+nostril(109,'#3d7f72')+bigMouth(m)},
+  {k:'dino', n:'長長', b:'腕龍', bg:'sky', p:'#8f86d0', tf:'translate(28.6 -8) scale(.74)', s:m => `<path d="M66 120Q74 190 44 262H176Q146 190 154 120z" fill="#8f86d0"/><path d="M90 130Q94 200 80 262h60Q126 200 130 130z" fill="#d5cff2"/><g fill="#756bbb"><circle cx="76" cy="176" r="6"/><circle cx="70" cy="204" r="7"/><circle cx="146" cy="184" r="7"/><circle cx="154" cy="214" r="6"/></g><path d="M82 62Q80 26 110 26T138 62z" fill="#a59ce0"/>`+rHead('#8f86d0')+snout('#b9b1ea')+dEyes(m,'',90)+blush(114)+nostril(107,'#5f55a5',12)+bigMouth(m,121)},
+  {k:'dino', n:'阿甲', b:'甲龍', bg:'yellow', p:'#a8794e', s:m => dBody('#a8794e','#e6cfa4',BG.green)+both('<path d="M58 70L22 52L48 96zM54 100L18 108L56 128z" fill="#f2e4c2"/>')+rHead('#a8794e')+'<path d="M53 90q4-48 57-48t57 48q-14-14-32-14h-50q-18 0-32 14z" fill="#7d5534"/><g fill="#d9b888"><circle cx="110" cy="56" r="7"/><circle cx="90" cy="61" r="6"/><circle cx="130" cy="61" r="6"/><circle cx="72" cy="73" r="5"/><circle cx="148" cy="73" r="5"/></g>'+snout('#c9a074')+dEyes(m,'',95)+nostril(110,'#6a4526',10)+bigMouth(m,123)},
+  {k:'dino', n:'閃閃', b:'迅猛龍', bg:'navy', p:'#d9604a', s:m => dBody('#d9604a','#f8e0b8',BG.yellow)+'<path d="M110 50Q96 26 104 0Q114 14 114 26Q120 12 132 8Q130 34 122 52zM92 54Q74 36 76 14Q92 26 102 46zM128 54Q146 40 150 20Q134 26 120 46z" fill="#3fa0b8"/>'+rHead('#d9604a')+both('<path d="M54 84l22 4M53 98l16 2M58 70l22 8" stroke="#8f3428" stroke-width="6" stroke-linecap="round"/>')+snout('#f0a07a')+dEyes(m,'#f4d44a',92)+nostril(107,'#8f3428')+bigMouth(m,121,INK,1)},
+  {k:'dino', n:'嘟嘟', b:'副櫛龍', bg:'red', p:'#58a8c8', s:m => dBody('#58a8c8','#e8f0c8',BG.navy)+'<path d="M94 56Q92 8 128-6Q152-8 158 10Q136 14 128 56z" fill="#f4c23c"/><path d="M106 52Q106 16 134 4" fill="none" stroke="#d9902a" stroke-width="6" stroke-linecap="round"/>'+rHead('#58a8c8')+'<g fill="#3d86a5"><circle cx="68" cy="76" r="5"/><circle cx="60" cy="92" r="4"/><circle cx="152" cy="76" r="5"/><circle cx="160" cy="92" r="4"/></g>'+snout('#a8d8e4')+dEyes(m,'',92)+blush(114)+nostril(108,'#3d86a5')+bigMouth(m)},
+  // ---- 農場動物 ----
+  {k:'farm', n:'小白', b:'白兔', bg:'red', p:'#fff', fd:['紅蘿蔔','🥕'], s:m => dBody('#fff','',BG.blue)+both('<path d="M72 62Q50 24 60-2Q70-12 82 0Q98 22 98 54z" fill="#fff"/><path d="M77 52Q61 24 67 8Q73 3 79 11Q89 28 90 48z" fill="#f3b1b5"/>')+skull('#fff')+blush(118)+dEyes(m,'#d8475c')+cNose(m)+(m==='normal'?'<path d="M104 134h12v9q-6 3-12 0z" fill="#fff" stroke="#c9c3d2" stroke-width="2"/><path d="M110 134v9" stroke="#c9c3d2" stroke-width="2"/>':'')},
+  {k:'farm', n:'耳耳', b:'垂耳兔', bg:'green', p:'#d9b48a', fd:['紅蘿蔔','🥕'], s:m => dBody('#d9b48a','#fbf0df',BG.red)+skull('#e2c19a')+both('<path d="M88 42Q44 30 34 76Q24 132 40 152Q62 156 68 120Q70 84 90 58z" fill="#b98a5c"/><path d="M60 62Q42 80 42 118Q44 140 52 138Q60 118 60 92Q64 74 74 62z" fill="#e3b5a6"/>')+cMuzzle('#fbf0df')+dEyes(m)+cNose(m)},
+  {k:'farm', n:'哞哞', b:'乳牛', bg:'sky', p:'#fff', h:1, fd:['牧草','🌾'], s:m => dBody('#fff','',BG.red)+both('<path d="M82 50Q62 46 60 20Q80 22 96 44z" fill="#efe0c2"/>')+sideEar('#2f2c33','#f0b3b0')+rHead('#fff')+'<path d="M52 98q0-54 50-56q8 26-6 50q-14 22-42 20q-2-7-2-14zM150 58q18 14 18 40q0 6-1 10q-16-4-22-22q-4-18 5-28z" fill="#2f2c33"/>'+snout('#f3b8b4')+dEyes(m,'#7a4a2d',90,'#f3e7d6').replace('#f3e7d6', '#f3e7d6').replace(/(M127 93q10 -13 20 0" fill="none" stroke=")[^"]+/, '$1'+INK)+nostril(110,'#b8686a',16)+bigMouth(m,125)},
+  {k:'farm', n:'阿牛', b:'台灣水牛', bg:'yellow', p:'#6f7480', h:1, fd:['牧草','🌾'], s:m => dBody('#6f7480','',BG.red)+both('<path d="M92 56Q36 66 8 12Q-2 84 66 84z" fill="#d8cbb0"/><path d="M8 12Q0 40 14 58Q22 40 8 12z" fill="#a89b80"/>')+sideEar('#5a5f6b','#c99a9c',96)+rHead('#6f7480')+'<path d="M92 44q18-10 36 0l-6 18q-12 8-24 0z" fill="#4a4e58"/>'+snout('#a9aeb8')+dEyes(m)+nostril(110,'#4a4e58',16)+bigMouth(m,125)},
+  {k:'farm', n:'奔奔', b:'馬', bg:'blue', p:'#a8683c', h:1, fd:['蘋果','🍎'], s:m => dBody('#a8683c','',BG.yellow)+'<path d="M40 176Q30 90 66 40L88 34Q60 90 72 176zM180 176Q190 90 154 40L132 34Q160 90 148 176z" fill="#4a2c1a"/>'+both('<path d="M66 72Q54 36 66 8Q86 22 94 50z" fill="#a8683c"/><path d="M71 56Q65 36 70 24Q80 34 85 50z" fill="#e3b5a6"/>')+'<path d="M56 92q0-50 54-50t54 50q4 64-54 64t-54-64z" fill="#a8683c"/><path d="M104 44h12q4 34 8 58h-28q4-24 8-58z" fill="#fff"/><path d="M68 122q4-22 42-22t42 22q-2 34-42 34t-42-34z" fill="#dcb08a"/><path d="M92 40Q104 20 126 34Q136 52 124 72Q118 58 108 54Q104 66 94 70Q86 54 92 40z" fill="#4a2c1a"/>'+dEyes(m)+nostril(112,'#7a4a2d',16)+bigMouth(m,126)},
+  {k:'farm', n:'噗噗', b:'小豬', bg:'green', p:'#f4b0b4', h:1, fd:['地瓜','🍠'], s:m => dBody('#f4b0b4','',BG.blue)+both('<path d="M58 86Q36 50 46 26Q76 26 98 48z" fill="#ec9aa2"/><path d="M46 26Q38 46 58 66Q74 58 78 38z" fill="#d97f8a"/>')+skull('#f7bfc2')+blush(118,'#ee8a94')+dEyes(m)+bigMouth(m,130)+'<ellipse cx="110" cy="112" rx="25" ry="18" fill="#ec949e"/><ellipse cx="102" cy="112" rx="4.500" ry="6.500" fill="#a84e5c"/><ellipse cx="118" cy="112" rx="4.500" ry="6.500" fill="#a84e5c"/>'},
+  {k:'farm', n:'綿綿', b:'綿羊', bg:'purple', p:'#f3dfc6', h:1, fd:['牧草','🌾'], s:m => plainBody('#fff')+both(dots('#fff',[[48,72,20],[38,102,20],[44,132,20],[64,152,18],[66,48,20]]))+sideEar('#f3dfc6','#efb4b0',90)+'<path d="M60 96q0-46 50-46t50 46q0 60-50 60t-50-60z" fill="#f3dfc6"/>'+dots('#fff',[[80,48,18],[110,40,21],[140,48,18],[95,58,14],[125,58,14]])+blush(118)+dEyes(m)+cNose(m).replace(/<path d="M62 116.*?opacity="\.6"\/>/g,'')},
+  {k:'farm', n:'咩咩', b:'山羊', bg:'orange', p:'#efe6d8', h:1, fd:['牧草','🌾'], s:m => dBody('#efe6d8','',BG.green)+both('<path d="M80 54Q48 40 52-2Q58-6 64 0Q70 28 100 44z" fill="#9a8468"/><path d="M57 16l10-4M61 30l11-7" stroke="#6f5c44" stroke-width="3.500"/>')+sideEar('#d8c9b2','#efb4b0',84)+'<path d="M56 94q0-52 54-52t54 52q0 62-54 62t-54-62z" fill="#f7f1e6"/><path d="M96 146h28q-2 26-14 34q-12-8-14-34z" fill="#d8c9b2"/>'+both('<path d="M90 44q-28 8-32 44q16 6 28-4q10-16 4-40z" fill="#c9a87e"/>')+dEyes(m,'#d9a03c')+dNose(m)},
+  // ---- 野生動物 ----
+  {k:'wild', n:'阿黑', b:'台灣黑熊', bg:'yellow', p:'#2b292d', d:1, fd:['蜂蜜','🍯'], tf:'translate(19.8 -8) scale(.82)', s:m => '<path d="M34 250q0-108 76-108t76 108z" fill="#2b292d"/><path d="M66 160Q92 186 110 190Q128 186 154 160L160 172Q136 204 110 210Q84 204 60 172z" fill="#f7e6b8"/>'+rEar('#2b292d','#6a5a56')+skull('#2b292d')+muzzle('#b89878')+dEyes(m,'#a8703a',90,'#f3e7d6')+dNose(m)},
+  {k:'wild', n:'蜜蜜', b:'棕熊', bg:'green', p:'#9a643a', fd:['蜂蜜','🍯'], s:m => dBody('#9a643a','',BG.red)+rEar('#9a643a','#d9a87c')+skull('#9a643a')+muzzle('#e3c096')+dEyes(m)+dNose(m)},
+  {k:'wild', n:'團子', b:'貓熊', bg:'red', p:'#2b292d', d:1, fd:['竹子','🎋'], s:m => plainBody('#2b292d')+rEar('#2b292d','#2b292d')+'<path d="M46 100q0-58 64-58t64 58q0 56-64 56t-64-56z" fill="#fff"/>'+both('<ellipse cx="82" cy="96" rx="17" ry="20" fill="#2b292d" transform="rotate(24 82 96)"/>')+muzzle('#f3f0f5',26,20,128)+dEyes(m,'#8a5a34',93,'#f3e7d6')+dNose(m)},
+  {k:'wild', n:'泡泡', b:'水豚', bg:'sky', p:'#a67848', fd:['西瓜','🍉'], s:m => plainBody('#a67848')+both('<path d="M66 62Q50 54 56 38Q72 34 84 50z" fill="#8a5f36"/><path d="M68 54Q61 50 63 44Q70 43 76 50z" fill="#5a3c22"/>')+'<path d="M56 90q0-46 54-46t54 46v24q-2 42-54 42t-54-42z" fill="#b98754"/><path d="M66 118q0-30 44-30t44 30q2 38-44 38t-44-38z" fill="#9a6c40"/><circle cx="110" cy="28" r="17" fill="#f5982e"/><path d="M110 12q8-8 18-4q-6 9-18 6z" fill="#3f9560"/>'+dEyes(m,'',86)+(m==='normal'?both('<path d="M72 82q0-9 11-9t11 9z" fill="#b98754"/><path d="M73 82q10-3 20 0" fill="none" stroke="#5a3c22" stroke-width="3" stroke-linecap="round"/>'):'')+'<path d="M90 104q20-10 40 0q0 12-20 14q-20-2-20-14z" fill="#4a3020"/><ellipse cx="101" cy="107" rx="4" ry="3" fill="#1d1a1a"/><ellipse cx="119" cy="107" rx="4" ry="3" fill="#1d1a1a"/>'+(m==='normal'?'<path d="M96 134q14 8 28 0" fill="none" stroke="#1d1a1a" stroke-width="3.800" stroke-linecap="round"/>':bigMouth(m,126))},
+  {k:'wild', n:'點點', b:'梅花鹿', bg:'navy', p:'#c98a50', h:1, fd:['橡實','🌰'], s:m => dBody('#c98a50','#fff',BG.red)+both('<path d="M88 52Q70 34 74-2M77 26Q56 22 50 2" fill="none" stroke="#8a6238" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>')+sideEar('#b87840','#f3d3bc',76)+'<path d="M56 94q0-52 54-52t54 52q0 62-54 62t-54-62z" fill="#d1955c"/><g fill="#fff"><circle cx="98" cy="56" r="4"/><circle cx="122" cy="56" r="4"/><circle cx="110" cy="67" r="4.500"/><circle cx="66" cy="112" r="4"/><circle cx="154" cy="112" r="4"/><circle cx="74" cy="126" r="3.500"/><circle cx="146" cy="126" r="3.500"/></g>'+muzzle('#fbeedd',28,24,129)+dEyes(m)+dNose(m)},
+  {k:'wild', n:'高高', b:'長頸鹿', bg:'green', p:'#f2c45c', h:1, tf:'translate(28.6 0) scale(.74)', fd:['樹葉','🌿'], s:m => '<path d="M70 120Q74 190 52 262H168Q146 190 150 120z" fill="#f2c45c"/><g fill="#b9742e"><path d="M78 160l22-4 4 20-20 8zM116 164l24-6 4 22-22 6zM74 196l26-4 2 24-28 6zM112 196l32-2 6 24-34 4z"/></g>'+both('<path d="M88 50V18" stroke="#d9a03c" stroke-width="9" stroke-linecap="round"/><circle cx="88" cy="12" r="10" fill="#7a4a2d"/>')+sideEar('#f2c45c','#f0b3a0',70)+'<path d="M56 92q0-50 54-50t54 50q0 64-54 64t-54-64z" fill="#f2c45c"/><g fill="#b9742e"><path d="M100 48h20l4 12-14 8-14-8zM60 76l12-4 2 14-14 6zM160 76l-12-4-2 14 14 6z"/></g>'+snout('#fbe6b4')+dEyes(m,'',90)+nostril(110,'#a8702e',14)+bigMouth(m,124)},
+  {k:'wild', n:'阿狐', b:'狐狸', bg:'purple', p:'#3a2f2d', d:1, fd:['草莓','🍓'], s:m => dBody('#e2742e','#fff',BG.blue)+upEar('#e2742e','#fbe3d0')+both('<path d="M52 44Q52 22 62 12Q78 22 90 36z" fill="#3a2f2d"/>')+'<path d="M46 92q4-50 64-50t64 50q-4 30-26 46q-20 20-38 20t-38-20q-22-16-26-46z" fill="#e2742e"/><path d="M46 96q30-6 48 16q8 10 16 10t16-10q18-22 48-16q-6 28-26 42q-20 20-38 20t-38-20q-20-14-26-42z" fill="#fff"/>'+dEyes(m)+dNose(m)},
+  {k:'wild', n:'阿浣', b:'浣熊', bg:'orange', p:'#3a3a42', d:1, fd:['玉米','🌽'], s:m => plainBody('#7f858f')+rEar('#5a5f69','#d5d8de',62,50,19)+'<path d="M46 98q0-56 64-56t64 56q0 58-64 58t-64-58z" fill="#959ba6"/>'+both('<path d="M110 82Q84 60 58 74Q48 82 50 92Q80 74 106 92z" fill="#fff"/><path d="M106 88Q80 70 50 96Q50 118 70 118Q92 116 106 100z" fill="#33333b"/>')+'<path d="M106 44h8l3 44h-14z" fill="#5a5f69"/>'+muzzle('#fff',30,24,130)+dEyes(m,'#a8703a',95,'#f3e7d6')+dNose(m)},
+  {k:'wild', n:'大王', b:'獅子', bg:'sky', p:'#eab35c', fd:['肉肉','🍖'], s:m => plainBody('#eab35c')+dots('#b5652a',[[110,24,22],[78,30,22],[142,30,22],[52,52,22],[168,52,22],[38,84,22],[182,84,22],[38,118,22],[182,118,22],[54,146,22],[166,146,22],[84,160,20],[136,160,20],[110,96,62]])+rEar('#eab35c','#f3cfa0',68,58,16)+'<path d="M56 100q0-52 54-52t54 52q0 54-54 54t-54-54z" fill="#f2c26e"/>'+cMuzzle('#fff4dc')+dEyes(m,'#b5712a',93)+cNose(m,INK,'#8a4a3a')},
+  {k:'wild', n:'虎虎', b:'老虎', bg:'green', p:'#ef9034', fd:['肉肉','🍖'], s:m => dBody('#ef9034','#fff',BG.red)+rEar('#ef9034','#fff',60,52,20)+cSkull('#ef9034')+both('<path d="M42 104Q46 134 76 146Q90 128 70 112Q56 100 42 104zM70 76q12-12 26-2q-4 8-13 7t-13-5z" fill="#fff"/>')+'<g fill="none" stroke="#2f2826" stroke-width="6.500" stroke-linecap="round"><path d="M94 52h32M98 63h24M110 50v24"/>'+both('<path d="M45 92l18 4M44 108l15 0M52 126l14-6M70 56l8 10"/>')+'</g>'+cMuzzle('#fff')+dEyes(m,'#d9a02c',95)+cNose(m)},
+  {k:'wild', n:'象象', b:'大象', bg:'red', p:'#9aa6b5', fd:['香蕉','🍌'], s:m => plainBody('#9aa6b5')+both('<path d="M74 58Q30 26 6 66Q-2 118 34 142Q58 142 70 112z" fill="#8794a5"/><path d="M66 70Q34 48 20 76Q16 110 38 126Q52 124 62 104z" fill="#eeb8bb"/>')+'<path d="M56 94q0-52 54-52t54 52q0 52-28 58h-52q-28-6-28-58z" fill="#a9b4c2"/>'+both('<path d="M82 128q-6 16 4 28q8-4 10-20z" fill="#fff"/>')+(m==='normal'?'':both('<path d="M76 118q2 20 20 20l2-16z" fill="#8c2f3a"/>'))+blush(112)+'<path d="M92 100q18-8 36 0q2 40-2 58q-2 20-18 22q-14 0-14-12q0-8 8-8q0 6 5 5q6-2 4-16q-1-20-19-49z" fill="#a9b4c2"/><path d="M99 112q14 5 28 0M103 125q12 4 24 0M106 138q10 3 21 0" fill="none" stroke="#7f8c9d" stroke-width="3.500" stroke-linecap="round"/>'+dEyes(m,'',90)},
+  {k:'wild', n:'睡睡', b:'無尾熊', bg:'yellow', p:'#98a0ac', fd:['尤加利葉','🌿'], s:m => plainBody('#98a0ac','<path d="M78 200q0-46 32-46t32 46z" fill="#fff"/>')+both(dots('#98a0ac',[[42,60,24],[30,82,19],[56,42,18]])+dots('#f0e6ea',[[44,68,14],[36,82,10]]))+skull('#a7afba')+blush(120)+dEyes(m,'',92)+(m==='normal'?'<path d="M96 140q14 9 28 0" fill="none" stroke="#1d1a1a" stroke-width="3.600" stroke-linecap="round"/>':'<path d="M95 136h30q-2 16-15 16t-15-16z" fill="#8c2f3a"/><path d="M101 146q9-6 18 0q-3 5-9 5t-9-5z" fill="#ef7f8d"/>')+'<path d="M96 110q0-22 14-22t14 22q0 22-14 22t-14-22z" fill="#2b292d"/><ellipse cx="106" cy="100" rx="3.500" ry="6" fill="#6a6870"/>'},
+  {k:'wild', n:'吱吱', b:'台灣獼猴', bg:'blue', p:'#8f7a62', fd:['香蕉','🍌'], s:m => plainBody('#8f7a62')+both('<circle cx="46" cy="96" r="18" fill="#8f7a62"/><circle cx="47" cy="97" r="11" fill="#f0b8a4"/>')+'<path d="M50 98q0-58 60-58t60 58q0 58-60 58t-60-58z" fill="#9c866c"/><path d="M110 78q14-18 34-8q16 12 10 34q4 14-2 26q-14 24-42 24t-42-24q-6-12-2-26q-6-22 10-34q20-10 34 8z" fill="#f6c8b4"/><path d="M100 42Q104 24 116 26Q112 34 122 42z" fill="#7a6650"/>'+blush(116,'#ee8a80')+dEyes(m,'#8a5a34',94)+nostril(112,'#a8604e',5)+bigMouth(m,124)},
+  {k:'wild', n:'刺刺', b:'刺蝟', bg:'purple', p:'#e9c9a0', fd:['蘋果','🍎'], s:m => `<path d="${Array.from({length:23},(_,i)=>{const a=Math.PI*(1.12-i*(1.24/22)),r=i%2?104:82;return (i?'L':'M')+(110+Math.cos(a)*r*.98).toFixed(1)+' '+(118-Math.sin(a)*r).toFixed(1)}).join('')}L176 200H44z" fill="#7a5638"/><path d="${Array.from({length:19},(_,i)=>{const a=Math.PI*(1.06-i*(1.12/18)),r=i%2?84:68;return (i?'L':'M')+(110+Math.cos(a)*r).toFixed(1)+' '+(116-Math.sin(a)*r).toFixed(1)}).join('')}L160 200H60z" fill="#9a7250"/>`+plainBody('#e9c9a0').replace('M46','M66').replace('t64 54','t44 54').replace('64-54','44-54')+rEar('#d3a878','#f0b8a4',68,66,13)+'<path d="M58 104q2-22 24-32q12 8 28-4q16 12 28 4q22 10 24 32q0 52-52 52t-52-52z" fill="#f3dcb8"/>'+blush(120)+dEyes(m,'',96)+dNose(m)},
+  {k:'wild', n:'滑滑', b:'水獺', bg:'navy', p:'#8a5f42', fd:['小魚','🐟'], s:m => plainBody('#8a5f42','<path d="M76 200q0-46 34-46t34 46z" fill="#ead2b0"/>')+both('<circle cx="54" cy="68" r="12" fill="#6f4a32"/><circle cx="55" cy="69" r="6" fill="#c99a7c"/>')+'<path d="M44 102q0-58 66-58t66 58q0 54-66 54t-66-54z" fill="#8a5f42"/><path d="M50 122q10-22 36-20q12 2 24 2t24-2q26-2 36 20q-12 34-60 34t-60-34z" fill="#ead2b0"/>'+dEyes(m)+dNose(m)+both('<path d="M66 122L36 118M66 130L38 134" stroke="#5a3c28" stroke-width="2.600" stroke-linecap="round" opacity=".65"/>')},
+  {k:'wild', n:'小石', b:'石虎', bg:'orange', p:'#c9a26e', fd:['肉肉','🍖'], s:m => cBody('#c9a26e','#fff',BG.green).replace(/<path d="M74 153.*$/,'')+both('<path d="M48 90Q38 48 48 28Q56 20 66 24Q84 36 98 54z" fill="#c9a26e"/><path d="M57 66Q51 46 57 36Q70 42 82 56z" fill="#efc0b0"/>')+cSkull('#c9a26e')+'<path d="M100 46Q96 70 100 100h6Q104 70 107 46zM120 46Q124 70 120 100h-6Q116 70 113 46z" fill="#fff"/><g fill="none" stroke="#5a3f28" stroke-width="5.500" stroke-linecap="round"><path d="M94 48Q90 62 92 78M126 48Q130 62 128 78M110 46v18"/></g>'+both('<ellipse cx="66" cy="118" rx="15" ry="8" fill="#fff"/><path d="M48 92l16 6M46 108l14 2" stroke="#5a3f28" stroke-width="5.500" stroke-linecap="round"/><ellipse cx="74" cy="60" rx="6" ry="4.500" fill="#5a3f28" transform="rotate(-30 74 60)"/><circle cx="60" cy="132" r="4.500" fill="#5a3f28"/><circle cx="58" cy="74" r="4" fill="#5a3f28"/>')+cMuzzle('#fff')+cEyes(m,'#c9b04a')+cNose(m,INK,'#c9675f')},
+  // ---- 海洋動物 ----
+  {k:'sea', n:'嘟比', b:'海豚', bg:'yellow', p:'#6d9cc9', fd:['小魚','🐟'], s:m => bubbles+plainBody('#6d9cc9','<path d="M80 200q0-46 30-46t30 46z" fill="#e8f1f8"/>')+'<path d="M96 48Q92 20 124 6Q126 30 134 50z" fill="#5686b5"/>'+rHead('#7dabd6')+'<path d="M54 112q20-14 56-14t56 14q-2 44-56 44t-56-44z" fill="#e8f1f8"/><path d="M80 116q4-18 30-18t30 18q-4 10-30 10t-30-10z" fill="#7dabd6"/>'+blush(118)+dEyes(m,'',88)+bigMouth(m,124)},
+  {k:'sea', n:'嗚嗚', b:'藍鯨', bg:'sky', p:'#3f6fae', fd:['磷蝦','🦐'], s:m => plainBody('#3f6fae')+'<path d="M110 44V22M110 24Q94-2 82 18M110 24Q126-2 138 18" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M28 104q0-62 82-62t82 62q0 54-82 54t-82-54z" fill="#4a7fc0"/><path d="M34 120q30 10 76 10t76-10q-10 38-76 38t-76-38z" fill="#dfeaf6"/><path d="M74 134l4 18M92 136l2 20M110 136v21M128 136l-2 20M146 134l-4 18" stroke="#a9c1de" stroke-width="3.500" stroke-linecap="round"/>'+blush(112)+dEyes(m,'',94)+(m==='normal'?'<path d="M92 112q18 12 36 0" fill="none" stroke="#1d1a1a" stroke-width="3.800" stroke-linecap="round"/>':bigMouth(m,108))},
+  {k:'sea', n:'沙沙', b:'鯊魚', bg:'orange', p:'#7f8fa3', fd:['小魚','🐟'], s:m => bubbles+plainBody('#7f8fa3','<path d="M78 200q0-46 32-46t32 46z" fill="#fff"/>')+'<path d="M88 52Q92 12 128-2Q124 28 136 52z" fill="#6b7b90"/>'+rHead('#8a9bb0')+'<path d="M53 108q26-10 57-10t57 10q0 48-57 48t-57-48z" fill="#fff"/><path d="M60 84l10 3M58 92l10 2M160 84l-10 3M162 92l-10 2" stroke="#6b7b90" stroke-width="4" stroke-linecap="round"/>'+dEyes(m,'',88)+nostril(106,'#6b7b90',9)+(m==='normal'?'<path d="M80 120q30 20 60 0" fill="none" stroke="#1d1a1a" stroke-width="3.800" stroke-linecap="round"/><path d="M90 126l5 8 5-5zM120 129l5 5 5-8z" fill="#dfe5ec" stroke="#1d1a1a" stroke-width="1.500"/>':'<path d="M78 116q32 10 64 0q-2 34-32 34t-32-34z" fill="#8c2f3a"/><path d="M82 118l6 9 6-7 6 9 6-8 4 0 4 0 6 8 6-9 6 7 6-9q-28 8-56 0z" fill="#fff"/><path d="M96 142q14-9 28 0q-6 7-14 7t-14-7z" fill="#ef7f8d"/>')},
+  {k:'sea', n:'八寶', b:'章魚', bg:'blue', p:'#e2604e', nl:1, fd:['蛤蜊','🦪'], s:m => bubbles+both('<path d="M66 134Q24 140 22 104Q22 84 38 84Q50 86 46 98" fill="none" stroke="#e2604e" stroke-width="17" stroke-linecap="round"/><path d="M60 158Q8 176 6 140" fill="none" stroke="#cf4d3e" stroke-width="16" stroke-linecap="round"/><g fill="#f7b3a4"><circle cx="27" cy="118" r="4"/><circle cx="35" cy="131" r="4"/><circle cx="50" cy="137" r="4"/></g>')+plainBody('#e2604e')+'<path d="M44 92Q42 24 110 24T176 92Q176 124 160 150H60Q44 124 44 92z" fill="#ee6f5b"/><g fill="#d9523f"><circle cx="84" cy="48" r="6"/><circle cx="100" cy="38" r="4"/><circle cx="136" cy="50" r="7"/></g>'+blush(116,'#c23c30')+dEyes(m)+smallO(m)},
+  {k:'sea', n:'豆花', b:'海豹', bg:'navy', p:'#dfe5ec', fd:['小魚','🐟'], s:m => bubbles+plainBody('#dfe5ec')+'<path d="M44 100q0-58 66-58t66 58q0 58-66 58t-66-58z" fill="#eef2f6"/><g fill="#b9c3cf"><circle cx="92" cy="56" r="5"/><circle cx="126" cy="54" r="6"/><circle cx="110" cy="66" r="4"/><circle cx="64" cy="76" r="5"/><circle cx="156" cy="78" r="4.500"/></g>'+both('<ellipse cx="97" cy="128" rx="17" ry="14" fill="#fff"/>')+blush(116)+dEyes(m)+dNose(m)+both('<path d="M86 124L52 118M86 131L54 136" stroke="#7a8796" stroke-width="2.600" stroke-linecap="round"/>')},
+  {k:'sea', n:'膨膨', b:'河豚', bg:'green', p:'#f0cf5a', nl:1, fd:['蝦子','🦐'], s:m => `<g fill="#d9a93a">${Array.from({length:17},(_,i)=>`<path d="M-7 0L0-20L7 0z" transform="translate(110 104) rotate(${i*15-120}) translate(0 -78)"/>`).join('')}</g>`+both('<path d="M34 104Q4 82 6 112Q4 140 36 124z" fill="#e8973c"/>')+'<circle cx="110" cy="104" r="80" fill="#f4d968"/><path d="M34 126q76-22 152 0q-16 58-76 58t-76-58z" fill="#fffbe8"/><g fill="#d9a93a"><circle cx="90" cy="48" r="6"/><circle cx="112" cy="40" r="5"/><circle cx="134" cy="50" r="7"/><circle cx="58" cy="72" r="5"/><circle cx="164" cy="74" r="5"/></g>'+blush(118)+dEyes(m)+smallO(m)},
+  {k:'sea', n:'橙橙', b:'小丑魚', bg:'purple', p:'#f07f2e', nl:1, fd:['蝦子','🦐'], s:m => bubbles+both('<path d="M48 106Q8 74 10 110Q8 150 50 128z" fill="#f07f2e" stroke="#2b2b33" stroke-width="5"/>')+'<path d="M82 50Q96 8 138 14Q142 34 138 50z" fill="#f07f2e" stroke="#2b2b33" stroke-width="5"/>'+plainBody('#f07f2e')+'<path d="M42 102q0-60 68-60t68 60q0 56-68 56t-68-56z" fill="#f58a34"/><path d="M96 40h28q-8 20 0 38q-14 8-28 0q8-18 0-38z" fill="#fff" stroke="#2b2b33" stroke-width="4"/>'+both('<path d="M46 80Q64 100 52 132Q42 118 42 102Q42 90 46 80z" fill="#fff" stroke="#2b2b33" stroke-width="4"/>')+blush(118,'#d9482e')+dEyes(m)+bigMouth(m)},
+  {k:'sea', n:'阿鉗', b:'螃蟹', bg:'sky', p:'#c9402f', nl:1, fd:['海草','🌿'], s:m => both('<path d="M50 120Q22 112 26 82" fill="none" stroke="#c9402f" stroke-width="13" stroke-linecap="round"/><path d="M34 82Q-2 74 4 34Q8 14 26 12L24 42L44 20Q60 44 50 68Q44 80 34 82z" fill="#e2523f"/><path d="M52 150Q28 150 20 168M50 138Q24 134 10 148" fill="none" stroke="#c9402f" stroke-width="9" stroke-linecap="round"/>')+'<path d="M36 108q0-54 74-54t74 54q0 56-74 56t-74-56z" fill="#e2523f"/><g fill="#f08a72"><circle cx="86" cy="68" r="5"/><circle cx="110" cy="64" r="6"/><circle cx="134" cy="68" r="5"/></g>'+blush(120,'#f7a08c')+dEyes(m)+bigMouth(m)},
+  // ---- 野生動物（第二批） ----
+  {k:'wild', n:'果果', b:'松鼠', bg:'green', p:'#b8622e', fd:['堅果','🌰'], s:m => '<path d="M150 200Q220 176 210 96Q204 34 160 30Q190 60 168 104Q156 140 130 160z" fill="#a04f22"/><path d="M160 180Q200 150 194 96Q192 64 178 50Q198 90 174 126z" fill="#c97a44"/>'+plainBody('#b8622e','<path d="M80 200q0-46 30-46t30 46z" fill="#fff0da"/>')+both('<path d="M58 80Q48 40 60 6L72 22Q92 34 98 52z" fill="#b8622e"/><path d="M66 62Q60 42 65 30Q78 38 86 52z" fill="#e8b08c"/>')+skull('#c46e36')+both('<ellipse cx="82" cy="126" rx="24" ry="20" fill="#fff0da"/>')+muzzle('#fff0da',22,22,128)+dEyes(m)+dNose(m)+(m==='normal'?'<path d="M104 137h12v10q-6 3-12 0z" fill="#fff" stroke="#c9b9a2" stroke-width="2"/><path d="M110 137v10" stroke="#c9b9a2" stroke-width="2"/>':'')},
+  {k:'wild', n:'糰糰', b:'倉鼠', bg:'red', p:'#f6d3b4', fd:['瓜子','🌻'], s:m => plainBody('#eeb06a','<path d="M74 200q0-48 36-48t36 48z" fill="#fff"/>')+rEar('#dd9a54','#f3b8ae',62,54,17)+'<path d="M36 112q0-70 74-70t74 70q0 46-74 46t-74-46z" fill="#eeb06a"/><path d="M36 114q14-22 42-14q18 6 32-20q14 26 32 20q28-8 42 14q-2 44-74 44t-74-44z" fill="#fff"/><path d="M110 42v26" stroke="#c98344" stroke-width="7" stroke-linecap="round"/>'+blush(122)+dEyes(m)+cNose(m)},
+  {k:'wild', n:'阿河', b:'河馬', bg:'yellow', p:'#8d82a0', fd:['青草','🌾'], s:m => plainBody('#8d82a0')+rEar('#8d82a0','#d9a3ae',64,50,14)+'<path d="M56 92q0-50 54-50t54 50v20h-108z" fill="#9b90ae"/><path d="M42 126q0-32 40-32h56q40 0 40 32q0 34-68 34t-68-34z" fill="#b3a8c4"/>'+blush(128)+dEyes(m,'',80)+'<ellipse cx="86" cy="108" rx="6" ry="5" fill="#6a5f7e"/><ellipse cx="134" cy="108" rx="6" ry="5" fill="#6a5f7e"/>'+(m==='normal'?'<path d="M76 130q34 18 68 0" fill="none" stroke="#1d1a1a" stroke-width="3.800" stroke-linecap="round"/><path d="M88 135v10h10v-7zM132 135v10h-10v-7z" fill="#fff"/>':'<path d="M74 124q36 8 72 0q-4 32-36 32t-36-32z" fill="#8c2f3a"/><path d="M84 126v11h12v-10zM136 126v11h-12v-10z" fill="#fff"/><path d="M94 148q16-10 32 0q-8 8-16 8t-16-8z" fill="#ef7f8d"/>')},
+  {k:'wild', n:'條條', b:'斑馬', bg:'orange', p:'#fff', h:1, fd:['青草','🌾'], s:m => dBody('#fff','',BG.blue)+'<path d="M84 50Q82 4 110 0Q138 4 136 50z" fill="#26262c"/><path d="M98 8v36M122 8v36" stroke="#fff" stroke-width="7"/>'+both('<path d="M66 74Q50 38 62 10Q84 24 94 50z" fill="#fff"/><path d="M71 58Q63 38 68 26Q80 36 85 50z" fill="#e3b5b0"/><path d="M58 24L62 10L74 20z" fill="#26262c"/>')+'<path d="M56 92q0-50 54-50t54 50q4 64-54 64t-54-64z" fill="#fff"/><path d="M103 44h14l-7 30z" fill="#26262c"/>'+both('<path d="M84 50l12 20M70 62l12 10M58 82l12 2M58 98l14-2M61 114l12-6" stroke="#26262c" stroke-width="7" stroke-linecap="round"/>')+'<path d="M70 126q4-20 40-20t40 20q-2 30-40 30t-40-30z" fill="#4a464e"/>'+dEyes(m)+nostril(114,'#1d1a1a',15)+bigMouth(m,128,'#f3e7d6')},
+  {k:'wild', n:'懶懶', b:'樹懶', bg:'blue', p:'#a08a6c', fd:['樹葉','🌿'], s:m => plainBody('#a08a6c')+'<path d="M42 100q0-64 68-64t68 64q0 60-68 60t-68-60z" fill="#a08a6c"/><path d="M96 40q14 10 28 0M70 52q-8 10-10 24M150 52q8 10 10 24" fill="none" stroke="#7f6b50" stroke-width="5" stroke-linecap="round"/><path d="M54 104q0-46 56-46t56 46q0 48-56 48t-56-48z" fill="#ead9bb"/>'+both('<path d="M94 82Q70 80 56 116Q72 122 96 104z" fill="#6f5a42"/>')+dEyes(m,'#3a2a1c',94,'#f3e7d6').replace(/fill="#3a2a1c"/g,'fill="#c99a6a"')+'<path d="M98 108q12-8 24 0q-1 11-12 13q-11-2-12-13z" fill="#3a2f28"/>'+(m==='normal'?'<path d="M82 122q28 24 56 0" fill="none" stroke="#1d1a1a" stroke-width="3.800" stroke-linecap="round"/>':bigMouth(m,124))},
+  {k:'wild', n:'甲甲', b:'穿山甲', bg:'purple', p:'#a87f52', fd:['螞蟻','🐜'], s:m => plainBody('#8a653e')+'<path d="M36 200V104Q36 26 110 26T184 104V200z" fill="#9a7348"/>'+`<g fill="#b98f5e" stroke="#6f4f2e" stroke-width="3">${[[110,40],[80,50],[140,50],[56,76],[164,76],[46,106],[174,106],[44,138],[176,138],[95,60],[125,60],[72,72],[148,72]].map(([x,y])=>`<path d="M${x-15} ${y-10}q15-10 30 0q0 18-15 26q-15-8-15-26z"/>`).join('')}</g>`+'<path d="M64 96q8-24 46-24t46 24q2 34-24 52q-10 12-22 12t-22-12q-26-18-24-52z" fill="#ecd0ac"/>'+blush(116)+dEyes(m,'',98)+'<path d="M102 126q8-6 16 0q-1 9-8 11q-7-2-8-11z" fill="#3a2f28"/>'+(m==='normal'?'<path d="M100 144q10 7 20 0" fill="none" stroke="#1d1a1a" stroke-width="3.400" stroke-linecap="round"/>':'<path d="M106 138h8v20a4 4 0 0 1-8 0z" fill="#ef7f8d"/>')},
+  {k:'wild', n:'呱啦', b:'諸羅樹蛙', bg:'red', p:'#7cc04a', nl:1, fd:['小蟲','🐛'], s:m => plainBody('#7cc04a','<path d="M76 200q0-46 34-46t34 46z" fill="#fff"/>')+both('<circle cx="82" cy="78" r="29" fill="#86cc52"/>')+'<path d="M34 114q4-36 76-36t76 36q-6 44-76 44t-76-44z" fill="#86cc52"/><path d="M38 126q72 22 144 0q-14 32-72 32t-72-32z" fill="#fff"/>'+pairEyes((x,y)=>`<circle cx="${x}" cy="${y}" r="18" fill="#f2c63c"/><ellipse cx="${x}" cy="${y}" rx="12" ry="9" fill="${INK}"/><circle cx="${x+4}" cy="${y-4}" r="3.200" fill="#fff"/>`,82,138,80,m,'','',INK)+blush(114)+nostril(104,'#4f8a2c',6)+(m==='normal'?'<path d="M64 120q46 22 92 0" fill="none" stroke="#1d1a1a" stroke-width="3.800" stroke-linecap="round"/>':'<path d="M70 118q40 12 80 0q-6 34-40 34t-40-34z" fill="#8c2f3a"/><path d="M92 142q18-10 36 0q-8 9-18 9t-18-9z" fill="#ef7f8d"/>')},
+  // ---- 傳說：要排在最後一隻，集滿其他全部才會出現 ----
+  {k:'legend', n:'阿龍', b:'東方神龍', bg:'night', p:'#1f4f94', fd:['龍珠','🔮'],
+   back:'<circle cx="110" cy="84" r="86" fill="#36407c"/><circle cx="110" cy="84" r="74" fill="#f7c93a"/><circle cx="110" cy="84" r="64" fill="#ffdf6b"/><path d="M26 8L12 40h11L10 70l26-38H25L38 8zM194 8l14 32h-11l13 30-26-38h11L182 8z" fill="#8fd6ff"/><g fill="#fff"><circle cx="54" cy="12" r="1.800"/><circle cx="168" cy="16" r="1.800"/><circle cx="8" cy="92" r="1.600"/><circle cx="212" cy="96" r="1.600"/><circle cx="150" cy="6" r="1.300"/></g>',
+   s:m => {
+    const roar = m==='happy' || m==='love';
+    // 銳利的龍眼：金色杏仁形＋直立瞳孔
+    const eyeL = '<path d="M63 86Q82 79 101 100Q79 107 63 86z" fill="#ffe25a" stroke="#0d2447" stroke-width="3.500" stroke-linejoin="round"/><path d="M84 84Q90 93 85 103Q78 94 84 84z" fill="#0d1626"/><circle cx="79" cy="90" r="2.200" fill="#fff"/>';
+    const eyes = m==='love' ? heartEye(82,94)+heartEye(138,94) : eyeL + `<g transform="matrix(-1 0 0 1 220 0)">${m==='think' ? '<path d="M64 90Q82 100 100 99" fill="none" stroke="#0d2447" stroke-width="5" stroke-linecap="round"/>' : eyeL}</g>`;
+    return both('<path d="M78 40L42 10L46 36L10 28L32 56L-6 68L28 80L-2 106L34 104L12 138L48 126L40 164L82 142z" fill="#b3202c"/><path d="M80 52L52 28L54 50L24 46L44 66L14 76L42 88L20 108L48 108L32 132L58 124L54 148L84 134z" fill="#f0642a"/>')
+    +'<path d="M62 200Q70 150 110 146T158 200z" fill="#1a437e"/><path d="M84 200Q88 160 110 156T136 200z" fill="#f3cf6a"/><path d="M85 172h50M82 184h56" stroke="#c9982e" stroke-width="3"/>'
+    +'<path d="M88 144L78 172L94 162L101 180L110 166L119 180L126 162L142 172L132 144z" fill="#b3202c"/>'
+    +both('<path d="M96 54Q78 44 74 22L78-6L66 10L62-4L58 14L36 2Q42 24 62 30Q66 48 82 60z" fill="#f6c832" stroke="#b9821a" stroke-width="2.500" stroke-linejoin="round"/><path d="M80 48Q70 38 68 26" fill="none" stroke="#fff0b0" stroke-width="3" stroke-linecap="round"/>')
+    +both('<path d="M62 78L20 56Q24 88 60 96z" fill="#163a6e"/><path d="M58 82L32 68Q38 86 58 91z" fill="#f0642a"/>')
+    +'<path d="M110 42L148 54L164 84L156 110L141 122L134 146L110 156L86 146L79 122L64 110L56 84L72 54z" fill="#2a62b0" stroke="#2a62b0" stroke-width="7" stroke-linejoin="round"/>'
+    +both('<path d="M56 84L64 110L79 122L84 110Q70 104 62 86z" fill="#1c478a"/><path d="M66 114l7 9M61 103l8 10" stroke="#5a97de" stroke-width="3" stroke-linecap="round"/><path d="M80 52l8 8 9-7M74 64l8 7 9-7" fill="none" stroke="#1c478a" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/>')
+    +'<path d="M102 74h16l7 34h-30z" fill="#3f7fcd"/>'
+    +(roar
+      ? '<path d="M82 124Q110 134 138 124L130 148Q110 160 90 148z" fill="#6e1220"/><path d="M96 148Q110 134 124 148Q110 156 96 148z" fill="#ef7f8d"/><path d="M86 126l6 18 7-15zM134 126l-6 18-7-15zM101 129l4 7 4-7zM111 129l4 7 4-7zM96 151l3-9 5 11zM124 151l-3-9-5 11z" fill="#fff"/>'
+      : '<path d="M82 126Q96 136 110 130Q124 136 138 126" fill="none" stroke="#0d2447" stroke-width="4" stroke-linecap="round"/><path d="M87 129l5 14 6-11zM133 129l-5 14-6-11z" fill="#fff"/>')
+    +'<path d="M84 108Q92 98 102 102L110 98L118 102Q128 98 136 108L141 120Q138 128 126 128Q116 130 110 125Q104 130 94 128Q82 128 79 120z" fill="#6fb0ee"/>'
+    +both('<path d="M91 116Q91 107 102 110Q101 117 91 116z" fill="#0d2447"/><path d="M97 103q6-2 9 2" fill="none" stroke="#3f7fcd" stroke-width="3" stroke-linecap="round"/>')
+    +eyes
+    +both('<path d="M103 94Q88 72 60 74L36 60Q42 86 66 85Q88 84 103 94z" fill="#f6c832" stroke="#b9821a" stroke-width="2" stroke-linejoin="round"/>')
+    +'<path d="M110 46L121 63L110 82L99 63z" fill="#f6c832" stroke="#b9821a" stroke-width="2.500" stroke-linejoin="round"/><path d="M110 53L116 63L110 74L104 63z" fill="#e02f3c"/><path d="M110 53L116 63L110 63z" fill="#ff8a8a"/>'
+    +both('<path d="M82 116Q46 98 36 126Q30 150 4 138Q30 160 42 130Q50 110 81 122z" fill="#f6c832"/>')
+    +both('<g fill="#e9eefc"><circle cx="8" cy="162" r="15"/><circle cx="28" cy="168" r="13"/><path d="M-10 164h52v40h-52z"/></g><path d="M0 164q2-10 11-8q7 3 3 10" fill="none" stroke="#9fb2dc" stroke-width="3" stroke-linecap="round"/>');
+   }},
 ];
-const PARTNER = { dog: PETS[16], cat: PETS[1] };   // 陪練夥伴：哈士奇、橘貓
+const LEGEND = PETS.length - 1;   // 傳說動物：最後一隻
+const PARTNER = { dog: PETS[16], cat: PETS[1], turtle: PETS[40], bird: PETS[45], dino: PETS[53] };   // 一開始可以選的夥伴
 // 趴在色塊邊緣探頭的樣子
-function petSVG(p, mood, plain){
+function petSVG(p, mood, plain, w){
+  w = plain ? {} : w || wearOf(petIdx(p));
   const tilt = mood==='think' ? 'rotate(-7 110 150) ' : '';
-  const up = mood==='happy' ? 4 : 12;
-  const paws = [43,135].map(x => `<rect x="${x}" y="161" width="42" height="31" rx="15" fill="${p.p}" stroke="${LINE}" stroke-width="2"/><path d="M${x+15} 180v10M${x+27} 180v10" stroke="${p.d?'#cbbfb6':LINE}" stroke-width="2.4" stroke-linecap="round"/>`).join('');
-  return `<svg viewBox="0 0 220 194" aria-hidden="true">${plain?'':`<path d="M0 176V26Q0 0 26 0H194Q220 0 220 26V176z" fill="${BG[p.bg]}"/>`}<svg width="220" height="176" viewBox="0 0 220 176"><g transform="translate(0 ${up}) ${tilt}">${p.s(mood)}</g></svg>${paws}</svg>`;
+  const up = mood==='happy' || mood==='love' ? 4 : 12;
+  const paws = [43,135].map(x => p.k==='bird' ? [0,14,28].map(d => `<rect x="${x+d}" y="163" width="14" height="${d===14?29:25}" rx="7" fill="${p.p}" stroke="${LINE}" stroke-width="2"/>`).join('') : `<rect x="${x}" y="161" width="42" height="31" rx="15" fill="${p.p}" stroke="${LINE}" stroke-width="2"/>${p.h?`<path d="M${x+1} 178h40q0 13-14 13h-12q-14 0-14-13z" fill="#4a3a32"/><path d="M${x+21} 179v12" stroke="${p.p}" stroke-width="3"/>`:''}<path d="${p.h||p.nl?'':`M${x+15} 180v10M${x+27} 180v10`}" stroke="${p.d?'#cbbfb6':LINE}" stroke-width="2.4" stroke-linecap="round"/>${p.k==='dino'||p.k==='legend'?`<g fill="${p.k==='legend'?'#f6c832':'#fff6e2'}" stroke="${LINE}" stroke-width="1.6" stroke-linejoin="round">${[3,16,29].map(d => `<path d="M${x+d} 184h10l-5 9z"/>`).join('')}</g>`:''}`).join('');
+  return `<svg viewBox="0 0 220 194" aria-hidden="true">${plain?'':`<path d="M0 176V26Q0 0 26 0H194Q220 0 220 26V176z" fill="${BG[p.bg]}"/>${p.back?`<svg width="220" height="176" viewBox="0 0 220 176">${p.back}</svg>`:''}`}<svg width="220" height="176" viewBox="0 0 220 176"><g transform="translate(0 ${up}) ${tilt}">${p.tf?`<g transform="${p.tf}">`:'<g>'}${p.s(mood)}${drawWear(p,w,['face','head'])}</g></g></svg>${drawWear(p,w,['neck'])}${paws}</svg>`;
 }
-const headSVG = p => `<svg viewBox="24 4 172 156" aria-hidden="true">${p.s('normal')}</svg>`;
-const partner = () => PARTNER[isDog() ? 'dog' : 'cat'];
+const headSVG = p => `<svg viewBox="24 4 172 156" aria-hidden="true">${p.s('normal')}${drawWear(p, wearOf(petIdx(p)), ['face','head'])}</svg>`;
+const partner = () => db.buddy != null ? PETS[db.buddy] : PARTNER[db.pet] || PARTNER.dog;
 const partnerSVG = mood => petSVG(partner(), mood);
 
-const CHEER = { dog: ['汪！答對了！','好棒，尾巴搖不停！','汪汪，再來一題！'], cat: ['喵～答對了！','真厲害，呼嚕呼嚕～','喵嗚，繼續加油！'] };
-const OOPS = { dog: ['汪？再想想看','沒關係，我們再記一次','嗅嗅…正確答案在這裡'], cat: ['喵？差一點點','別擔心，再看一次就記住了','喵嗚…答案是這個喔'] };
-const line = (set) => { const a = set[isDog()?'dog':'cat']; return a[Math.floor(Math.random()*a.length)]; };
+// ---------- 餵食與裝扮（價錢、需要餵幾次都可以在這裡改） ----------
+const FEED_COST = 5;                 // 餵一次要幾個
+const LOVE_AT = [3, 8, 15];          // 累計餵幾次升一級
+// 每隻動物會說的話（順序和 PETS 相同；每升一級多學會一句）
+const TALK = [
+  [['I am a happy dog.','我是一隻快樂的狗。'],['Let us walk in the park.','我們去公園散步吧。'],['You are my best friend.','你是我最好的朋友。']],
+  [['I like to sleep in the sun.','我喜歡在太陽下睡覺。'],['This fish smells great!','這條魚聞起來好香！'],['Please stay with me.','請留在我身邊。']],
+  [['I can run very fast.','我可以跑得很快。'],['I will protect our home.','我會保護我們的家。'],['I trust you.','我信任你。']],
+  [['I am quiet at night.','我晚上很安靜。'],['You cannot see me in the dark.','你在黑暗中看不到我。'],['Your hand is warm.','你的手很溫暖。']],
+  [['Do you want to play ball?','你想玩球嗎？'],['I can carry your bag.','我可以幫你拿包包。'],['I feel lucky to know you.','認識你我覺得很幸運。']],
+  [['I have three colors.','我有三種顏色。'],['Look at my beautiful tail.','看看我漂亮的尾巴。'],['You make me smile.','你讓我微笑。']],
+  [['Can you count my spots?','你能數出我的斑點嗎？'],['I got lost, but I found you.','我迷路了，但我找到了你。'],['Every day with you is fun.','和你在一起的每一天都很有趣。']],
+  [['I am a little shy.','我有一點害羞。'],['The rain makes me sleepy.','下雨讓我想睡覺。'],['I am not shy with you.','和你在一起我不害羞。']],
+  [['I love cold weather.','我喜歡寒冷的天氣。'],['My hair is soft like a cloud.','我的毛像雲一樣軟。'],['Come here and hug me.','過來抱抱我。']],
+  [['My eyes are different colors.','我的眼睛顏色不一樣。'],['I do not like taking a bath.','我不喜歡洗澡。'],['Thank you for your care.','謝謝你的照顧。']],
+  [['What is for dinner?','晚餐吃什麼？'],['I am good at swimming.','我很會游泳。'],['Share your dream with me.','和我分享你的夢想。']],
+  [['I look like a small tiger.','我看起來像一隻小老虎。'],['I am brave, but I hate dogs.','我很勇敢，但是我討厭狗。'],['I will always follow you.','我會一直跟著你。']],
+  [['Do you like my hair?','你喜歡我的髮型嗎？'],['I learn new things quickly.','我學新東西很快。'],['We learn better together.','我們一起學得更好。']],
+  [['I like to talk a lot.','我喜歡講很多話。'],['Listen to me, please.','請聽我說。'],['I missed you today.','我今天很想你。']],
+  [['My legs are short.','我的腿很短。'],['Short legs can still run!','短腿還是能跑！'],['Never give up.','永遠不要放棄。']],
+  [['I am not fat. I am round.','我不胖，我是圓。'],['May I have one more fish?','我可以再吃一條魚嗎？'],['Take a rest with me.','和我一起休息一下。']],
+  [['I can sing. Listen!','我會唱歌，聽！'],['Snow is my favorite thing.','雪是我最喜歡的東西。'],['Follow me. I know the way.','跟我來，我知道路。']],
+  [['Please be gentle with me.','請對我溫柔一點。'],['Your bed is my bed.','你的床就是我的床。'],['I feel safe with you.','和你在一起我覺得安全。']],
+  [['Something smells good!','有東西聞起來好香！'],['I found your other shoe.','我找到你的另一隻鞋子了。'],['You worked hard today.','你今天很努力。']],
+  [['I am ready for the party.','我準備好參加派對了。'],['I broke a cup. Sorry!','我打破了一個杯子，對不起！'],['I am proud of you.','我為你感到驕傲。']],
+  [['I can catch the ball.','我接得到球。'],['I have a good idea!','我有一個好主意！'],['You are smart, too.','你也很聰明。']],
+  [['I had two breakfasts today.','我今天吃了兩份早餐。'],['Can I sit on your book?','我可以坐在你的書上嗎？'],['I will wait for you.','我會等你。']],
+  [['I make noise when I sleep.','我睡覺的時候會發出聲音。'],['My ears are really big.','我的耳朵真的很大。'],['I like the way you laugh.','我喜歡你笑的樣子。']],
+  [['I am a cat, not a cow.','我是貓，不是乳牛。'],['I do not give milk.','我不會產牛奶。'],['You always understand me.','你總是懂我。']],
+  [['I am not old. I am wise.','我不老，我是有智慧。'],['Let me tell you a story.','讓我告訴你一個故事。'],['Take your time.','慢慢來，不用急。']],
+  [['No one looks like me.','沒有人長得像我。'],['Is that box for me?','那個箱子是給我的嗎？'],['It is fine to be different.','和別人不一樣也很好。']],
+  [['My face is flat and cute.','我的臉又扁又可愛。'],['I need a short nap.','我需要小睡一下。'],['Do not worry. I am here.','別擔心，我在這裡。']],
+  [['I can catch a mouse.','我抓得到老鼠。'],['The window is my TV.','窗戶就是我的電視。'],['Let us watch the stars.','我們一起看星星吧。']],
+  [['I want to be a police dog.','我想當一隻警犬。'],['Is everyone safe?','大家都安全嗎？'],['I believe in you.','我相信你。']],
+  [['Please brush my hair.','請幫我梳毛。'],['This chair belongs to me.','這張椅子是我的。'],['You may sit next to me.','你可以坐在我旁邊。']],
+  [['I am long, not short.','我是長，不是矮。'],['I am not a hot dog!','我不是熱狗！'],['I can be your pillow.','我可以當你的枕頭。']],
+  [['I have no hair, so I am cold.','我沒有毛，所以我很冷。'],['May I use your blanket?','我可以用你的毯子嗎？'],['Your heart is so warm.','你的心好溫暖。']],
+  [['I just took a bath.','我剛洗完澡。'],['Do not step on my hair!','不要踩到我的毛！'],['Hold me for a minute.','抱我一分鐘。']],
+  [['I am bigger than you think.','我比你想的還要大。'],['The forest is my garden.','森林是我的花園。'],['I will keep you warm.','我會讓你暖暖的。']],
+  [['I am small but loud.','我很小，但是很大聲。'],['I am not afraid of big dogs.','我不怕大狗。'],['Small steps are fine.','小小的一步也很好。']],
+  [['I am the king of the sofa.','我是沙發之王。'],['Did you see me jump?','你有看到我跳嗎？'],['Try again. You can do it!','再試一次，你做得到！']],
+  [['Do I look nice today?','我今天好看嗎？'],['I want to go shopping.','我想去逛街。'],['You look great today.','你今天看起來很棒。']],
+  [['My eyes are like green stones.','我的眼睛像綠色的石頭。'],['Please speak softly.','請小聲說話。'],['You are special to me.','你對我來說很特別。']],
+  [['I am a ball with legs.','我是一顆有腳的球。'],['The wind moves my hair.','風吹動我的毛。'],['Let us play again tomorrow.','我們明天再一起玩。']],
+  [['I am hungry again.','我又餓了。'],['Who ate my dinner?','誰吃了我的晚餐？'],['Home is where you are.','有你的地方就是家。']],
+  [['I am slow, but I never stop.','我很慢，但是我從不停下來。'],['My house is on my back.','我的房子就在我背上。'],['We will get there together.','我們會一起到達的。']],
+  [['I eat grass every day.','我每天吃草。'],['I am strong and heavy.','我又壯又重。'],['We can grow old together.','我們可以一起慢慢變老。']],
+  [['The sea is my home.','大海是我的家。'],['Please keep the beach clean.','請保持沙灘乾淨。'],['Let us swim together.','我們一起游泳吧。']],
+  [['There are stars on my back.','我的背上有星星。'],['Look up at the sky tonight.','今晚抬頭看看天空。'],['You are my brightest star.','你是我最亮的星星。']],
+  [['I can close my door.','我可以把我的門關起來。'],['I live in the forest.','我住在森林裡。'],['I open my door for you.','我為你打開門。']],
+  [['I can whistle a song.','我會用口哨吹一首歌。'],['My cheeks are orange.','我的臉頰是橘色的。'],['Good morning, my friend!','早安，我的朋友！']],
+  [['I can say your name!','我會說你的名字！'],['Talk to me every day.','每天都跟我說話。'],['I like your voice.','我喜歡你的聲音。']],
+  [['I am as small as an egg.','我像一顆蛋一樣小。'],['May I sleep in your hand?','我可以睡在你的手上嗎？'],['I sing only for you.','我只為你唱歌。']],
+  [['I wake up at night.','我在晚上醒來。'],['Do you need some advice?','你需要一些建議嗎？'],['Go to bed early tonight.','今晚早點睡。']],
+  [['I cannot fly, but I can swim.','我不會飛，但是我會游泳。'],['Let us play on the ice.','我們在冰上玩吧。'],['Stand close to me.','站靠近我一點。']],
+  [['I walk in a funny way.','我走路的樣子很好笑。'],['Rain is my favorite weather.','雨天是我最喜歡的天氣。'],['Thank you for making me laugh.','謝謝你讓我笑。']],
+  [['I live in Taiwan.','我住在台灣。'],['Look at my long blue tail.','看我長長的藍色尾巴。'],['I will protect my family.','我會保護我的家人。']],
+  [['I live near your school.','我住在你的學校附近。'],['I saw you this morning.','我今天早上有看到你。'],['Have a nice day!','祝你有美好的一天！']],
+  [['My arms are too short.','我的手臂太短了。'],['I cannot tie my shoes.','我不會綁鞋帶。'],['I want a hug, too.','我也想要抱抱。']],
+  [['I have three horns.','我有三隻角。'],['I only eat vegetables.','我只吃蔬菜。'],['Stay behind me. It is safe.','待在我後面，很安全。']],
+  [['I have plates, but no food.','我有「盤子」，但是沒有食物。'],['My brain is small.','我的腦很小。'],['But I remember you.','但是我記得你。']],
+  [['I can see far away.','我可以看到很遠的地方。'],['How is the weather down there?','下面的天氣如何？'],['Climb up and enjoy the view.','爬上來欣賞風景吧。']],
+  [['My skin is like a rock.','我的皮膚像石頭一樣。'],['Knock, knock! Is it hard?','叩叩！硬不硬？'],['But my heart is soft.','但是我的心很軟。']],
+  [['Can you catch me?','你抓得到我嗎？'],['I think before I run.','我會先想再跑。'],['You are faster than before.','你比以前更快了。']],
+  [['Listen to my loud voice!','聽聽我響亮的聲音！'],['I play music with my head.','我用我的頭演奏音樂。'],['Let us sing together.','我們一起唱歌吧。']],
+  [['I can hear you from far away.','我從很遠就能聽到你。'],['Do you have a carrot?','你有紅蘿蔔嗎？'],['I jump when I am happy.','我開心的時候會跳起來。']],
+  [['My ears are long and soft.','我的耳朵又長又軟。'],['I cannot see behind my ears.','我看不到耳朵後面。'],['Tell me your secret.','告訴我你的祕密。']],
+  [['I give milk every morning.','我每天早上產牛奶。'],['This time, I am a real cow.','這次，我是真的乳牛。'],['Have a glass of milk.','喝杯牛奶吧。']],
+  [['I work in the rice field.','我在稻田裡工作。'],['A mud bath is the best!','泡泥巴澡最棒了！'],['Hard work makes us strong.','努力讓我們變強壯。']],
+  [['I run like the wind.','我跑得像風一樣快。'],['Get on my back!','騎到我的背上來！'],['We can go anywhere.','我們可以去任何地方。']],
+  [['I am clean and smart.','我又乾淨又聰明。'],['Is it time to eat yet?','可以吃飯了嗎？'],['Life is good with you.','有你在，生活真美好。']],
+  [['My coat is made of wool.','我的外套是羊毛做的。'],['Count me when you sleep.','睡覺的時候數我吧。'],['Sweet dreams!','祝你有個好夢！']],
+  [['I can climb a mountain.','我會爬山。'],['Did I eat your homework?','我是不是吃了你的作業？'],['One more step. Keep going!','再一步，繼續前進！']],
+  [['There is a V on my chest.','我的胸前有一個 V。'],['I live in the mountains of Taiwan.','我住在台灣的山裡。'],['V is for you. You win!','V 是給你的，你贏了！']],
+  [['I sleep all winter.','我整個冬天都在睡覺。'],['Honey makes me happy.','蜂蜜讓我快樂。'],['You are as sweet as honey.','你像蜂蜜一樣甜。']],
+  [['I am black and white.','我是黑白的。'],['I eat for twelve hours a day.','我一天吃十二個小時。'],['Let us be lazy today.','我們今天懶惰一下吧。']],
+  [['I am never in a hurry.','我從來不著急。'],['The hot spring feels great.','泡溫泉好舒服。'],['Relax. Everything will be fine.','放輕鬆，一切都會好的。']],
+  [['The spots on me look like flowers.','我身上的斑點像花一樣。'],['I walk quietly in the forest.','我在森林裡安靜地走路。'],['You found me!','你找到我了！']],
+  [['I can see over the trees.','我可以看到樹的另一邊。'],['I need a very long scarf.','我需要一條很長的圍巾。'],['Always aim high.','永遠把目標放高。']],
+  [['People say I am clever.','人們說我很聰明。'],['I will not trick you.','我不會騙你。'],['You are more clever than me.','你比我還聰明。']],
+  [['I wash my food first.','我會先洗我的食物。'],['This is not a mask!','這不是面具！'],['I took nothing but your heart.','我什麼都沒拿，只拿了你的心。']],
+  [['I am the king here.','我是這裡的王。'],['My hair is always perfect.','我的髮型永遠完美。'],['Be brave, my friend.','勇敢一點，我的朋友。']],
+  [['I am a very big cat.','我是一隻非常大的貓。'],['I love swimming in the river.','我喜歡在河裡游泳。'],['You have the eye of a tiger.','你有老虎般的眼神。']],
+  [['I never forget a word.','我從不忘記任何一個字。'],['My nose is also my hand.','我的鼻子也是我的手。'],['I will always remember you.','我會永遠記得你。']],
+  [['I sleep twenty hours a day.','我一天睡二十個小時。'],['Five more minutes, please.','拜託，再五分鐘就好。'],['I woke up just for you.','我是為了你才醒來的。']],
+  [['I love bananas.','我愛香蕉。'],['Please do not feed me outside.','在外面請不要餵我。'],['Let us climb this tree.','我們來爬這棵樹吧。']],
+  [['Do not touch my back!','不要碰我的背！'],['I roll into a ball.','我會捲成一顆球。'],['You can hold me gently.','你可以輕輕地抱著我。']],
+  [['I sleep on the water.','我睡在水面上。'],['I hold hands with my friends.','我和朋友手牽手。'],['Do not let go of my hand.','不要放開我的手。']],
+  [['I am not a house cat.','我不是家貓。'],['There are few of us left.','我們剩下的數量不多了。'],['Thank you for protecting us.','謝謝你保護我們。']],
+  [['I can jump over the waves.','我可以跳過海浪。'],['I sleep with one eye open.','我睡覺時睜著一隻眼睛。'],['Swim with me!','和我一起游泳吧！']],
+  [['I am the biggest animal on earth.','我是地球上最大的動物。'],['My song travels far.','我的歌聲可以傳得很遠。'],['Dream big, like me.','像我一樣，夢想大一點。']],
+  [['I lose teeth every week.','我每個星期都會掉牙齒。'],['I am not a bad guy.','我不是壞人。'],['Smile and show your teeth!','笑一個，露出你的牙齒！']],
+  [['I have eight arms and three hearts.','我有八隻手臂和三顆心。'],['I can hug many friends at once.','我可以一次抱很多朋友。'],['All my hearts are for you.','我所有的心都給你。']],
+  [['I love lying on the beach.','我喜歡躺在沙灘上。'],['I clap when you win.','你贏的時候我會拍手。'],['Catch a fish for me, please.','請幫我抓一條魚。']],
+  [['I am not angry. I am round.','我沒有生氣，我只是圓。'],['Do not eat me!','不要吃我！'],['Take a deep breath.','深呼吸一下。']],
+  [['My home is full of colors.','我的家充滿了顏色。'],['I am small in a big ocean.','我在大海裡很小。'],['I will always find you.','我一定會找到你。']],
+  [['I walk to the side.','我都橫著走。'],['Shake my hand gently.','輕輕地跟我握手。'],['Find your own way to walk.','找到你自己走路的方式。']],
+  [['I hide food for winter.','我會藏冬天的食物。'],['Oh no, where is my nut?','糟糕，我的堅果在哪裡？'],['Save a little every day.','每天存一點點。']],
+  [['My cheeks are full of food.','我的臉頰裝滿了食物。'],['I run all night.','我整晚都在跑步。'],['There is space for you here.','這裡有你的位置。']],
+  [['I can open my mouth very wide.','我的嘴巴可以張得很大。'],['I stay in the water all day.','我整天都待在水裡。'],['Tell me when you are tired.','你累的時候跟我說。']],
+  [['Am I black or white?','我是黑的還是白的？'],['I am not a horse in pajamas.','我不是穿睡衣的馬。'],['There is only one you.','世界上只有一個你。']],
+  [['I... am... slow.','我……很……慢。'],['Why do people hurry?','人們為什麼要趕時間？'],['Slow progress is still progress.','慢慢進步，也是進步。']],
+  [['I eat ants with my long tongue.','我用長長的舌頭吃螞蟻。'],['I have no teeth.','我沒有牙齒。'],['I will cover you with my tail.','我會用尾巴保護你。']],
+  [['I am a tree frog from Taiwan.','我是台灣的樹蛙。'],['I sing after the rain.','下雨後我會唱歌。'],['Jump over your fear.','跳過你的恐懼吧。']],
+  [['You found all my friends.','你找到了我所有的朋友。'],['I only appear to those who never give up.','我只出現在從不放棄的人面前。'],['The real power is inside you.','真正的力量就在你心裡。']],
+];
+// 裝扮：slot 是戴的位置，同一個位置一次只能戴一件；d 畫圖（e = 眼睛位置）
+const ITEMS = [
+  {id:'bow',   n:'蝴蝶結', slot:'head', c:20, d:() => `<g transform="translate(146 48) rotate(18)"><path d="M0 0L-24-15Q-30 0-24 15zM0 0L24-15Q30 0 24 15z" fill="#f06b8a"/><circle r="7" fill="#c93e63"/></g>`},
+  {id:'bandana', n:'領巾', slot:'neck', c:20, d:() => `<path d="M80 160q30 12 60 0l-30 33z" fill="#d9483b"/><g fill="#fff"><circle cx="97" cy="170" r="2.6"/><circle cx="110" cy="172" r="2.6"/><circle cx="123" cy="170" r="2.6"/><circle cx="110" cy="183" r="2.6"/></g>`},
+  {id:'party', n:'派對帽', slot:'head', c:20, d:() => `<path d="M84 52L110 0L136 52Q110 62 84 52z" fill="#2f6fc4"/><path d="M93 34L128 36L133 46L88 44zM102 16L118 16L122 24L98 24z" fill="#f6c832"/><circle cx="110" cy="2" r="8" fill="#d9483b"/>`},
+  {id:'glasses', n:'圓眼鏡', slot:'face', c:30, d:e => `<g fill="#fff" fill-opacity=".22" stroke="#d9483b" stroke-width="5"><circle cx="${e.l}" cy="${e.y}" r="20"/><circle cx="${e.r}" cy="${e.y}" r="20"/><path d="M${e.l+20} ${e.y-3}q${(e.r-e.l-40)/2} -6 ${e.r-e.l-40} 0" fill="none"/></g>`},
+  {id:'tie',   n:'領結', slot:'neck', c:30, d:() => `<path d="M110 170L84 157V185zM110 170L136 157V185z" fill="#24427c"/><rect x="103" y="162" width="14" height="16" rx="5" fill="#f6c832"/>`},
+  {id:'flower', n:'花環', slot:'head', c:40, d:() => `<path d="M62 62Q110 30 158 62" fill="none" stroke="#3f9560" stroke-width="7" stroke-linecap="round"/>${[[64,60,'#f6c832'],[86,49,'#f06b8a'],[110,45,'#fff'],[134,49,'#f06b8a'],[156,60,'#f6c832']].map(([x,y,c])=>`<g transform="translate(${x} ${y})" fill="${c}"><circle cx="0" cy="-7" r="6"/><circle cx="7" cy="-1" r="6"/><circle cx="4" cy="6" r="6"/><circle cx="-4" cy="6" r="6"/><circle cx="-7" cy="-1" r="6"/><circle r="4.5" fill="#d98a1e"/></g>`).join('')}`},
+  {id:'beanie', n:'毛帽', slot:'head', c:40, d:() => `<path d="M64 58Q62 14 110 14T156 58z" fill="#3f9560"/><path d="M90 18q-10 16-10 34M110 15v36M130 18q10 16 10 34" stroke="#2f7a4c" stroke-width="4" fill="none"/><rect x="57" y="48" width="106" height="19" rx="9.5" fill="#fff"/><circle cx="110" cy="12" r="11" fill="#fff"/>`},
+  {id:'santa', n:'聖誕帽', slot:'head', c:40, d:() => `<path d="M64 54Q74 8 120 8Q164 12 174 62Q150 34 146 54z" fill="#d9483b"/><rect x="56" y="47" width="102" height="19" rx="9.5" fill="#fff"/><circle cx="173" cy="66" r="11" fill="#fff"/>`},
+  {id:'scarf', n:'圍巾', slot:'neck', c:40, d:() => `<path d="M116 164h24l4 28h-24z" fill="#2f6fc4"/><path d="M121 183h22l1 6h-22z" fill="#fff"/><path d="M66 149q44 20 88 0q8 12-2 19q-42 16-84 0q-10-7-2-19z" fill="#2f6fc4"/><path d="M84 157l-3 14M103 160l-1 15M122 160l2 15M140 155l4 14" stroke="#fff" stroke-width="5"/>`},
+  {id:'sun',   n:'太陽眼鏡', slot:'face', c:50, d:e => `<path d="M${e.l-22} ${e.y-13}H${e.r+22}V${e.y-6}H${e.l-22}z" fill="#15161e"/><path d="M${e.l-21} ${e.y-10}h42q2 28-21 28t-21-28zM${e.r-21} ${e.y-10}h42q2 28-21 28t-21-28z" fill="#15161e"/><path d="M${e.l-12} ${e.y-3}l9 0l-7 10zM${e.r-12} ${e.y-3}l9 0l-7 10z" fill="#fff" opacity=".35"/>`},
+  {id:'magic', n:'魔法帽', slot:'head', c:60, d:() => `<path d="M76 54Q92 30 98 4Q122-4 140 12Q124 12 126 24Q130 42 144 54z" fill="#5b4bb5"/><ellipse cx="110" cy="55" rx="62" ry="11" fill="#5b4bb5"/><path d="M80 48q30 10 60 0l3 7q-33 11-66 0z" fill="#f6c832"/><path d="M110 22l3 6 6.500 1-4.700 4.500 1.100 6.500-5.900-3-5.900 3 1.100-6.500-4.700-4.500 6.500-1z" fill="#f6c832"/>`},
+  {id:'crown', n:'皇冠', slot:'head', c:80, d:() => `<path d="M72 56L66 16L90 34L110 6L130 34L154 16L148 56Q110 66 72 56z" fill="#f6c832" stroke="#c9920e" stroke-width="2.5" stroke-linejoin="round"/><circle cx="110" cy="46" r="6" fill="#d9483b"/><circle cx="88" cy="46" r="4.500" fill="#2f6fc4"/><circle cx="132" cy="46" r="4.500" fill="#2f6fc4"/>`},
+];
+const SLOT_NAME = { head: '頭上', face: '臉上', neck: '脖子' };
+const itemOf = id => ITEMS.find(x => x.id === id);
+const petIdx = p => PETS.indexOf(p);
+const wearOf = k => db.wear[k] || {};
+const loveLv = k => LOVE_AT.filter(n => (db.feeds[k] || 0) >= n).length;
+const plant = p => p.k==='dino' && !['暴龍','迅猛龍'].includes(p.b);   // 吃草的恐龍
+const icon = p => p.fd ? p.fd[1] : plant(p) ? '🌿' : KINDS[p.k].i;
+const iconName = p => p.fd ? p.fd[0] : plant(p) ? '樹葉' : KINDS[p.k].food;
+function drawWear(p, wear, slots){
+  const e = p.k === 'cat' ? {l:80, r:140, y:96} : {l:83, r:137, y:93};
+  return slots.map(s => wear[s] && itemOf(wear[s]) ? itemOf(wear[s]).d(e) : '').join('');
+}
+// 選好的夥伴一開始就住在圖鑑裡，馬上可以餵
+function ensureBuddy(){
+  if(!db.pet) return;
+  const k = petIdx(PARTNER[db.pet] || PARTNER.dog);
+  if(PARTNER[db.pet] && !db.pets[k]){ db.pets[k] = 1; save(); }
+  if(db.buddy != null && (!db.pets[db.buddy] || PETS[db.buddy].k !== db.pet)) db.buddy = null;
+}
+
+// ---------- 動物的房間 ----------
+function room(k, back, tryOn){
+  topbar();
+  const p = PETS[k], fed = db.feeds[k] || 0, lv = loveLv(k), next = LOVE_AT[lv];
+  const wear = Object.assign({}, wearOf(k));
+  const trying = tryOn && itemOf(tryOn);
+  if(trying) wear[trying.slot] = trying.id;
+  const mood = lv >= 3 ? 'love' : 'happy';
+  const isBuddy = petIdx(partner()) === k;
+  const prev = lv ? LOVE_AT[lv-1] : 0;
+  const talk = TALK[k].map((t, i) => i < lv
+    ? `<li class="say"><button class="speak" data-say="${i}" aria-label="發音">🔊</button><span><b>${esc(t[0])}</b><br><span class="muted">${esc(t[1])}</span></span></li>`
+    : `<li class="say lock"><span class="muted">再餵 ${LOVE_AT[i] - fed} 次，${p.n}會學會這句話</span></li>`).join('');
+  const shop = ITEMS.map(it => { const own = db.owned[it.id], on = wearOf(k)[it.slot] === it.id;
+    return `<button class="item${on?' on':''}${trying===it?' try':''}" data-it="${it.id}">${petSVG(p, 'normal', false, {[it.slot]: it.id})}<b>${it.n}</b><span class="muted">${on ? '穿戴中' : own ? '已擁有' : `${icon(p)} ${it.c}`}</span></button>`; }).join('');
+  const lack = trying ? trying.c - db.treats : 0;
+  $app.innerHTML = `<div class="card"><div class="row"><button class="btn ghost small" id="back">← 返回</button><h2 style="margin:0">${p.n}的房間</h2></div>
+    <div class="room"><div class="stage" id="stage">${petSVG(p, mood, false, wear)}</div>
+      <div><p class="lvl"><b>${'💛'.repeat(lv)}${'🤍'.repeat(3-lv)}</b> <span class="muted">${p.b}｜已經餵了 ${fed} 次</span></p>
+        <div class="bar"><div style="width:${next ? (fed-prev)/(next-prev)*100 : 100}%"></div></div>
+        <p class="muted">${next ? `再餵 ${next-fed} 次，感情就會升一級。` : '你們已經是最好的朋友了！'}</p>
+        ${trying
+          ? `<div class="fb" style="background:var(--mainl)"><b>試穿中：${trying.n}</b><br>${lack > 0 ? `還差 ${lack} 個${iconName(p)}，再答對幾題就能換到。` : '喜歡嗎？換到之後，每隻動物都可以穿戴。'}
+             <div class="row" style="margin-top:8px"><button class="btn ghost small" id="cancel">先不要</button><button class="btn" id="buy" ${lack>0?'disabled':''}>用 ${trying.c} 個${iconName(p)}換</button></div></div>`
+          : `<div class="row"><button class="btn" id="feed" ${db.treats<FEED_COST?'disabled':''}>${icon(p)} 餵${iconName(p)}（${FEED_COST} 個）</button>
+             ${isBuddy ? '<span class="muted">正在陪你練習</span>' : '<button class="btn ghost" id="bud">請牠陪我練習</button>'}</div>
+             ${db.treats<FEED_COST ? `<p class="muted">${iconName(p)}不夠了，去練單字，答對一題就有一個。</p>` : ''}`}
+      </div></div></div>
+    <div class="card"><h2>${p.n}會說的話</h2><ul class="says">${talk}</ul></div>
+    <div class="card"><h2>衣櫥</h2><p class="muted">點一下可以先試穿。換到的裝扮，每隻動物都能穿戴；再點一次就會脫下來。</p><div class="grid shop">${shop}</div></div>`;
+  const go = t => { const y = scrollY; room(k, back, t); scrollTo(0, y); };
+  const on = (id, f) => { const el = document.getElementById(id); if(el) el.onclick = f; };
+  on('back', back);
+  on('cancel', () => go());
+  on('bud', () => { db.buddy = k; db.pet = p.k; save(); go(); });
+  on('buy', () => { if(db.owned[trying.id] || db.treats < trying.c) return; db.treats -= trying.c; db.owned[trying.id] = 1; db.wear[k] = Object.assign({}, wearOf(k), {[trying.slot]: trying.id}); save(); go(); hearts('✨'); });
+  on('feed', () => { if(db.treats < FEED_COST) return;
+    db.treats -= FEED_COST; db.feeds[k] = fed + 1; save();
+    const up = loveLv(k) > lv; go(); hearts(up ? '💛' : icon(p));
+    if(up){ say(TALK[k][lv][0]); const n = document.createElement('div'); n.className = 'fb ok'; n.innerHTML = `<b>感情升級了！</b>${p.n}說：<b>${esc(TALK[k][lv][0])}</b>（${esc(TALK[k][lv][1])}）`; document.querySelector('.room').after(n); }
+    const f = document.getElementById('feed'); if(f && !f.disabled) f.focus({preventScroll:true}); });
+  document.querySelectorAll('[data-say]').forEach(b => b.onclick = () => say(TALK[k][+b.dataset.say][0]));
+  document.querySelectorAll('[data-it]').forEach(b => b.onclick = () => { const it = itemOf(b.dataset.it);
+    if(!db.owned[it.id]){ go(trying === it ? null : it.id); if(trying !== it) document.getElementById('stage').scrollIntoView({block:'center', behavior:'smooth'}); return; }
+    const w = Object.assign({}, wearOf(k)); if(w[it.slot] === it.id) delete w[it.slot]; else w[it.slot] = it.id;
+    db.wear[k] = w; save(); go(); });
+}
+function hearts(ch){ const s = document.getElementById('stage'); if(!s) return; s.classList.add('pop');
+  for(let i=0;i<6;i++){ const x = document.createElement('i'); x.textContent = ch; x.style.left = 12 + i*14 + '%'; x.style.animationDelay = i*70 + 'ms'; s.append(x); setTimeout(() => x.remove(), 1700); } }
+
+const line = set => { const a = kindNow()[set]; return a[Math.floor(Math.random()*a.length)]; };
 
 // ---------- 共用元件 ----------
 function topbar(){
-  document.body.classList.toggle('cat', !isDog());
-  document.getElementById('logo').innerHTML = `${headSVG(partner())}<span>毛孩單字屋</span>`;
+  ensureBuddy();
+  document.body.className = db.pet;
+  document.getElementById('logo').innerHTML = `${headSVG(partner())}<span>單字動物所</span>`;
   const tr = document.getElementById('treat'); tr.textContent = db.pet ? `${treatIcon()} ${treatName()} × ${db.treats}` : ''; tr.style.display = db.pet ? '' : 'none';
   document.getElementById('logo').onclick = () => db.pet ? home() : choosePet();
 }
@@ -215,10 +595,9 @@ function mascot(mood, text, anim){ return `<div class="mascot"><div class="${ani
 function choosePet(){
   topbar();
   $app.innerHTML = `<div class="card"><h2>選一位陪你背單字的夥伴</h2>
-    <div class="pick"><button class="tile" data-p="dog">${petSVG(PARTNER.dog,'happy')}<b>狗狗</b><span class="muted">答對得到骨頭 🦴</span></button>
-    <button class="tile" data-p="cat">${petSVG(PARTNER.cat,'happy')}<b>貓貓</b><span class="muted">答對得到小魚乾 🐟</span></button></div>
-    <p class="muted">之後可以在首頁換夥伴，進度不會不見。</p></div>`;
-  document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { db.pet = b.dataset.p; save(); home(); });
+    <div class="pick">${Object.keys(PARTNER).map(k => `<button class="tile" data-p="${k}">${petSVG(PARTNER[k],'happy')}<b>${KINDS[k].t}</b><span class="muted">答對得到${KINDS[k].food} ${KINDS[k].i}</span></button>`).join('')}</div>
+    <p class="muted">之後可以在首頁換夥伴，點心數量和進度都不會不見。</p></div>`;
+  document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { db.pet = b.dataset.p; db.buddy = null; save(); home(); });
 }
 
 // ---------- 首頁 ----------
@@ -228,19 +607,21 @@ function home(){
   const lv = [1,2,3,4,5].map(l => { const idx = LEVELS[l-1], k = knownIn(idx);
     return `<button class="tile" data-l="${l}"><b>第 ${l} 級</b><span class="muted">${idx.length} 字｜已會 ${k}</span><div class="bar"><div style="width:${k/idx.length*100}%"></div></div></button>`; }).join('');
   const petsGot = Object.keys(db.pets).length;
-  $app.innerHTML = `<div class="card">${mascot('happy', `今天想練哪一級？每一組 ${GROUP_SIZE} 個字，一組練完分數 80 分以上，就能帶一隻新毛孩回家！`)}</div>
+  $app.innerHTML = `<div class="card">${mascot('happy', `今天想練哪一級？每一組 ${GROUP_SIZE} 個字，一組練完分數 80 分以上，就會有一位新朋友來找你！`)}</div>
     <div class="card"><h2>選擇級別</h2><div class="grid g5">${lv}</div></div>
     <div class="card"><div class="row">
+      <button class="btn" id="care">${treatIcon()} 照顧${partner().n}</button>
       <button class="btn ghost" id="wrong">錯字本（${db.wrong.length}）</button>
-      <button class="btn ghost" id="album">毛孩圖鑑（${petsGot}/${PETS.length}）</button>
-      <button class="btn ghost" id="swap">換成${isDog()?'貓貓':'狗狗'}</button>
+      <button class="btn ghost" id="album">動物圖鑑（${petsGot}/${PETS.length}）</button>
+      <button class="btn ghost" id="swap">換夥伴</button>
       <button class="btn ghost small right" id="reset">清除紀錄</button></div>
       <p class="muted">紀錄只存在這台裝置的瀏覽器裡，不記錄姓名、不會上傳。</p></div>`;
   document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => levelPage(+b.dataset.l));
   document.getElementById('wrong').onclick = wrongPage;
   document.getElementById('album').onclick = album;
-  document.getElementById('swap').onclick = () => { db.pet = isDog() ? 'cat' : 'dog'; save(); home(); };
-  document.getElementById('reset').onclick = () => { if(confirm('確定要清除這台裝置上所有的練習紀錄、錯字本和毛孩嗎？')){ db = blank(); save(); choosePet(); } };
+  document.getElementById('care').onclick = () => room(petIdx(partner()), home);
+  document.getElementById('swap').onclick = choosePet;
+  document.getElementById('reset').onclick = () => { if(confirm('確定要清除這台裝置上所有的練習紀錄、錯字本、動物和裝扮嗎？')){ db = blank(); save(); choosePet(); } };
 }
 
 // ---------- 級別頁 ----------
@@ -332,14 +713,14 @@ function quiz(mode, ids, ctx){
   }
   function answer(i, ok, btn){
     document.querySelectorAll('[data-c]').forEach(x => { x.disabled = true; if(+x.dataset.c === i) x.classList.add('ok'); });
-    record(i, ok);
-    if(ok){ right++; db.treats++; save(); topbar();
-      document.getElementById('fb').innerHTML = `<div class="fb ok">${mascot('happy', `${line(CHEER)} ${treatIcon()}+1`, 'pop')}</div>`;
+    const gain = record(i, ok);
+    if(ok){ right++; topbar();
+      document.getElementById('fb').innerHTML = `<div class="fb ok">${mascot('happy', `${line('ok')} ${treatIcon()}+${gain}`, 'pop')}</div>`;
       if(mode === 'en2zh' || mode === 'listen') {} else say(base(i));
       setTimeout(() => { n++; next(); }, 1100);
     } else {
       btn.classList.add('no'); wrongs.push(i);
-      document.getElementById('fb').innerHTML = `<div class="fb no">${mascot('think', `${line(OOPS)}：<b>${esc(head(i))}</b> ${esc(W(i)[1])}　${esc(W(i)[3])}`, 'wiggle')}
+      document.getElementById('fb').innerHTML = `<div class="fb no">${mascot('think', `${line('no')}：<b>${esc(head(i))}</b> ${esc(W(i)[1])}　${esc(W(i)[3])}`, 'wiggle')}
         <div class="row" style="margin-top:8px"><button class="speak" id="sp2">🔊</button><button class="btn right" id="go">下一題</button></div></div>`;
       say(base(i));
       document.getElementById('sp2').onclick = () => say(base(i));
@@ -383,11 +764,11 @@ function quiz(mode, ids, ctx){
       else drawSpell(`<div class="fb no">${mascot('think','字母順序不太對，按「退一格」改改看，或用提示。','wiggle')}</div>`);
     }
     function done(ok, gaveUp){
-      record(i, ok);
-      if(ok){ right++; db.treats++; save(); topbar(); }
+      const gain = record(i, ok);
+      if(ok){ right++; topbar(); }
       else wrongs.push(i);
       say(target);
-      const msg = ok ? `${line(CHEER)} ${treatIcon()}+1` : gaveUp ? `答案是 <b>${esc(target)}</b>，下次一定拼得出來！` : `拼對了！不過用了提示，這個字先放進錯字本，之後再練一次。`;
+      const msg = ok ? `${line('ok')} ${treatIcon()}+${gain}` : gaveUp ? `答案是 <b>${esc(target)}</b>，下次一定拼得出來！` : `拼對了！不過用了提示，這個字先放進錯字本，之後再練一次。`;
       $app.querySelector('#fb').innerHTML = `<div class="fb ${ok?'ok':'no'}">${mascot(ok?'happy':'think', msg, ok?'pop':'wiggle')}
         <div class="row" style="margin-top:8px"><b style="font-size:24px">${esc(target)}</b><span class="muted">${esc(W(i)[3])}</span><button class="btn right" id="go">下一題</button></div></div>`;
       $app.querySelectorAll('.letter,#undo,#hint,#skip').forEach(b => b.disabled = true);
@@ -403,30 +784,37 @@ function quiz(mode, ids, ctx){
       const before = db.best[key];
       db.best[key] = Math.max(before || 0, score);
       if(score >= 80){
-        const p = db.petCount % PETS.length; db.petCount++;
+        // 隨機出現：先從還沒收集到的抽，全部收集完才會重複
+        const left = PETS.map((_, k) => k).filter(k => !db.pets[k] && k !== LEGEND);
+        const from = left.length ? left : db.pets[LEGEND] ? PETS.map((_, k) => k).filter(k => k !== LEGEND) : [LEGEND];
+        const p = from[Math.floor(Math.random() * from.length)]; db.petCount++;
         db.pets[p] = (db.pets[p] || 0) + 1;
         const pt = PETS[p];
-        petMsg = `<div class="card" style="text-align:center"><h2>新朋友來了！</h2><div class="pet pop" style="display:inline-block;width:240px">${petSVG(pt,'happy')}<small><b>${pt.n}</b><span class="muted">${pt.b}</span></small></div><p class="muted">已經放進毛孩圖鑑。</p></div>`;
+        petMsg = `<div class="card" style="text-align:center"><h2>${p === LEGEND ? '✨ 傳說中的神龍現身了！ ✨' : '新朋友來了！'}</h2><div class="pet pop${p === LEGEND ? ' legendary' : ''}" style="display:inline-block;width:240px">${petSVG(pt,'happy')}<small><b>${pt.n}</b><span class="muted">${pt.b}</span></small></div><p class="muted">已經放進動物圖鑑。</p></div>`;
       }
     }
     save(); topbar();
     const mood = score >= 80 ? 'happy' : 'normal';
-    const talk = score >= 95 ? '太神了！幾乎全對！' : score >= 80 ? '很棒！這一組你已經很熟了。' : score >= 60 ? '不錯喔，錯的字再練一次就會記住。' : '我們一起再看一次單字卡，下次會更好！';
+    const talk = score === 100 ? '太神了！全部答對！' : score >= 95 ? '太神了！幾乎全對！' : score >= 80 ? '很棒！這一組你已經很熟了。' : score >= 60 ? '不錯喔，錯的字再練一次就會記住。' : '我們一起再看一次單字卡，下次會更好！';
     const wl = [...new Set(wrongs)].map(i => `<tr><td><b>${esc(head(i))}</b> <span class="muted">${esc(W(i)[1])}</span></td><td>${esc(W(i)[3])}</td><td><button class="speak" data-s="${i}">🔊</button></td></tr>`).join('');
     $app.innerHTML = `<div class="card">${mascot(mood, `${right} / ${qs.length} 題答對，${score} 分。${talk}`, 'pop')}</div>${petMsg}
       ${wl ? `<div class="card"><h2>這次答錯的字（已放進錯字本）</h2><table>${wl}</table></div>` : ''}
-      <div class="card row"><button class="btn ghost" id="again">再練一次</button><button class="btn right" id="back">回上一頁</button></div>`;
+      <div class="card row"><button class="btn ghost" id="again">再練一次</button><button class="btn ghost" id="care">${treatIcon()} 去看${partner().n}（有 ${db.treats} 個${treatName()}）</button><button class="btn right" id="back">回上一頁</button></div>`;
+    document.getElementById('care').onclick = () => room(petIdx(partner()), ctx.back);
     document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => say(base(+b.dataset.s)));
     document.getElementById('again').onclick = () => quiz(mode, ids, ctx);
     document.getElementById('back').onclick = ctx.back;
   }
   next();
 }
-function record(i, ok){
+function record(i, ok){   // 回傳得到幾個：答對 1 個，答對錯字本裡的字 2 個
+  const gain = ok ? (db.wrong.includes(i) ? 2 : 1) : 0;
+  db.treats += gain;
   db.known[i] = ok ? 1 : 0;
   if(ok) db.wrong = db.wrong.filter(x => x !== i);
   else if(!db.wrong.includes(i)) db.wrong.push(i);
   save();
+  return gain;
 }
 
 // ---------- 錯字本 ----------
@@ -435,21 +823,24 @@ function wrongPage(){
   const ids = db.wrong.slice();
   const list = ids.map(i => `<tr><td><b>${esc(head(i))}</b> <span class="muted">${esc(W(i)[1])}・第${W(i)[2]}級</span></td><td>${esc(W(i)[3])}</td><td><button class="speak" data-s="${i}">🔊</button></td></tr>`).join('');
   $app.innerHTML = `<div class="card"><div class="row"><button class="btn ghost small" id="back">← 回首頁</button><h2 style="margin:0">錯字本｜${ids.length} 字</h2></div>
-    ${ids.length ? `<p class="muted">答對一次就會從錯字本移除。一次最多練 20 個字。</p><div class="grid g2">${MODES.filter(m=>m.k!=='cards').map(m=>`<button class="tile" data-m="${m.k}"><b>${m.t}</b><span class="muted">${m.d}</span></button>`).join('')}</div>` : mascot('happy','錯字本是空的，太厲害了！')}</div>
+    ${ids.length ? `<p class="muted">答對一次就會從錯字本移除，而且可以得到 2 個${treatName()}。一次最多練 20 個字。</p><div class="grid g2">${MODES.filter(m=>m.k!=='cards').map(m=>`<button class="tile" data-m="${m.k}"><b>${m.t}</b><span class="muted">${m.d}</span></button>`).join('')}</div>` : mascot('happy','錯字本是空的，太厲害了！')}</div>
     ${ids.length ? `<div class="card"><table>${list}</table></div>` : ''}`;
   document.getElementById('back').onclick = home;
   document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => say(base(+b.dataset.s)));
   document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => quiz(b.dataset.m, shuffle(ids).slice(0, 20), {back: wrongPage}));
 }
 
-// ---------- 毛孩圖鑑 ----------
+// ---------- 動物圖鑑 ----------
 function album(){
   topbar();
-  const cells = PETS.map((p,k) => { const got = db.pets[k]; return `<div class="pet ${got?'':'locked'}">${petSVG(p, got?'happy':'normal', !got)}<small>${got ? `<b>${p.n}${got>1?` ×${got}`:''}</b><span class="muted">${p.b}</span>` : '<b>？？？</b><span class="muted">還沒遇見</span>'}</small></div>`; }).join('');
-  $app.innerHTML = `<div class="card"><div class="row"><button class="btn ghost small" id="back">← 回首頁</button><h2 style="margin:0">毛孩圖鑑｜${Object.keys(db.pets).length} / ${PETS.length}</h2></div>
-    <p class="muted">任何一組測驗拿到 80 分以上，就會有一隻毛孩來家裡。收集完全部，牠們還會再來玩（數量會增加）。</p>
-    <div class="grid ga">${cells}</div></div>`;
+  const cell = (p,k) => { const got = db.pets[k]; return `<button class="pet ${got?'':'locked'} ${k === LEGEND ? 'legendary' : ''}" ${got?`data-k="${k}"`:'disabled'}>${petSVG(p, !got ? 'normal' : loveLv(k)>=3 ? 'love' : 'happy', !got)}<small>${got ? `<b>${p.n}${got>1?` ×${got}`:''}</b><span class="muted">${p.b}</span><span>${'💛'.repeat(loveLv(k))}${'🤍'.repeat(3-loveLv(k))}</span>` : `<b>？？？</b><span class="muted">${k === LEGEND ? `集滿其他 ${LEGEND} 隻才會現身` : '還沒遇見'}</span>`}</small></button>`; };
+  const parts = Object.keys(KINDS).map(kd => { const ks = PETS.map((_, k) => k).filter(k => PETS[k].k === kd);
+    return `<h3 class="kd">${KINDS[kd].t} <span class="muted">${ks.filter(k => db.pets[k]).length} / ${ks.length}</span></h3><div class="grid ga">${ks.map(k => cell(PETS[k], k)).join('')}</div>`; }).join('');
+  $app.innerHTML = `<div class="card"><div class="row"><button class="btn ghost small" id="back">← 回首頁</button><h2 style="margin:0">動物圖鑑｜${Object.keys(db.pets).length} / ${PETS.length}</h2></div>
+    <p class="muted">任何一組測驗拿到 80 分以上，就會隨機來一隻還沒收集到的動物。收集完全部，牠們還會再來玩（數量會增加）。點一隻動物，可以餵牠、幫牠打扮。</p>
+    ${parts}</div>`;
   document.getElementById('back').onclick = home;
+  document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => room(+b.dataset.k, album));
 }
 
 db.pet ? home() : choosePet();
