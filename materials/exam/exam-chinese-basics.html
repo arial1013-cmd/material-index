@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>古人旅程｜學測國文基礎練習</title>
+<style>
+:root{
+  --bg:#FFF8EE; --card:#ffffff; --ink:#3b2f2a; --sub:#8a776c; --line:#eadcc9;
+  --dog:#E08A3C; --dogl:#FCEBD9; --cat:#7B6FD0; --catl:#ECE9FB;
+  --main:var(--dog); --mainl:var(--dogl);
+  --ok:#2F9E6E; --okl:#E3F5EC; --no:#D0573F; --nol:#FBE7E2;
+}
+body.cat{ --main:var(--cat); --mainl:var(--catl); }
+body.turtle{ --main:#3F8F5C; --mainl:#E2F2E6; }
+body.bird{ --main:#2F7FB8; --mainl:#E0EFF9; }
+body.farm{ --main:#A8692F; --mainl:#F8EBD8; }
+body.wild{ --main:#4F7F3A; --mainl:#E8F2DF; }
+body.sea{ --main:#1F7F95; --mainl:#DFF2F5; }
+body.reptile{ --main:#4F8A2E; --mainl:#EAF4DC; }
+body.bug{ --main:#B0702A; --mainl:#FBEBD0; }
+body.ancient{ --main:#7A5C46; --mainl:#F2E8DE; }
+.rare{ display:inline-block; font-size:14px; line-height:1.4; font-weight:bold; border-radius:99px; padding:1px 9px; white-space:nowrap; background:#eee8e0; color:#665a50; }
+.rare.r2{ background:#dcefdc; color:#2c6338; } .rare.r3{ background:#dbe8fa; color:#24508f; } .rare.r4{ background:#eadcf8; color:#65359a; } .rare.r5{ background:#ffe9a3; color:#7a4b00; }
+.pet .rare{ display:table; margin:4px auto 0; }
+.rarebar{ display:flex; flex-wrap:wrap; gap:8px 16px; margin:10px 0 4px; }
+.loot{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:10px 0; } .loot .item{ width:210px; cursor:default; border-color:#f0b83a; background:#fff9e6; }
+.snap{ text-align:center; margin-top:10px; } .photo img{ display:block; width:100%; max-width:340px; aspect-ratio:4/5; margin:0 auto; border-radius:12px; } .photo a.btn{ text-decoration:none; }
+.card.gift{ display:flex; align-items:center; gap:16px; border:3px solid #f0b83a; background:#fff8e2; }
+.gift .big{ font-size:56px; line-height:1; } .gift h2,.gift p{ margin:0 0 4px; }
+.stage-card{ display:flex; align-items:center; gap:20px; } .stage-main{ flex:1; min-width:0; } .stage-card .pet{ width:104px; flex:none; }
+.stage-line{ position:relative; height:12px; border-radius:6px; background:#eadfce; margin:18px 0 20px; } .stage-line i{ display:block; height:100%; border-radius:6px; background:var(--main); }
+.stage-line span{ position:absolute; top:50%; transform:translate(-50%,-50%); font-size:20px; line-height:1; }
+body.legend{ --main:#A8202C; --mainl:#FBEFD0; }
+body.dino{ --main:#C9553F; --mainl:#FBE8E2; }
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Arial","Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;color:var(--ink);font-size:18px;line-height:1.55;
+  background-color:var(--bg);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23f1e3cf'%3E%3Cellipse cx='30' cy='38' rx='9' ry='7'/%3E%3Ccircle cx='19' cy='26' r='4'/%3E%3Ccircle cx='27' cy='21' r='4'/%3E%3Ccircle cx='35' cy='21' r='4'/%3E%3Ccircle cx='42' cy='27' r='4'/%3E%3Cellipse cx='88' cy='96' rx='9' ry='7'/%3E%3Ccircle cx='77' cy='84' r='4'/%3E%3Ccircle cx='85' cy='79' r='4'/%3E%3Ccircle cx='93' cy='79' r='4'/%3E%3Ccircle cx='100' cy='85' r='4'/%3E%3C/g%3E%3C/svg%3E");}
+header{background:var(--main);color:#fff;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:19px;cursor:pointer;display:flex;align-items:center;gap:8px}
+header h1 svg{width:34px;height:34px}
+.treat{background:rgba(255,255,255,.2);padding:4px 12px;border-radius:20px;font-size:15px;white-space:nowrap}
+main{max-width:880px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 2px 0 var(--line)}
+h2{margin:0 0 10px;font-size:20px;color:var(--main)}
+.muted{color:var(--sub);font-size:15px}
+button{font-family:inherit;font-size:inherit;color:inherit}
+.btn{background:var(--main);color:#fff;border:none;border-radius:12px;padding:10px 18px;font-size:17px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--main);border:2px solid var(--main)}
+.btn.small{padding:6px 12px;font-size:15px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.right{margin-left:auto}
+.grid{display:grid;gap:10px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g5{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.gg{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+.tile{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;text-align:left}
+.tile:hover{border-color:var(--main)}
+.tile.on{border-color:var(--main);background:var(--mainl)}
+.tile b{display:block;font-size:18px}
+.bar{height:8px;background:#f0e6d8;border-radius:5px;overflow:hidden;margin-top:6px}
+.bar>div{height:100%;background:var(--main)}
+.grp{text-align:center;padding:10px 6px}
+.grp b{font-size:16px}
+.paws{font-size:14px;letter-spacing:1px;min-height:20px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.pick .tile{flex:1;text-align:center}
+.pick .tile>svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto 8px}
+.mascot{display:flex;align-items:center;gap:12px}
+.mascot>div:first-child{flex:none}
+.mascot>div>svg{width:124px;height:auto;display:block}
+.bubble{background:var(--mainl);border-radius:14px;padding:10px 14px;position:relative;font-size:17px}
+.qword{font-size:40px;font-weight:bold;text-align:center;margin:6px 0 2px;word-break:break-word}
+.qsub{text-align:center;color:var(--sub);font-size:16px;min-height:24px}
+.qzh{font-size:26px;text-align:center;margin:8px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.opt{background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;text-align:left;font-size:18px;min-height:58px}
+.opt:hover{border-color:var(--main)}
+.opt.ok{border-color:var(--ok);background:var(--okl)}
+.opt.no{border-color:var(--no);background:var(--nol)}
+.opt:disabled{cursor:default}
+.speak{background:var(--mainl);border:none;border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:20px;vertical-align:middle}
+.progress{display:flex;justify-content:space-between;color:var(--sub);font-size:15px}
+.fb{margin-top:12px;padding:10px 14px;border-radius:12px;font-size:17px}
+.fb.ok{background:var(--okl)} .fb.no{background:var(--nol)}
+.flash{text-align:center}
+.flash .big{font-size:44px;font-weight:bold}
+.flash .gl{font-size:22px;margin-top:8px}
+.slots{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:14px 0}
+.slot{width:38px;height:46px;border-bottom:3px solid var(--main);font-size:28px;text-align:center;font-weight:bold}
+.slot.fixed{border-bottom-color:transparent;color:var(--sub)}
+.letters{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.letter{width:46px;height:46px;border-radius:10px;border:2px solid var(--line);background:#fff;font-size:22px;font-weight:bold;cursor:pointer}
+.letter:disabled{opacity:.25;cursor:default}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+th{color:var(--main)}
+.pet.legendary{border-color:#D9A520;box-shadow:0 0 0 3px #F6E2A0}
+.pet.legendary:not(.locked){background:#FFF9E6;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 18px 6px #F6C832}}
+.reprow{text-align:right;margin-top:12px;min-height:24px}
+.rep{background:none;border:0;padding:8px;color:var(--sub);font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+td .rep{text-decoration:none;font-size:18px}
+.rep.done{text-decoration:none;cursor:default;font-size:15px}
+.rep:hover{color:var(--main)}
+.repdlg{border:0;border-radius:18px;padding:22px;width:min(480px,calc(100vw - 32px));color:var(--ink);font:inherit}
+.repdlg::backdrop{background:rgb(59 47 42/.55)}
+.why{display:block;border:2px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer}
+.why:has(input:checked){border-color:var(--main);background:var(--mainl)}
+.note{display:block;margin-top:14px;font-size:16px}
+.note textarea{display:block;width:100%;margin-top:6px;padding:10px;font:inherit;border:2px solid var(--line);border-radius:12px;resize:vertical}
+.repdlg .err{color:var(--no);margin:8px 0;min-height:1.5em}
+.kd{margin:22px 0 10px;font-size:19px}
+.pet{text-align:center;border:2px solid var(--line);border-radius:14px;padding:8px;background:#fff}
+.pet>svg{width:100%;max-width:200px;height:auto;display:block;margin:0 auto 4px}
+.ga{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.pet.locked>svg{filter:brightness(0);opacity:.16}
+.pet small{display:block;font-size:16px}
+.pet small .muted{display:block;font-size:14px}
+.pet{color:inherit;width:100%;display:block}
+button.pet:not(:disabled){cursor:pointer}
+button.pet:not(:disabled):hover{border-color:var(--main)}
+.room{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:center;margin-top:14px}
+.stage{position:relative}
+.stage>svg{width:100%;height:auto;display:block}
+.stage i{position:absolute;bottom:45%;font-style:normal;font-size:28px;opacity:0;pointer-events:none;animation:rise 1.1s ease-out}
+@keyframes rise{0%{opacity:0;transform:translateY(30px)}25%{opacity:1}100%{opacity:0;transform:translateY(-90px)}}
+.lvl{margin:0 0 6px;font-size:20px}
+.says{list-style:none;margin:0;padding:0}
+.say{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);min-height:62px}
+.say:first-child{border-top:0}
+.say .speak{flex:none}
+.shop{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.item{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px;cursor:pointer;text-align:center}
+.item svg{width:100%;height:auto;display:block;margin-bottom:4px}
+.item b,.item span{display:block}
+.item:hover,.item.on{border-color:var(--main)}
+.item.on{background:var(--mainl)}
+.item.try{border-style:dashed;border-color:var(--main)}
+@media(prefers-reduced-motion:reduce){.stage i,.pop,.wiggle,.pet.legendary{animation:none!important}}
+.pop{animation:pop .5s}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.15)}100%{transform:scale(1)}}
+.wiggle{animation:wig .5s}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@media(max-width:640px){.room{grid-template-columns:1fr}.stage{max-width:260px;margin:0 auto;width:100%}.shop{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.mascot>div>svg{width:92px}.ga{grid-template-columns:1fr 1fr}.opts{grid-template-columns:1fr}.qword{font-size:34px}.g2{grid-template-columns:1fr}}
+/* ===== 古人旅程的配色：青綠山水（石青、石綠）加硃砂印 ===== */
+:root{--bg:#EDF3EF;--ink:#22313a;--sub:#566970;--line:#cfdcd6;--main:#1F5F8B;--mainl:#E1EDF4;--ok:#22785a;--no:#B83A2C}
+body{background-image:none}
+h2,h3,header h1,.dot,.stop b,blockquote,.person b{font-family:"DFKai-SB","BiauKai","標楷體","Kaiti TC","PingFang TC","Microsoft JhengHei",sans-serif}
+h2{font-size:23px}h2.out{margin:18px 4px 8px}
+.card{box-shadow:none}.bar{background:#dfe9e4}
+.seal{display:grid;place-items:center;width:34px;height:34px;border-radius:7px;background:#C23B2E;color:#fff;font-size:22px}
+.bag{display:flex;gap:12px;font-size:16px;white-space:nowrap}
+.mascot>div>svg,.person svg,.who svg,.me svg{display:block;width:100%;height:auto}
+.mascot>div:first-child,.mascot>div>svg{width:104px}.sil{filter:brightness(0);opacity:.3}
+.map{position:relative;background:#f6faf6;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px}
+.map>svg{position:absolute;inset:0;width:100%;height:100%}
+.stop{position:absolute;transform:translate(-50%,-28px);background:none;border:0;padding:0;width:128px;cursor:pointer;text-align:center;line-height:1.3}
+.dot{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 2px;border-radius:50%;background:#fff;border:4px solid #8aa39c;font-size:28px;color:var(--ink)}
+.s1 .dot{border-color:#C9A227;background:#fdf5d8}.s2 .dot{border-color:#C23B2E;background:#C23B2E;color:#fff}
+.stop:hover .dot{border-color:var(--main)}
+.stop b{display:block;font-size:17px}.stop small{font-size:13px;color:var(--sub)}
+.stop b,.stop small{text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 4px #fff}
+.me{position:absolute;left:4px;top:-20px;width:40px;border:2px solid #fff;border-radius:9px;overflow:hidden;z-index:1}
+.scene{background:var(--main);color:#fff;border-radius:16px;padding:18px;margin-bottom:14px}.scene h2{color:#fff;font-size:32px;margin:0 0 6px}.scene p{margin:0 0 10px;max-width:32em}.scene .era{margin:14px 0 0;opacity:.85;font-size:16px}
+.people{display:grid;align-items:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:600px}
+.person{background:none;border:0;padding:0;text-align:center;cursor:pointer}.person:disabled{cursor:default}
+.person b{display:block;font-size:21px;margin-top:4px}.person .muted{display:block;font-size:14px}.person i{font-style:normal;filter:grayscale(1);opacity:.3;margin:0 2px}.person i.on{filter:none;opacity:1}
+.person:not(:disabled):hover svg{outline:3px solid var(--main);outline-offset:2px;border-radius:14px}
+.who{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:center}.who h2{font-size:32px;margin:10px 0 0}.who p{margin:4px 0 12px}
+.story{margin:0 0 10px;padding-left:1.5em}.story li{margin-bottom:8px;max-width:34em}
+blockquote{margin:0 0 6px;font-size:28px;line-height:1.5}
+.get{margin:4px 0}.get>span:first-child{font-size:28px}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.photo img{aspect-ratio:1080/1500;max-width:300px}
+@media(max-width:600px){.who{grid-template-columns:1fr}.who>div:first-child{max-width:210px}.three{grid-template-columns:1fr}.stop{width:112px}.stop b{font-size:15px}.stop small{font-size:12px}.dot{width:48px;height:48px;font-size:24px}.mascot>div:first-child,.mascot>div>svg{width:84px}.bag{gap:8px;font-size:15px}.scene h2{font-size:27px}}
+.mate{width:84px;background:#fff;border:3px solid var(--line);border-radius:14px;padding:5px;cursor:pointer;font-size:14px;line-height:1.3}.mate svg{display:block;width:100%;height:auto;margin-bottom:3px}.mate.on{border-color:var(--main);background:var(--mainl)}
+.gz{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.bk{display:inline-block;width:4em;border-bottom:3px solid var(--main);margin:0 .2em}
+mark{white-space:nowrap;background:none;color:var(--main);font-weight:bold}
+mark.zy{display:inline-block;background:var(--mainl);border-radius:8px;padding:0 .3em;margin:0 .1em;font-size:.72em;vertical-align:.12em;white-space:nowrap}
+.ask{display:block;text-align:center;color:var(--sub);font-size:17px;margin:14px 0 4px}
+.qbig{font-size:36px;font-weight:bold;text-align:center;line-height:1.5;margin:4px 0 10px}
+.qbig.long{font-size:25px;text-align:left;max-width:26em;margin-inline:auto;width:fit-content}
+.stmt{text-align:center;font-size:21px;background:var(--mainl);border-radius:14px;padding:12px;margin-top:10px}
+.stmt b{display:block;font-size:27px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opts.two .opt,.opts.bigopt .opt{text-align:center;font-size:25px}
+.ex{background:#fff;border-radius:12px;padding:10px 14px;margin:10px 0;font-size:18px}
+.ans{color:var(--ok);font-weight:bold}
+.foot{margin-top:14px}
+button.flash{display:block;width:100%;background:#fff;border:2px dashed var(--line);border-radius:16px;padding:20px 14px;margin:12px 0;cursor:pointer;min-height:230px}
+.flash .big{display:block;font-size:40px;line-height:1.5}
+.flash .big.long{font-size:26px}
+.flash .gl{display:block;font-size:25px}
+.flash .nt{display:block;font-size:18px;margin-top:8px}
+.li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.li:first-of-type{border-top:0}
+.liq{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.liq .speak{flex:none;width:38px;height:38px;font-size:17px}
+.li .rep{padding:2px 6px;text-decoration:none}
+summary{cursor:pointer;font-weight:bold;color:var(--main);font-size:18px}
+.pw{font-size:15px}
+.letter{width:56px;height:56px;font-size:27px}
+.slot{width:54px;height:58px;font-size:34px}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+@media(max-width:560px){.qbig{font-size:31px}.qbig.long{font-size:23px}.li{grid-template-columns:1fr}.opts:not(.two):not(.bigopt){gap:8px}.opts.bigopt{grid-template-columns:1fr 1fr}main{padding:10px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header><h1 id="logo"></h1><span class="bag" id="bag"></span></header>
+<main id="app"></main>
+
+
+<!-- ===== 題庫（可以直接改這裡）=====
+依據大考中心《學科能力測驗國文考科考試說明》（111 學年度起適用）測驗目標 A1–A6 編寫。
+## 分區代號|分區名稱|對應的測驗目標|說明|題目問句
+# 組名|這一組的問句（可以不寫，會用分區的問句）
+一般題目：題目|正確答案|錯誤選項1|錯誤選項2|錯誤選項3|說明
+成語題目：成語|意思|例句（成語的位置用 ＿＿）|說明|不能同時出現的成語（可以不寫，用逗號分開）
+程式會自動打亂題目和選項的順序。人物、故事和名句在下面「旅程」那一段 STOPS 裡，畫像在 PEOPLE。改了題目文字，那一題的學習紀錄會重新開始。 -->
+<script id="bank" type="text/plain">
+## sound|字音|A1|看字選注音|「」裡的字怎麼念？
+# 長得像，念不同
+笑「靨」迎人|ㄧㄝˋ|ㄧㄢˋ|ㄧㄢˇ|ㄧㄚˋ|靨是臉上的酒窩。和「厭」ㄧㄢˋ、「魘」ㄧㄢˇ 長得很像。
+緣「慳」一面|ㄑㄧㄢ|ㄐㄧㄢ|ㄎㄥ|ㄑㄧㄣ|慳是缺少的意思，指沒有緣分見面。和「鏗」ㄎㄥ 不同。
+「躊」躇不決|ㄔㄡˊ|ㄕㄡˋ|ㄓㄡˋ|ㄊㄠˊ|躊躇是猶豫的意思。「籌、疇」也念 ㄔㄡˊ。
+「擢」升主任|ㄓㄨㄛˊ|ㄧㄠˋ|ㄉㄧˊ|ㄘㄨㄛˋ|擢是提拔的意思。和「濯」同音，和「耀」ㄧㄠˋ 不同。
+從中「斡」旋|ㄨㄛˋ|ㄍㄢˋ|ㄏㄢˋ|ㄨㄢˇ|斡旋是居中調解。和「幹」ㄍㄢˋ 長得很像。
+略「諳」水性|ㄢ|ㄧㄣ|ㄢˋ|ㄧㄣˋ|諳是熟悉的意思。115 學測考過。
+「喑」啞難言|ㄧㄣ|ㄢ|ㄢˋ|ㄧㄣˇ|喑是發不出聲音。115 學測拿它和「諳」ㄢ 比較。
+燎原莫「遏」|ㄜˋ|ㄧㄝˋ|ㄐㄧㄝˊ|ㄏㄜˊ|遏是阻止的意思。出自〈勸和論〉，115 學測考過。
+登門拜「謁」|ㄧㄝˋ|ㄜˋ|ㄐㄧㄝˊ|ㄏㄜˊ|謁是拜見的意思。115 學測拿它和「遏」ㄜˋ 比較。
+「毗」鄰而居|ㄆㄧˊ|ㄅㄧˇ|ㄊㄧㄢˊ|ㄅㄧˋ|毗鄰是相鄰。和「枇杷」的「枇」同音，115 學測考過。
+# 生活裡常念錯
+雙方「齟」齬|ㄐㄩˇ|ㄗㄨˇ|ㄑㄩˇ|ㄓㄨˇ|齟齬念 ㄐㄩˇ ㄩˇ，指意見不合。
+「皈」依佛門|ㄍㄨㄟ|ㄈㄢˇ|ㄅㄢˇ|ㄍㄨㄞ|皈依和「歸依」同音，不要看到「反」就念 ㄈㄢˇ。
+「酗」酒鬧事|ㄒㄩˋ|ㄒㄩㄥ|ㄒㄩㄥˋ|ㄑㄩˋ|酗是沒有節制地喝酒，不要看到「凶」就念 ㄒㄩㄥ。
+作風粗「獷」|ㄍㄨㄤˇ|ㄎㄨㄤˋ|ㄍㄨㄤˋ|ㄎㄨㄤˊ|粗獷和「廣」同音，不是「礦」。
+「慫」恿別人|ㄙㄨㄥˇ|ㄘㄨㄥˊ|ㄗㄨㄥˋ|ㄙㄨㄥˋ|慫恿念 ㄙㄨㄥˇ ㄩㄥˇ，指鼓動別人去做事。
+互相攻「訐」|ㄐㄧㄝˊ|ㄍㄢ|ㄐㄧㄢ|ㄍㄢˋ|攻訐是揭發、攻擊別人的缺點。不要看到「干」就念 ㄍㄢ。
+鬧出「緋」聞|ㄈㄟ|ㄈㄟˇ|ㄆㄞˊ|ㄈㄟˋ|緋是紅色，念第一聲。
+「譴」責暴力|ㄑㄧㄢˇ|ㄑㄧㄢˋ|ㄧˊ|ㄎㄨㄟˋ|譴責是嚴厲責備。和「遣」同音，和「遺」ㄧˊ 不同。
+十分「愜」意|ㄑㄧㄝˋ|ㄒㄧㄚˊ|ㄐㄧㄚˊ|ㄒㄧㄝˊ|愜意是滿足、舒服。
+「贗」品|ㄧㄢˋ|ㄧㄥ|ㄧㄢˊ|ㄧㄥˋ|贗品是假貨。上面是「雁」，所以念 ㄧㄢˋ。
+# 成語裡的難字
+「瞠」目結舌|ㄔㄥ|ㄊㄤˊ|ㄓㄤˇ|ㄉㄤˇ|瞠是張大眼睛看，形容驚訝得說不出話。
+暴「殄」天物|ㄊㄧㄢˇ|ㄓㄣ|ㄓㄣˇ|ㄊㄧㄢˋ|殄是滅絕，指浪費東西。不是「珍」。
+「怙」惡不改|ㄏㄨˋ|ㄍㄨ|ㄎㄨ|ㄍㄨˋ|怙是依靠、堅持。「怙惡不悛」指一直做壞事不改過。
+怙惡不「悛」|ㄑㄩㄢ|ㄐㄩㄣˋ|ㄙㄨㄛ|ㄑㄩㄣ|悛是悔改。和「俊」ㄐㄩㄣˋ、「梭」ㄙㄨㄛ 不同。
+「踽」踽獨行|ㄐㄩˇ|ㄩˇ|ㄑㄩˇ|ㄐㄩˋ|踽踽是一個人孤單走路的樣子。
+「戛」然而止|ㄐㄧㄚˊ|ㄍㄚ|ㄍㄜ|ㄑㄧ|戛然而止指聲音或事情突然停下來。
+面面相「覷」|ㄑㄩˋ|ㄒㄩ|ㄒㄩˋ|ㄑㄩ|覷是看。形容大家你看我、我看你，不知道怎麼辦。
+「韜」光養晦|ㄊㄠ|ㄧㄠˇ|ㄉㄠˋ|ㄊㄠˊ|韜是隱藏。和「滔」同音，和「舀」ㄧㄠˇ 不同。
+草「菅」人命|ㄐㄧㄢ|ㄍㄨㄢˇ|ㄍㄨㄢ|ㄐㄩㄣ|菅是野草，指輕視人命。和「管」ㄍㄨㄢˇ 不同。
+病入膏「肓」|ㄏㄨㄤ|ㄇㄤˊ|ㄨㄤˊ|ㄨㄤˋ|肓的下面是「月」，和「盲」ㄇㄤˊ 不同。
+# 一個字好幾個音
+「校」正錯字|ㄐㄧㄠˋ|ㄒㄧㄠˋ|ㄐㄧㄠ|ㄒㄧㄠˊ|改正、比較的意思念 ㄐㄧㄠˋ；學校念 ㄒㄧㄠˋ。
+心廣體「胖」|ㄆㄢˊ|ㄆㄤˋ|ㄅㄢˋ|ㄆㄤˊ|這裡的胖是舒服、安適，不是肥胖。
+自怨自「艾」|ㄧˋ|ㄞˋ|ㄞ|ㄧˊ|這裡的艾是改正，念 ㄧˋ；艾草念 ㄞˋ。
+「強」詞奪理|ㄑㄧㄤˇ|ㄑㄧㄤˊ|ㄐㄧㄤˋ|ㄐㄧㄤ|勉強的意思念 ㄑㄧㄤˇ；強壯念 ㄑㄧㄤˊ；倔強念 ㄐㄧㄤˋ。
+「數」見不鮮|ㄕㄨㄛˋ|ㄕㄨˋ|ㄕㄨˇ|ㄘㄨˋ|屢次的意思念 ㄕㄨㄛˋ；數字念 ㄕㄨˋ；數一數念 ㄕㄨˇ。
+「度」德量力|ㄉㄨㄛˋ|ㄉㄨˋ|ㄊㄨˊ|ㄊㄚˋ|估計、衡量的意思念 ㄉㄨㄛˋ；溫度念 ㄉㄨˋ。
+一「曝」十寒|ㄆㄨˋ|ㄅㄠˋ|ㄅㄨˊ|ㄅㄛˊ|曝是晒。比喻做事沒有恆心。
+乘「間」而入|ㄐㄧㄢˋ|ㄐㄧㄢ|ㄒㄧㄢˊ|ㄐㄧㄢˇ|空隙的意思念 ㄐㄧㄢˋ；中間念 ㄐㄧㄢ。
+「否」極泰來|ㄆㄧˇ|ㄈㄡˇ|ㄆㄧˋ|ㄅㄨˋ|壞運的意思念 ㄆㄧˇ；是否念 ㄈㄡˇ。
+「降」龍伏虎|ㄒㄧㄤˊ|ㄐㄧㄤˋ|ㄍㄤ|ㄒㄧㄤˋ|使人順服念 ㄒㄧㄤˊ；下降念 ㄐㄧㄤˋ。
+# 十五篇課文裡的字
+蘇子「愀」然|ㄑㄧㄠˇ|ㄑㄧㄡ|ㄔㄡˊ|ㄐㄧㄡ|〈赤壁賦〉。愀然是臉色變得憂傷的樣子。
+泣孤舟之「嫠」婦|ㄌㄧˊ|ㄕˊ|ㄇㄠˊ|ㄋㄧˊ|〈赤壁賦〉。嫠婦是寡婦。
+「裨」補闕漏|ㄅㄧˋ|ㄅㄟ|ㄅㄟˋ|ㄆㄞˊ|〈出師表〉。裨是增加、補助。
+「陟」罰臧否|ㄓˋ|ㄅㄨˋ|ㄕㄜˋ|ㄓㄨˊ|〈出師表〉。陟是提升、獎賞。和「涉」ㄕㄜˋ 不同。
+庶竭「駑」鈍|ㄋㄨˊ|ㄋㄨˇ|ㄋㄨˋ|ㄇㄚˇ|〈出師表〉。駑是跑不快的馬，比喻才能不好。
+句「讀」之不知|ㄉㄡˋ|ㄉㄨˊ|ㄕㄨˊ|ㄉㄡ|〈師說〉。句讀是文句中的停頓，不念讀書的 ㄉㄨˊ。
+「郯」子之徒|ㄊㄢˊ|ㄧㄢˊ|ㄧㄢˋ|ㄉㄢˋ|〈師說〉。郯子是孔子請教過的人。和「談」同音。
+黃髮垂「髫」|ㄊㄧㄠˊ|ㄓㄠˋ|ㄕㄠˊ|ㄊㄧㄠˇ|〈桃花源記〉。垂髫指小孩。
+樊「噲」|ㄎㄨㄞˋ|ㄏㄨㄟˋ|ㄍㄨㄟˋ|ㄍㄨㄞˋ|〈鴻門宴〉。劉邦的部下，闖進帳中保護劉邦。
+夜「縋」而出|ㄓㄨㄟˋ|ㄓㄨㄟ|ㄉㄨㄟ|ㄙㄨㄟˊ|〈燭之武退秦師〉。縋是用繩子綁著垂下去。
+## shape|字形|A1|看注音選國字|（　）裡是哪一個字？
+# 考過的陷阱
+欲蓋彌（ㄓㄤ）|彰|張|璋|漳|彰是明顯。越想掩蓋，反而越明顯。大考參考試卷考過。
+英雄（ㄅㄟˋ）出|輩|備|倍|背|輩出是一批接一批出現。大考參考試卷考過。
+（ㄏㄨㄢˋ）然一新|煥|渙|換|喚|煥是光亮的樣子，所以是火部。大考參考試卷考過。
+中流（ㄉㄧˇ）柱|砥|抵|邸|底|砥柱是黃河中的石山，所以是石部。
+無遠弗（ㄐㄧㄝˋ）|屆|界|戒|介|屆是到達。沒有到不了的地方。115 學測考過。
+離群（ㄙㄨㄛˇ）居|索|所|鎖|瑣|索是孤單。離開人群獨自生活。115 學測考過。
+人情（ㄕˋ）故|世|事|勢|是|世故是做人處事的道理；事故是意外。115 學測考過。
+以（ㄐㄧㄥˇ）效尤|儆|景|憬|頸|儆是警戒。處罰一個人來警告其他人。115 學測考過。
+滿腹經（ㄌㄨㄣˊ）|綸|倫|輪|淪|經綸是整理絲線，比喻才學，所以是糸部。
+絕不（ㄍㄨ）息|姑|沽|估|孤|姑息是沒有原則地寬容。
+# 同音最容易混
+（ㄇㄧˊ）足珍貴|彌|迷|瀰|糜|彌是更加。更加值得珍惜。
+再接再（ㄌㄧˋ）|厲|勵|力|歷|厲是磨利。原指鬥雞前磨嘴，不是鼓勵的勵。
+美（ㄌㄨㄣˊ）美奐|輪|崙|倫|淪|輪是高大，奐是眾多，形容房屋。
+川流不（ㄒㄧˊ）|息|熄|習|惜|息是停止。像河水一樣流個不停。
+一（ㄍㄨˇ）作氣|鼓|股|古|骨|打仗時第一次敲鼓，士氣最旺盛。
+（ㄇㄛˋ）不關心|漠|莫|寞|默|漠是冷淡。
+甘（ㄅㄞˋ）下風|拜|敗|稗|唄|拜是佩服、行禮，不是失敗。
+出（ㄑㄧˊ）制勝|奇|其|棋|齊|用別人想不到的方法獲勝。
+破（ㄈㄨˇ）沉舟|釜|斧|府|腐|釜是鍋子。打破鍋子、弄沉船，表示下定決心。
+世外桃（ㄩㄢˊ）|源|園|原|緣|出自〈桃花源記〉，是水的源頭，不是花園。
+# 看部首想意思
+（ㄊㄧㄥˇ）而走險|鋌|艇|梃|町|鋌是快跑的樣子。沒有路可走，只好冒險。
+（ㄐㄧㄝˊ）盡所能|竭|結|節|傑|竭是用盡。
+別出心（ㄘㄞˊ）|裁|才|材|財|裁是設計、安排。
+相形見（ㄔㄨˋ）|絀|觸|黜|處|絀是不夠。互相比較，就看出不足。
+莫（ㄓㄨㄥ）一是|衷|終|中|忠|衷是決斷。意見太多，沒辦法決定哪個對。
+（ㄌㄢˋ）竽充數|濫|爛|攬|藍|濫是多餘、不好的。沒有真本事，混在裡面湊人數。
+不（ㄐㄧㄥˋ）而走|脛|淨|敬|競|脛是小腿。沒有腿卻能跑，指消息傳得快。
+無（ㄐㄧ）之談|稽|機|譏|基|稽是查考。沒有根據的話。
+（ㄓˋ）礙難行|窒|致|置|制|窒是阻塞。有困難，做不下去。
+一（ㄔㄡˊ）莫展|籌|愁|酬|疇|籌是計策。一點辦法都沒有。
+# 長得很像
+病入膏（ㄏㄨㄤ）|肓|盲|荒|慌|肓的下面是「月」，指身體部位；盲的下面是「目」。
+如火如（ㄊㄨˊ）|荼|茶|塗|途|荼是白色的茅草花，比「茶」多一筆。
+草（ㄐㄧㄢ）人命|菅|管|奸|監|菅是野草，草字頭；管是竹字頭。
+暗中作（ㄙㄨㄟˋ）|祟|崇|碎|遂|祟是鬼怪害人，上面是「出」；崇的上面是「山」。
+針（ㄅㄧㄢ）時弊|砭|貶|邊|編|砭是古代治病用的石針，所以是石部。
+剛（ㄅㄧˋ）自用|愎|復|腹|弊|愎是固執，所以是心部。
+（ㄑㄧㄝˋ）而不捨|鍥|契|切|竊|鍥是雕刻，所以是金部。刻個不停，比喻有恆心。
+（ㄧㄚˋ）苗助長|揠|偃|堰|軋|揠是拔，所以是手部。
+（ㄏㄨˋ）惡不悛|怙|估|護|戶|怙是依靠、堅持，所以是心部。
+一（ㄆㄨˋ）十寒|曝|瀑|爆|鋪|曝是晒太陽，所以是日部。
+# 課文和生活用語
+諮（ㄗㄡ）善道|諏|陬|鄒|騶|〈出師表〉。諏是詢問，所以是言部。
+提（ㄒㄧㄝˊ）後進|攜|協|諧|偕|攜是牽、帶，所以是手部。
+假公（ㄐㄧˋ）私|濟|寄|計|記|濟是幫助。假借公家的名義幫自己得好處。
+迫不（ㄐㄧˊ）待|及|急|即|極|及是來得及。急得沒辦法等待。
+食不（ㄍㄨㄛˇ）腹|果|裹|猓|粿|果是飽。吃不飽。
+名（ㄌㄧㄝˋ）前茅|列|烈|裂|劣|名字排列在前面。
+義不容（ㄘˊ）|辭|詞|慈|瓷|辭是推辭。
+墨守成（ㄍㄨㄟ）|規|歸|龜|閨|規是規矩。守著舊的規矩不肯改變。
+融會（ㄍㄨㄢˋ）通|貫|慣|灌|冠|貫是貫穿。把學到的東西連起來，完全理解。
+正（ㄐㄧㄣ）危坐|襟|金|禁|津|〈赤壁賦〉。襟是衣襟，所以是衣部。
+## idiom|成語|A2|意思、填句子、排字|這個成語是什麼意思？
+# 十五篇選文來的成語
+四面楚歌|四周都是敵人，孤立無援|公司接連失去客戶，銀行又來催款，老闆陷入＿＿的困境。|項羽被漢軍包圍，夜裡聽到四面都在唱楚國的歌。
+項莊舞劍|表面做一件事，其實另有目的|他請吃飯只是＿＿，真正想要的是你手上的合約。|出自〈鴻門宴〉：「項莊拔劍舞，其意常在沛公也。」
+勞苦功高|出了很多力，立下很大的功勞|總召籌備校慶三個月，＿＿，大家都很感謝他。|出自〈鴻門宴〉，樊噲用這句話替劉邦說話。
+妄自菲薄|過分看輕自己|你的作品很有創意，不要＿＿，勇敢投稿吧。|出自〈出師表〉。菲薄是看輕。
+作奸犯科|做壞事，觸犯法令|他年輕時＿＿，出獄後決心重新做人。|出自〈出師表〉。科是法律條文。
+世外桃源|與外界隔絕的美好地方|這座山中小村沒有車聲，簡直是＿＿。|從〈桃花源記〉來的。
+豁然開朗|眼前一下子開闊，或突然想通|老師換個方式說明，我＿＿，終於懂了。|出自〈桃花源記〉。
+餘音嫋嫋|聲音停了，還好像在耳邊迴盪|演奏結束後，笛聲＿＿，觀眾久久不願離開。|出自〈赤壁賦〉。
+正襟危坐|整理衣服端正坐好，態度嚴肅|校長一走進來，大家立刻＿＿，不敢說笑。|出自〈赤壁賦〉。危是端正，不是危險。
+滄海一粟|大海裡的一粒小米，比喻很渺小|在浩瀚的宇宙裡，人類不過是＿＿。|出自〈赤壁賦〉。
+# 最容易用錯
+差強人意|大致上還能讓人滿意|這次表演雖然不完美，但還算＿＿，觀眾多半給予肯定。|常被誤會成「不滿意」，其實是「還可以」。
+炙手可熱|權勢很大，氣焰逼人|他深受總統信任，是政壇上＿＿的人物。|用在人的權勢，不能用來說溫度很高。114 身障甄試考過。
+首當其衝|最先受到攻擊或災害|颱風從東部登陸，沿海漁村＿＿，受損最嚴重。|不是「最重要」，也不是「衝第一」。
+罄竹難書|罪惡太多，寫也寫不完|這個獨裁者殘害百姓，罪行＿＿。|只用在壞事，不能用來稱讚人。
+始作俑者|第一個帶頭做壞事的人|班上亂丟垃圾的風氣越來越嚴重，＿＿應該好好反省。|只用在壞事，不能用來說發明家。
+美輪美奐|房屋高大又華麗|新落成的音樂廳＿＿，吸引許多遊客參觀。|只能形容建築物，不能形容人或衣服。
+不忍卒讀|內容太悲慘，不忍心讀完|這篇戰地日記寫得十分悲痛，令人＿＿。|卒是完、結束。不是「寫得太爛讀不下去」。112 身障甄試考過。
+屢試不爽|試了很多次，結果都一樣有效|睡前喝溫牛奶幫助入睡，這個方法我＿＿。|爽是差錯。不是「試了都失敗」。110 身障甄試考過。
+望其項背|趕得上、比得上|他的球技高超，隊上沒有人能＿＿。|通常用在否定句，例如「無法望其項背」。
+不刊之論|不能更改的精當言論|這位學者的見解精闢，被後人視為＿＿。|刊是刪改。不是「不能刊登」。
+# 大考和身障甄試考過
+蜀犬吠日|見識少，看到平常的事也覺得奇怪|他第一次看到無人機就大呼小叫，真是＿＿。|四川多霧，狗很少看到太陽，一看到就叫。113 身障甄試考過。
+一枕南柯|像一場夢，空歡喜|他以為中了大獎，結果只是＿＿。|出自〈南柯太守傳〉。113 身障甄試考過。
+鳳毛麟角|珍貴又稀少的人或東西|能同時精通五種語言的人，可說是＿＿。|不是「一點點小東西」。113 身障甄試考過。
+布帆無恙|祝人旅途平安|明天你就要出國了，祝你＿＿，一路順風。|115 身障甄試考過。
+率爾操觚|沒想清楚就隨便動筆寫文章|寫作前應該先構思，不可＿＿。|觚是古代寫字用的木板，只能用在寫文章。115 身障甄試考過。
+金科玉律|不可以改變的法則|他把「早睡早起」當成＿＿，從不違反。|115 身障甄試考過。
+安步當車|慢慢走路當作坐車，不著急|公司離家不遠，他每天＿＿，順便運動。|114 身障甄試考過。
+櫛風沐雨|在外奔波，不怕風雨，非常辛苦|外送員每天＿＿，在街頭來回奔波。|用風梳頭、用雨洗頭。114 身障甄試考過。
+從善如流|很樂意接受別人的好意見|店長＿＿，馬上採用了員工的建議。|只用在人。114 身障甄試考過。
+李代桃僵|代替別人受罰，或互相頂替|弟弟闖了禍，哥哥卻＿＿，替他接受處罰。|不是「認錯東西」。111 身障甄試考過。
+# 形容一個人
+虛懷若谷|非常謙虛，能接受別人的意見|他得了世界冠軍仍然＿＿，到處向人請教。|心胸像山谷一樣寬廣。
+剛愎自用|固執己見，不聽別人勸告|主帥＿＿，不肯聽部下勸告，終於打了敗仗。|愎是固執，念 ㄅㄧˋ。
+兩袖清風|做官清廉，沒有積蓄|這位縣長退休時＿＿，家裡沒有多少存款。|袖子裡只有風，沒有錢。
+一諾千金|說話算話，很守信用|他＿＿，答應要還的錢一定準時還。|答應一次就值千兩黃金。
+鞠躬盡瘁|用盡心力，不怕辛勞|這位醫生在偏鄉服務五十年，真正做到＿＿。|後人常用來形容諸葛亮。
+懸梁刺股|非常刻苦地讀書|為了考上理想大學，他＿＿，每天苦讀到深夜。|孫敬把頭髮綁在屋梁上，蘇秦用錐子刺大腿，都是為了不打瞌睡。
+見風轉舵|看情勢改變自己的態度|他一看主管換人就＿＿，馬上改口稱讚新主管。|多用在批評別人。
+沽名釣譽|用手段求取好名聲|他捐款時一定要找記者拍照，被批評是＿＿。|沽是買。
+光風霽月|心胸開闊，品格光明|他為人＿＿，做事光明正大，從不記仇。|霽是雨過天晴。
+韜光養晦|把才能藏起來，不向外表現|他離開職場後＿＿，暗中充實自己，等待機會。|韜是隱藏。
+# 形容事情
+每下愈況|情況越來越壞|他沉迷手機，成績＿＿，讓父母很擔心。|現在也有人寫成「每況愈下」。
+亡羊補牢|出錯以後趕快補救|帳號被盜後趕快改密碼，＿＿，還不算太晚。|羊跑掉了再修羊圈。牢是養牲畜的圈。
+杯弓蛇影|疑神疑鬼，自己嚇自己|聽完鬼故事，他一路＿＿，連樹影都害怕。|把酒杯裡弓的倒影看成蛇。
+緣木求魚|方法錯誤，一定達不到目的|想學會游泳卻從不下水，根本是＿＿。|爬到樹上找魚。緣是攀爬。|抱薪救火
+脣亡齒寒|關係密切，一方出事另一方也受害|兩家工廠互相供貨，＿＿，一家倒閉另一家也會受影響。|脣也可以寫成「唇」。
+曲突徙薪|事先防範，避免災禍|颱風來臨前先清理水溝，這是＿＿的做法。|把煙囪改成彎的、把木柴搬走，避免火災。突是煙囪。|亡羊補牢
+抱薪救火|想消除災害，方法不對反而更嚴重|借新債來還舊債，等於＿＿，只會越欠越多。|薪是木柴。抱著木柴去救火。|緣木求魚,每下愈況
+勢如破竹|進展很順利，沒有阻擋|校隊這一季＿＿，連贏十場。|竹子劈開前面幾節，後面就順著裂開。
+水落石出|事情的真相完全清楚|調出監視器畫面後，案情終於＿＿。|水退了，石頭就露出來。
+庖丁解牛|技術純熟，做事得心應手|老師傅修車就像＿＿，三兩下就找出問題。|出自《莊子》。庖丁是廚師。
+# 說話和寫作
+言簡意賅|話很簡單，意思卻很完整|這份說明只有三行，卻＿＿，大家一看就懂。|賅是完備。
+拾人牙慧|抄襲別人說過的話|寫報告要有自己的想法，不要只是＿＿。|多用在批評別人。
+畫龍點睛|在重要的地方加一筆，讓整體更生動|文章最後一句有＿＿的效果，讓主題更鮮明。|是眼睛的「睛」，不是「晴」。
+洛陽紙貴|作品很受歡迎，到處流傳|這本小說一上市就＿＿，各大書店都缺貨。|左思寫了〈三都賦〉，大家搶著抄，紙因此漲價。|妙筆生花
+妙筆生花|文筆非常好|作者＿＿，把平凡的菜市場寫得生動有趣。|相傳李白夢見筆頭開花。|洛陽紙貴,畫龍點睛
+斷章取義|只截取一段話，不管原來的意思|記者只引用半句話，＿＿，扭曲了他的意思。|
+信口開河|隨口亂說，沒有根據|他常常＿＿，沒查證就說得像真的一樣。|信是任意、隨便。
+江郎才盡|才思用盡，寫不出好作品|他多年寫不出新歌，被人笑是＿＿。|江郎是南朝的江淹。
+味同嚼蠟|很無趣，沒有味道|這篇演講稿全是空話，聽起來＿＿。|像在嚼蠟一樣。
+拋磚引玉|先說自己粗淺的意見，引出更好的見解|我先說一點淺見，希望能＿＿，請大家多多指教。|是謙虛的說法，不能用來稱讚別人。
+## classic|文言字義|A1・B2|十五篇選文加常考虛詞|「」裡的字是什麼意思？
+# 燭之武退秦師
+以其無禮於晉，且「貳」於楚也|有二心，親近|第二名|再一次|兩倍|因為鄭國對晉國無禮，而且有二心，親近楚國。
+夜「縋」而出|用繩子綁住，從高處垂下|偷偷騎馬|挖地道|翻身跳下|燭之武在夜裡用繩子從城牆垂下，出城去見秦伯。
+越國以「鄙」遠|把……當作邊境|看不起|粗俗|小氣|越過別的國家，把遠方的土地當作自己的邊境。
+焉用亡鄭以「陪」鄰|增加|陪伴|賠錢|送禮|何必滅掉鄭國，來增加鄰國的土地呢？「陪」是增加。
+「行李」之往來，共其乏困|外交使者|旅行的箱子|搬家的人|商人|使者來來往往，鄭國可以供應他們缺少的東西。古今意思不同。
+行李之往來，「共」其乏困|供給|一起|全部|恭敬|「共」通「供」，供應的意思。
+「闕」秦以利晉|損害、減少|宮殿|缺席|攻打|損害秦國來讓晉國得到好處。
+失其「所與」，不知|結交的盟國|給別人的東西|參加的人|失去的土地|失去自己的盟國，是不明智的。「知」通「智」。
+# 大同與小康
+選賢「與」能|推舉|和|送給|參加|選拔賢能的人出來做事。「與」通「舉」。
+男有「分」|職務、工作|分開|成績|部分|男子都有自己的職務。
+女有「歸」|出嫁，有歸宿|回來|還東西|整理|女子都有好的歸宿。
+「矜」寡孤獨廢疾者|年老沒有妻子的人|驕傲的人|被同情的人|小心的人|「矜」通「鰥」，念 ㄍㄨㄢ。
+貨「惡」其棄於地也|討厭、不願意|壞的|兇狠|怎麼|不願意看到東西被丟在地上浪費。這裡念 ㄨˋ。
+是故謀閉而不「興」|發生|高興|流行|興趣|所以陰謀都不會發生。
+今大道既「隱」|消失不見|住在山裡|祕密|痛苦|現在大道已經消失了。
+以「著」其義|彰顯、表明|穿衣服|寫書|附著|用禮來彰顯道理。這裡念 ㄓㄨˋ。
+# 諫逐客書
+臣聞吏議逐客，「竊」以為過矣|私下，謙稱自己的想法|偷東西|小偷|切斷|我私下認為這樣做錯了。
+臣聞吏議逐客，竊以為「過」矣|錯誤|經過|太多|拜訪|我私下認為驅逐客卿是錯誤的。
+「卻」賓客以業諸侯|推辭、拒絕|但是|退步|剩下|拒絕賓客，反而幫助其他諸侯成就事業。
+遂散六國之「從」|六國合作對抗秦國的聯盟|跟隨|從前|從容|「從」通「縱」，指合縱。
+使之西面「事」秦|侍奉|事情|意外|工作|讓六國向西侍奉秦國。
+太山不「讓」土壤，故能成其大|捨棄、拒絕|禮讓|轉賣|使得|泰山不拒絕小小的土壤，所以能這麼高大。
+此所謂藉寇兵而「齎」盜糧者也|送給|偷走|節省|購買|這就是借武器給敵人、送糧食給強盜。念 ㄐㄧ。
+「拔」三川之地|攻下、奪取|拔起來|挑選|超出|攻下三川一帶的土地。
+# 鴻門宴
+沛公「軍」霸上|駐紮軍隊|軍人|武器|打勝仗|沛公的軍隊駐紮在霸上。
+「旦日」饗士卒|明天|生日|當天晚上|元旦|明天用酒食慰勞士兵。
+張良出，「要」項伯|邀請|需要|重要|要求付錢|「要」通「邀」，念 ㄧㄠ。
+願伯具言臣之不敢「倍」德也|違背|加倍|陪伴|回報|「倍」通「背」，不敢忘恩負義。
+殺人如不能舉，刑人如恐不「勝」|盡、完|勝利|打敗|美好|處罰人好像怕用不完刑罰。念 ㄕㄥ。
+因擊沛公於「坐」|座位|坐下|因為|犯罪|「坐」通「座」，在座位上刺殺沛公。
+沛公欲「王」關中|稱王、統治|國王|姓王|旺盛|沛公想在關中稱王。這裡念 ㄨㄤˋ。
+「度」我至軍中，公乃入|估計|尺寸|過河|氣度|估計我回到軍營了，你再進去。念 ㄉㄨㄛˋ。
+# 出師表
+先帝創業未半而中道「崩殂」|皇帝去世|山崩|打敗仗|逃走|先帝開創事業還沒完成一半，就中途去世了。
+不宜妄自「菲薄」|看輕|很薄|節省|不厚道|不應該過分看輕自己。
+「陟」罰臧否|提升、獎賞|處罰|走路|責罵|獎賞好人、處罰壞人。
+陟罰「臧否」|好和壞|收藏|贊成和反對|是不是|臧是好，否是壞。否念 ㄆㄧˇ。
+必能「裨」補闕漏|增加、補助|看不起|修衣服|減少|一定能彌補缺失和疏漏。
+先帝不以臣「卑鄙」|身分低、見識少|人品很壞|個子矮|行為不檢點|先帝不嫌棄我身分低微、見識淺陋。古今意思不同。
+「庶」竭駑鈍|希望|平民|眾多|平常|希望能用盡我平庸的才能。
+「夙」夜憂歎|早晨|從前|平常|嚴肅|從早到晚都在擔憂嘆息。
+# 桃花源記
+「緣」溪行，忘路之遠近|沿著|緣分|因為|邊緣|沿著溪水划船前進。
+芳草鮮美，落「英」繽紛|花|英雄|葉子|果實|落花很多，散落在地上。
+「阡陌」交通，雞犬相聞|田間小路|大馬路|河流|陌生人|田間小路互相連通。
+阡陌「交通」，雞犬相聞|互相連通|車輛往來|交朋友|塞車|古今意思不同，不是現在說的交通。
+黃髮「垂髫」，並怡然自樂|小孩|老人|女子|農夫|老人和小孩都很快樂。黃髮才是老人。
+率妻子邑人來此「絕境」|與外界隔絕的地方|沒有希望的處境|懸崖|戰場|古今意思不同，不是走投無路。
+乃不知有漢，「無論」魏晉|更不用說|不管怎樣|沒有討論|不可以|竟然不知道有漢朝，更不用說魏晉了。
+聞之，欣然「規」往|計畫|規矩|圓規|回家|聽到這件事，高興地計畫前往。
+# 師說
+師者，所以傳道、「受」業、解惑也|教導、傳授|接受|忍受|得到|「受」通「授」。
+惑而不從師，其為惑也，「終」不解矣|始終、永遠|終點|死亡|最後一名|那些疑惑，永遠都不能解開了。
+吾「從」而師之|跟隨|從前|服裝|自從|我跟隨他，拜他為師。
+是故聖「益」聖，愚益愚|更加|好處|幫忙|利息|所以聖人更加聖明，愚人更加愚笨。
+句「讀」之不知|文句中的停頓|讀書|念出聲音|讀後心得|句讀念 ㄉㄡˋ，指文章的斷句。
+巫醫樂師百工之人，不「恥」相師|認為……可恥|丟臉的事|嘲笑|害羞|這些人不認為互相學習是可恥的。
+六藝「經傳」，皆通習之|經書和解釋經書的書|名人傳記|傳說故事|經過流傳|傳在這裡念 ㄓㄨㄢˋ。
+聖人無「常」師|固定的|平常的|經常|正常的|聖人沒有固定的老師，向很多人學習。
+# 虬髯客傳
+取枕「攲」臥|斜靠著|生氣|奇怪|搬走|虬髯客拿枕頭斜靠著躺下。念 ㄑㄧ，115 學測考過讀音。
+衛公李靖以「布衣」來謁|平民|棉布衣服|軍人|裁縫|李靖以平民的身分去拜見楊素。
+素亦「踞」見之|坐姿傲慢，不守禮節|蹲著|佔據|站著|楊素也很傲慢地坐著接見他。113 身障甄試考過「踞」。
+「閱」天下之人多矣|見過、觀察|閱讀|檢查軍隊|出版|紅拂女說她見過很多人。
+絲蘿非獨生，願託「喬木」|可以依靠的人，指李靖|房子|家鄉|木材行|紅拂女用絲蘿比喻自己，用喬木比喻李靖。114 身障甄試考過。
+「計」之詳矣|考慮、盤算|計算數學|計策|總共|我已經考慮得很仔細了。
+「幸」無疑焉|希望|幸運|皇帝來到|高興|希望你不要懷疑。
+「顧盼」煒如也|看人時的眼神|照顧|期待|顧客|看人的時候眼睛很有光彩。
+# 赤壁賦
+七月「既望」|農曆十六日|看過以後|有希望|月底|望是十五日，既望是十五日的隔天。
+舉酒「屬」客|勸人喝酒|屬於|家人|部下|舉起酒杯勸客人喝酒。這裡念 ㄓㄨˇ。
+縱一「葦」之所如|小船|蘆葦|大風|河岸|用蘆葦比喻小船，任由它漂流。
+縱一葦之所「如」|往、到|好像|如果|滿意|任由小船漂到任何地方。
+「馮」虛御風|乘著、依靠|姓馮|生氣|遇見|「馮」通「憑」，念 ㄆㄧㄥˊ。
+哀吾生之「須臾」|時間很短|鬍鬚|孤單|必須|哀嘆我們的生命很短暫。
+「固」一世之雄也|本來|堅固|固執|凝固|曹操本來是一代英雄。
+「苟」非吾之所有，雖一毫而莫取|如果|隨便|只有|不斷|如果不是我的東西，一點點都不拿。
+# 晚遊六橋待月記
+西湖最「盛」，為春為月|景色最美|人最少|裝滿|強壯|西湖最美的時候，是春天和有月亮的時候。
+梅花為寒所「勒」|抑制、約束|勒索|馬的韁繩|雕刻|梅花被寒冷抑制，所以比較晚開。
+石簣「數」為余言|好幾次|數字|計算|幾個|陶石簣好幾次對我說。念 ㄕㄨㄛˋ。
+「歌吹」為風，粉汗為雨|歌聲和樂器聲|吹風|歌唱比賽|口哨聲|歌聲和樂聲像風一樣飄來。
+「羅紈」之盛，多於堤畔之草|穿著華麗的遊客|漁網|花朵|扇子|羅紈是絲綢，用來代替穿絲綢的人。
+然杭人遊湖，止「午未申」三時|上午十一點到下午五點|凌晨三點到早上九點|晚上七點到半夜一點|整天|午是 11–13 點，未是 13–15 點，申是 15–17 點。
+皆在朝日始出，「夕舂」未下|傍晚的太陽|春天的晚上|晚餐|月亮|指太陽快下山的時候。舂不是「春」。
+安可為「俗士」道哉|不懂欣賞的人|當地居民|讀書人|軍人|這種樂趣怎麼能對不懂欣賞的人說呢？
+# 項脊軒志
+雨澤下「注」|流進來、灌進來|注意|寫註解|專心|下雨時雨水會漏進屋子裡。
+余稍為修「葺」|修補房屋|採集|搬家|買新的|我稍微修補，讓屋頂不漏水。念 ㄑㄧˋ。
+「三五之夜」，明月半牆|農曆十五日的夜晚|三月五日的晚上|三五個夜晚|凌晨三點到五點|三乘五等於十五，是月圓的時候。
+迨諸父「異爨」|分開煮飯，也就是分家|搬到不同城市|吵架打架|出國旅行|等到叔叔伯伯們分了家。爨念 ㄘㄨㄢˋ。
+先「妣」撫之甚厚|去世的母親|祖母|姊姊|老師|我去世的母親對她很好。妣念 ㄅㄧˇ。
+吾妻「歸寧」|出嫁的女兒回娘家|生病休息|離婚|搬新家|我的妻子回娘家探望。
+吾妻死之年所「手」植也|親手|手掌|高手|手工藝品|是妻子去世那年親手種的。
+「大母」過余曰|祖母|大姊|伯母|繼母|祖母來看我，對我說。
+# 勞山道士
+少「慕」道|嚮往、喜愛|害怕|購買|欺騙|王生從小嚮往道術。
+「負笈」往遊|背著書箱，出外求學|欠錢|輸掉比賽|生氣離開|笈是書箱，念 ㄐㄧˊ。
+王竊「忻」慕|高興|擔心|生氣|難過|「忻」通「欣」。
+歸念遂「息」|停止|休息|消息|呼吸|想回家的念頭就打消了。
+弟子數百里「受業」仙師|跟老師學習|找工作|繼承家產|受苦|弟子從幾百里外來跟仙師學習。
+道士笑而「允」之|答應|懷疑|感謝|拒絕|道士笑著答應他。
+歸宜「潔持」，否則不驗|保持心地純潔|每天打掃|常常洗手|把東西擦乾淨|回家後要用純潔的心來保持，不然法術會失效。
+頭觸硬壁，「驀」然而踣|突然|慢慢|沉默|羨慕|頭撞到硬牆，突然跌倒。驀念 ㄇㄛˋ。
+# 勸和論
+自「分類」始|依祖籍分成不同群體|整理資料|編班上課|動物的種類|人心的改變，從依祖籍分群互相敵對開始。
+後遂「燎原」莫遏|大火蔓延，比喻災禍擴大|美麗的草原|開墾荒地|露營|後來就像大火一樣，沒辦法阻止。
+「揆」諸出入相友之義|衡量、對照|指揮|違背|拜訪|用鄰居互相友愛的道理來衡量。念 ㄎㄨㄟˊ。
+今試執「塗人」而語之曰|路上的人|油漆工|敵人|糊塗的人|「塗」通「途」，就是路人。
+若分「畛域」|界線、範圍|種田|珍寶|戰場|如果分出界線。畛念 ㄓㄣˇ。
+「矧」更同為一府|何況|只有|因為|但是|何況又同在一個府。矧念 ㄕㄣˇ。
+「釁」起鬩牆|爭端、衝突|血跡|興趣|火災|衝突從內部的爭吵開始。釁念 ㄒㄧㄣˋ。
+釁起「鬩牆」|兄弟之間爭吵|圍牆倒了|敵人攻城|搶別人的地|比喻自己人互相爭鬥。鬩念 ㄒㄧˋ。
+# 鹿港乘桴記
+街衢「對峙」|相對立著|互相打仗|比較大小|聊天|街道兩邊的房屋相對立著。
+有亭「翼然」|像鳥張開翅膀|第二天|小心|飛走|屋簷像鳥張開翅膀的樣子。
+「亙」二、三里|連續不斷|來回走|互相|剛好|連綿二、三里長。念 ㄍㄣˋ。
+直如弦，平如「砥」|磨刀石|鏡子|水面|桌子|街道像弓弦一樣直，像磨刀石一樣平。
+雨行不「濡」履|沾溼|柔軟|耽誤|滑倒|下雨天走路，鞋子不會溼。念 ㄖㄨˊ。
+「估帆」葉葉|商船|破舊的船|估價單|軍艦|商船一艘一艘的。估念 ㄍㄨˇ。
+無「懋遷」，無利涉|貿易往來|搬家|升官|旅行|沒有商業往來。懋念 ㄇㄠˋ。
+店後可以「繫榜」者|停泊船隻|張貼公告|晾衣服|公布成績|榜是船槳，借指船。店的後面可以停船。
+# 畫菊自序
+咳唾珠玉，「謫仙」闢詩學之源|李白|杜甫|王維|陶淵明|李白被稱為「謫仙」，是從天上被貶到人間的仙人。
+節奏鏗鏘，「蔡女」撰胡笳之拍|蔡文姬|李清照|班昭|卓文君|蔡文姬是東漢才女，相傳寫了〈胡笳十八拍〉。
+「銀鉤鐵畫」，固屬難窺|形容書法剛勁又柔美|金屬雕刻|一種鐵製畫框|貴重的首飾|書法的境界很難達到。
+因「停機」教子之餘|停下織布的工作|關掉機器|停止開飛機|錯過機會|用孟母、樂羊子妻一類的典故，指在家教導孩子。
+敢藉陶彭澤之「黃花」|菊花|油菜花|枯萎的花|黃色的顏料|陶彭澤就是陶淵明，他最愛菊花。
+「庶幾」秋姿不老|希望|好幾個|平民|幾乎沒有|希望菊花在秋天的姿態永遠不老。
+竟率意而「鴉塗」|謙稱自己隨便亂畫|畫烏鴉|塗成黑色|抄襲別人|作者謙虛地說自己畫得不好。
+莫自知其「鳩拙」|謙稱自己笨拙|鳥的叫聲|身體虛弱|很會模仿|作者謙虛的說法。
+# 虛詞：之、其
+吾從而師「之」|他（代替前面說的人）|的|去、往|沒有意思|我跟隨他，拜他為師。
+古「之」學者必有師|的|他|去、往|這個|古代的求學者一定有老師。
+輟耕「之」壟上|去、往|的|他|這個|停下耕作，走到田埂上。
+夫晉，何厭「之」有|幫助倒裝，沒有意思|的|他|去、往|就是「有何厭」，晉國哪裡會滿足呢？
+愚人之所以為愚，「其」皆出於此乎|大概（推測）|他的|如果|一定要|大概都是因為這個原因吧？
+爾「其」無忘乃父之志|一定要（命令、希望）|他的|大概|如果|你一定不要忘記你父親的志向。
+「其」真無馬邪|難道（反問）|他的|如果|一定要|難道真的沒有好馬嗎？
+余嘉「其」能行古道|他（代替人）|大概|難道|如果|我讚賞他能實行古人的道理。
+# 虛詞：而、以
+學「而」時習之|然後、並且|但是|你|如果|學習，然後時常練習。
+青，取之於藍，「而」青於藍|但是、卻|你|因為|如果|從藍草取出來，卻比藍草更青。
+余知「而」無罪也|你|但是|而且|如果|我知道你沒有罪。這裡的「而」是代名詞。
+「以」其無禮於晉|因為|用|而且|已經|因為鄭國對晉國無禮。
+願「以」十五城請易璧|用、拿|因為|認為|已經|願意用十五座城來換和氏璧。
+作師說「以」貽之|來（表示目的）|因為|認為|已經|寫〈師說〉來送給他。
+皆「以」美於徐公|認為|因為|用|已經|都認為我比徐公美。
+余與四人擁火「以」入|而（連接兩個動作）|因為|認為|已經|我和四個人拿著火把走進去。
+# 虛詞：為、於、乃、焉、且
+吾屬今「為」之虜矣|被|因為|為了|認為|我們都要被他俘虜了。
+「為」人謀而不忠乎|替、幫|是|被|因為|替別人做事，有沒有不盡心？
+人方「為」刀俎，我為魚肉|是|替|因為|被|人家是刀和砧板，我們是魚和肉。
+冰，水為之，而寒「於」水|比|在|被|給|冰是水變成的，卻比水更冷。
+「乃」不知有漢|竟然|你的|就是|才能|竟然不知道有漢朝。
+家祭無忘告「乃」翁|你的|竟然|於是|才|祭祖時不要忘記告訴你的父親。
+且「焉」置土石|哪裡|在這裡|於是|沒有意思|而且要把土石放到哪裡呢？
+「且」焉置土石|而且|快要|暫時|尚且|而且要把土石放到哪裡呢？
+## grammar|語法和寫作手法|A3・A4|看句子判斷|判斷看看
+# 寫作手法|這句話用了什麼寫作手法？
+直如弦，平如砥|譬喻|轉化|誇飾|設問|用「弦」和「砥」來打比方，有「如」這個字。出自〈鹿港乘桴記〉。
+落紅不是無情物，化作春泥更護花|轉化|頂真|借代|設問|把落花當成人來寫，好像會保護花朵。
+白髮三千丈，緣愁似箇長|誇飾|借代|雙關|頂真|故意說得很誇張。
+親賢臣，遠小人，此先漢所以興隆也；親小人，遠賢臣，此後漢所以傾頹也|映襯|借代|誇飾|雙關|把兩種相反的情況放在一起比較。也叫對比。
+臣本「布衣」，躬耕於南陽|借代|轉化|誇飾|雙關|用平民穿的布衣，來代替平民。
+愚人之所以為愚，其皆出於此乎？|設問|借代|誇飾|頂真|用問句引起讀者思考。
+楚山秦山皆白雲，白雲處處長隨君|頂真|映襯|借代|誇飾|前一句的結尾「白雲」，當作下一句的開頭。
+秦時明月漢時關|互文|頂真|誇飾|設問|意思是秦漢時的明月、秦漢時的關，兩邊互相補充。
+春蠶到死「絲」方盡|雙關|設問|頂真|借代|「絲」同時指蠶絲和「思」念。
+一鼓作氣，再而衰，三而竭|層遞|雙關|借代|轉化|一層一層往下寫，士氣越來越低。
+# 特殊句子|這是哪一種句子？
+古之人不余欺也|倒裝句|被動句|判斷句|正常順序的句子|正常順序是「不欺余」，沒有欺騙我。113 身障甄試考過。
+大王來何操|倒裝句|被動句|判斷句|正常順序的句子|正常順序是「操何」，帶了什麼來。
+沛公安在|倒裝句|被動句|判斷句|正常順序的句子|正常順序是「在安」，在哪裡。
+夫晉，何厭之有|倒裝句|被動句|判斷句|正常順序的句子|正常順序是「有何厭」。
+甚矣，人心之變也|倒裝句|被動句|判斷句|正常順序的句子|正常順序是「人心之變甚矣」。出自〈勸和論〉。
+吾屬今為之虜矣|被動句|倒裝句|判斷句|疑問句|「為」是被。我們要被他俘虜了。
+不拘於時，學於余|被動句|倒裝句|判斷句|疑問句|「拘於時」是被時代風氣限制。
+信而見疑，忠而被謗|被動句|倒裝句|判斷句|疑問句|「見」和「被」都是被動。誠信卻被懷疑。
+師者，所以傳道、受業、解惑也|判斷句|被動句|倒裝句|疑問句|「……者，……也」就是「……是……」。
+廉頗者，趙之良將也|判斷句|被動句|倒裝句|疑問句|廉頗是趙國的好將領。
+# 詞性改變|「」裡的字在這裡怎麼用？
+沛公「軍」霸上|當動詞：駐紮軍隊|當名詞：軍隊|當形容詞：軍用的|當副詞：像軍人一樣|名詞變成動詞。
+沛公欲「王」關中|當動詞：稱王|當名詞：國王|當形容詞：盛大的|當副詞：像國王一樣|名詞變成動詞，念 ㄨㄤˋ。
+「侶」魚蝦而友麋鹿|當動詞：把魚蝦當作伴侶|當名詞：伴侶|當形容詞：成對的|當副詞：一起|名詞變成動詞。出自〈赤壁賦〉。
+孔子登東山而「小」魯|當動詞：覺得魯國變小|當形容詞：小小的|當名詞：小孩|當副詞：稍微|形容詞變成動詞。
+春風又「綠」江南岸|當動詞：使江南變綠|當形容詞：綠色的|當名詞：綠葉|當副詞：慢慢地|形容詞變成動詞。
+項伯殺人，臣「活」之|當動詞：使他活下來|當形容詞：活潑的|當名詞：生活|當副詞：活生生地|張良救了項伯的命。出自〈鴻門宴〉。
+常以身「翼」蔽沛公|當副詞：像翅膀一樣|當名詞：翅膀|當動詞：飛翔|當形容詞：小心的|名詞變成副詞。出自〈鴻門宴〉。
+其一「犬」坐於前|當副詞：像狗一樣|當名詞：一隻狗|當動詞：養狗|當形容詞：兇狠的|其中一隻狼像狗一樣坐在前面。
+巫醫樂師百工之人，不「恥」相師|當動詞：認為可恥|當名詞：羞恥心|當形容詞：丟臉的|當副詞：害羞地|名詞變成動詞。出自〈師說〉。
+焉用「亡」鄭以陪鄰|當動詞：使鄭國滅亡|當名詞：死去的人|當形容詞：滅亡的|當副詞：逃跑地|何必滅掉鄭國呢？
+## author|作家和作品|A5|認識作者、書名和流派|想一想是誰、是哪一本
+# 十五篇的作者|這一篇的作者是誰？
+〈諫逐客書〉|李斯|韓非|商鞅|呂不韋|李斯上書秦王，反對驅逐外國來的客卿。
+〈出師表〉|諸葛亮|曹操|司馬懿|曹丕|諸葛亮出兵北伐前，寫給後主劉禪。
+〈桃花源記〉|陶淵明|謝靈運|王羲之|王維|陶淵明，東晉人，被稱為田園詩人。
+〈師說〉|韓愈|柳宗元|歐陽脩|王安石|韓愈，唐代人，提倡古文運動。
+〈赤壁賦〉|蘇軾|蘇轍|杜牧|曾鞏|蘇軾，號東坡居士，被貶到黃州時寫的。
+〈項脊軒志〉|歸有光|袁宏道|方苞|張岱|歸有光，明代人，寫書房和家人的回憶。
+〈晚遊六橋待月記〉|袁宏道|歸有光|張岱|姚鼐|袁宏道，明代公安派，寫西湖美景。
+〈勞山道士〉|蒲松齡|吳敬梓|曹雪芹|紀昀|出自《聊齋志異》。
+〈虬髯客傳〉|杜光庭|白行簡|元稹|白居易|唐代傳奇小說，寫風塵三俠的故事。
+〈勸和論〉|鄭用錫|連橫|郁永河|賴和|鄭用錫是新竹人，寫這篇勸大家停止械鬥。
+# 出自哪裡、誰寫的|作者是誰？或出自哪一本書？
+〈燭之武退秦師〉|《左傳》|《史記》|《戰國策》|《漢書》|《左傳》相傳是左丘明寫的，解釋《春秋》。
+〈鴻門宴〉|《史記》|《左傳》|《漢書》|《三國志》|《史記》的作者是司馬遷。
+〈大同與小康〉|《禮記》|《論語》|《孟子》|《老子》|出自《禮記》的〈禮運〉篇。
+〈鹿港乘桴記〉|洪繻|鄭用錫|連橫|丘逢甲|洪繻，字棄生，鹿港人，寫鹿港的繁榮與沒落。
+〈畫菊自序〉|張李德和|琦君|張曉風|陳秀喜|張李德和是日治時期嘉義的女作家、畫家。
+《裨海紀遊》|郁永河|連橫|鄭用錫|洪繻|郁永河，清代人，來臺灣採硫磺時寫的。
+《臺灣通史》|連橫|郁永河|賴和|洪繻|連橫，臺南人。
+〈一桿「稱仔」〉|賴和|楊逵|洪醒夫|黃春明|賴和是彰化醫生，被稱為臺灣新文學之父。
+〈散戲〉|洪醒夫|賴和|王禎和|白先勇|寫歌仔戲團沒落的故事。
+《玉山去來》|陳列|劉克襄|楊牧|夏曼．藍波安|陳列的散文，寫登玉山的經驗。
+# 唐宋名家|說的是哪一位作家？
+被稱為「詩仙」|李白|杜甫|王維|李賀|李白的詩浪漫飄逸。
+被稱為「詩聖」|杜甫|李白|白居易|杜牧|杜甫的詩關心社會和百姓，也被稱為「詩史」。
+被稱為「詩佛」|王維|孟浩然|李白|李商隱|王維的詩「詩中有畫」。
+被稱為「詩鬼」|李賀|李商隱|杜牧|王維|李賀的詩想像奇特，二十七歲就去世。
+蘇軾稱讚他「文起八代之衰」|韓愈|柳宗元|歐陽脩|白居易|韓愈提倡樸實的古文。
+和元稹並稱「元白」，詩平易好懂|白居易|李白|柳宗元|劉禹錫|相傳他寫詩要讓老太太也聽得懂。
+北宋文壇領袖，自號「六一居士」|歐陽脩|王安石|蘇軾|范仲淹|代表作有〈醉翁亭記〉。
+被貶到永州，寫了「永州八記」|柳宗元|韓愈|蘇軾|范仲淹|代表作有〈始得西山宴遊記〉。
+自號「放翁」，南宋愛國詩人|陸游|辛棄疾|文天祥|李清照|「家祭無忘告乃翁」就是他寫的。
+自號「易安居士」的女詞人|李清照|蔡文姬|班昭|朱淑真|代表作有〈一剪梅〉〈聲聲慢〉。
+# 小說和戲曲|是哪一本書？或是誰寫的？
+孔明的空城計、草船借箭|《三國演義》|《水滸傳》|《西遊記》|《紅樓夢》|寫魏、蜀、吳三國的故事。
+林沖夜奔、武松打虎|《水滸傳》|《三國演義》|《西遊記》|《儒林外史》|寫梁山泊好漢的故事。
+青埂峰下的石頭、大觀園|《紅樓夢》|《聊齋志異》|《西遊記》|《水滸傳》|曹雪芹寫的，寫賈家的興衰。
+孫悟空大鬧天宮|《西遊記》|《封神演義》|《水滸傳》|《聊齋志異》|吳承恩寫的，寫唐僧取經。
+用鬼怪、狐狸的故事諷刺社會|《聊齋志異》|《世說新語》|《三國演義》|《儒林外史》|蒲松齡寫的短篇文言小說集。
+范進中舉，諷刺讀書人追求功名|《儒林外史》|《紅樓夢》|《水滸傳》|《西遊記》|吳敬梓寫的。
+記錄魏晉名士的言行趣事|《世說新語》|《史記》|《戰國策》|《聊齋志異》|劉義慶編的。
+記錄戰國時代謀士說話的技巧|《戰國策》|《左傳》|《史記》|《世說新語》|〈馮諼客孟嘗君〉就出自這本書。
+《竇娥冤》的作者|關漢卿|湯顯祖|馬致遠|白樸|元曲四大家之一。
+《牡丹亭》的作者|湯顯祖|關漢卿|孔尚任|王實甫|明代戲曲家，寫杜麗娘和柳夢梅的故事。
+# 流派和文體|是哪一派、哪一種、哪一位？
+被稱為「史家之絕唱，無韻之離騷」|《史記》|《左傳》|《漢書》|《資治通鑑》|是魯迅稱讚司馬遷《史記》的話。
+中國最早的詩歌總集|《詩經》|《楚辭》|《樂府詩集》|《全唐詩》|分成風、雅、頌三部分。
+〈離騷〉的作者，楚辭的代表作家|屈原|宋玉|賈誼|司馬相如|屈原是戰國時代楚國人。
+主張「獨抒性靈，不拘格套」|公安派|桐城派|前後七子|唐宋派|代表人物是袁宏道三兄弟。
+主張「文必秦漢，詩必盛唐」|前後七子|公安派|桐城派|竟陵派|大考參考試卷考過，常故意說成公安派。
+講究「義法」，代表人物是方苞、姚鼐|桐城派|公安派|前後七子|竟陵派|清代的古文流派。
+多用四字、六字句，對仗工整，盛行於南北朝|駢文|古文|章回小說|元曲|〈畫菊自序〉也有駢文的特色。
+《漢書》的作者|班固|司馬遷|陳壽|范曄|《漢書》只寫西漢一個朝代，是斷代史。
+唐代邊塞詩的代表詩人|高適、岑參|王維、孟浩然|元稹、白居易|韓愈、柳宗元|王維、孟浩然是自然詩派。
+宋詞「豪放派」的代表|蘇軾、辛棄疾|柳永、李清照|溫庭筠、韋莊|周邦彥、姜夔|婉約派的代表有柳永、李清照。
+## culture|文化常識|A6|學派、題辭、稱謂、節日|文化小知識
+# 是哪一家的思想？|這句話是哪一家的思想？
+己所不欲，勿施於人|儒家|道家|墨家|法家|孔子說的。自己不喜歡的，不要加在別人身上。
+民為貴，社稷次之，君為輕|儒家|道家|墨家|法家|孟子說的。人民最重要。
+人之性惡，其善者偽也|儒家|道家|墨家|法家|荀子說的。荀子主張性惡，但仍然是儒家。
+上善若水，水善利萬物而不爭|道家|儒家|墨家|法家|老子說的。最好的品德像水一樣。
+小國寡民|道家|儒家|墨家|法家|老子的理想社會，國家小、人口少。
+吾生也有涯，而知也無涯|道家|儒家|墨家|法家|莊子說的。生命有限，知識無限。
+兼相愛，交相利|墨家|儒家|道家|法家|墨子主張不分遠近，愛所有的人。
+處大國不攻小國，處大家不篡小家|墨家|儒家|道家|法家|墨子反對戰爭。107 學測考過這一段。
+法不阿貴，繩不撓曲|法家|儒家|道家|墨家|韓非說的。法律不會偏袒有地位的人。
+制度時，則國俗可化，而民從制|法家|儒家|道家|墨家|商鞅的主張，用制度治理國家。107 學測考過這一段。
+# 題辭：祝賀和哀悼|這時候用哪個題辭才適合？
+祝賀朋友結婚|天作之合|弄璋之喜|杏林春暖|駿業肇興|也可以用「鳳凰于飛」「鸞鳳和鳴」。
+祝賀人家生兒子|弄璋之喜|弄瓦之喜|于歸之喜|喬遷之喜|璋是玉器，古人給男孩玩。
+祝賀人家生女兒|弄瓦之喜|弄璋之喜|于歸之喜|喬遷之喜|瓦是紡織用的工具。也可以用「明珠入掌」。
+祝賀人家嫁女兒|于歸之喜|弄瓦之喜|弄璋之喜|喬遷之喜|于歸是女子出嫁。
+祝賀人家搬新家|喬遷之喜|于歸之喜|弄璋之喜|駿業肇興|也可以用「鶯遷喬木」「里仁為美」。
+祝賀商店開幕|駿業肇興|妙手回春|天作之合|音容宛在|肇是開始。也可以用「大展鴻圖」。
+感謝醫生|妙手回春|春風化雨|駿業肇興|音容宛在|也可以用「杏林春暖」「仁心仁術」。
+感謝老師|春風化雨|妙手回春|杏林春暖|駿業肇興|杏林是醫生，杏壇才是老師。
+祝長輩生日|壽比南山|音容宛在|駕鶴西歸|福壽全歸|後面三個都是喪事用的，千萬不能用錯。
+用在喪禮，懷念去世的人|音容宛在|松鶴延齡|壽比南山|鳳凰于飛|聲音和容貌好像還在。
+# 稱謂：叫對人|這個稱呼是指誰？
+令尊|對方的父親|自己的父親|對方的兒子|自己的老師|「令」用在對方的親人。
+令堂|對方的母親|自己的母親|對方的女兒|對方的家|「令」用在對方的親人。
+令嬡|對方的女兒|自己的女兒|對方的妻子|對方的母親|也寫成「令愛」。
+家嚴|自己的父親|對方的父親|自己的老師|自己的哥哥|「家」用在自己活著的長輩。
+家慈|自己的母親|對方的母親|自己的姊姊|自己的祖母|父親嚴格、母親慈愛，叫嚴父慈母。
+先妣|自己去世的母親|自己去世的父親|自己的妻子|自己的姊姊|「先」用在去世的長輩。先考是去世的父親。
+舍弟|自己的弟弟|對方的弟弟|去世的弟弟|自己的學生|「舍」用在自己的晚輩或比自己小的親人。
+犬子|自己的兒子|對方的兒子|自己的狗|頑皮的小孩|謙虛的說法，只能稱自己的兒子。
+書信開頭用「膝下」，是寫給誰？|父母或祖父母|老師|同學|學弟妹|寫給父母用「膝下」或「膝前」。
+書信開頭用「函丈」，是寫給誰？|老師|父母|同學|學弟妹|寫給老師也可以用「壇席」。
+# 年齡和時間|這個詞是指什麼時候？
+弱冠|男子二十歲|男子十五歲|男子三十歲|男子四十歲|古代男子二十歲行冠禮。冠念 ㄍㄨㄢˋ。
+而立|三十歲|二十歲|四十歲|五十歲|《論語》：「三十而立。」
+不惑|四十歲|三十歲|五十歲|六十歲|《論語》：「四十而不惑。」
+知天命|五十歲|四十歲|六十歲|七十歲|《論語》：「五十而知天命。」
+及笄|女子十五歲|女子十三歲|女子二十歲|女子三十歲|笄是髮簪，古代女子十五歲把頭髮盤起來。
+豆蔻年華|女子十三、四歲|女子二十歲|女子三十歲|女子七、八歲|出自杜牧的詩：「豆蔻梢頭二月初。」
+古稀|七十歲|六十歲|八十歲|一百歲|杜甫的詩：「人生七十古來稀。」
+朔|農曆每月初一|農曆每月十五|農曆每月最後一天|農曆每月十六|這天看不到月亮。
+望|農曆每月十五|農曆每月初一|農曆每月最後一天|農曆每月初十|月亮最圓的一天。隔天叫「既望」。
+子時|晚上十一點到凌晨一點|中午十一點到下午一點|早上五點到七點|晚上七點到九點|一個時辰是兩個小時。中午是午時。
+# 節日和科舉|說的是什麼？
+爆竹聲中一歲除|春節|元宵節|端午節|中秋節|王安石〈元日〉。放鞭炮，除舊迎新。
+去年元夜時，花市燈如晝|元宵節|春節|七夕|重陽節|花市的燈像白天一樣亮。
+借問酒家何處有？牧童遙指杏花村|清明節|端午節|重陽節|冬至|前面是「清明時節雨紛紛」。
+金風玉露一相逢，便勝卻人間無數|七夕|中秋節|元宵節|清明節|秦觀寫牛郎和織女相會。
+但願人長久，千里共嬋娟|中秋節|七夕|元宵節|重陽節|蘇軾〈水調歌頭〉。嬋娟指月亮。
+遙知兄弟登高處，遍插茱萸少一人|重陽節|清明節|中秋節|端午節|王維的詩。重陽節有登高、插茱萸的習俗。
+科舉殿試第一名|狀元|榜眼|探花|秀才|第二名是榜眼，第三名是探花。
+科舉鄉試考上的人|舉人|秀才|進士|狀元|秀才 → 舉人 → 進士，一關比一關難。
+古代說「左遷」|降職|升官|搬家|退休|古代以右邊為尊，左遷就是降職。
+古代說「致仕」|退休|當官|升官|考上科舉|把官職還給皇帝，就是退休。
+</script>
+<!-- ===== 題目回報：和單字動物所用同一份試算表，「詞性」欄會寫「國文・分區」。「改成」欄可以直接改國文題：寫一句話＝換掉說明；寫「答案：○○」＝換掉正確答案。改成空白 "" 就不會顯示回報按鈕 ===== -->
+<script>
+const REPORT_URL = "https://script.google.com/macros/s/AKfycbzpxsIA9mi3iIZ3RaE4D7c57o_bZS2RcNM57slFZhjnb0iNz465lZusvzObKi2uIqtq/exec";
+</script>
+
+<!-- ===== 介面邏輯 ===== -->
+<script>
+// ---------- 讀題庫 ----------
+const lines = id => document.getElementById(id).textContent.split('\n').map(x => x.trim()).filter(Boolean);
+const ZONES = [], ITEMSQ = {};          // ITEMSQ：題目代號 → 題目
+lines('bank').forEach(ln => {
+  if(ln.startsWith('## ')){ const [k,t,spec,d,ask] = ln.slice(3).split('|'); ZONES.push({k,t,spec,d,ask,groups:[]}); return; }
+  const z = ZONES[ZONES.length-1];
+  if(ln.startsWith('# ')){ const [t,ask] = ln.slice(2).split('|'); z.groups.push({t, ask: ask || z.ask, ids:[]}); return; }
+  const g = z.groups[z.groups.length-1], f = ln.split('|'), id = z.k + ':' + f[0];
+  ITEMSQ[id] = z.k === 'idiom'
+    ? {id, z, g, q:f[0], a:f[1], sent:f[2], note:f[3] || '', no:(f[4] || '').split(',').filter(Boolean)}
+    : {id, z, g, q:f[0], a:f[1], d:f.slice(2,5), note:f[5] || ''};
+  g.ids.push(id);
+});
+const Q = id => ITEMSQ[id];
+Object.values(ITEMSQ).forEach(it => { it.o = {a: it.a, note: it.note, d: it.d}; });
+const ALL = Object.keys(ITEMSQ);
+const STORE = 'pawChinese.v1';          // 沿用舊版的名稱，練習紀錄才接得上
+const ALLOW = 2;                        // 錯幾題以內算過關
+const $app = document.getElementById('app');
+const $ = id => document.getElementById(id);
+
+// ---------- 儲存 ----------
+const blank = () => ({ pet:'', treats:0, best:{}, known:{}, wrong:[], pets:{}, petCount:0, feeds:{}, owned:{}, wear:{}, buddy:null, reported:{}, repQueue:[], won:{}, open:{}, mate:'', at:'' });
+function load(){ try{ const o = Object.assign(blank(), JSON.parse(localStorage.getItem(STORE)) || {}); o.wrong = o.wrong.filter(id => ITEMSQ[id]); return o; }catch(e){ return blank(); } }
+function save(){ try{ localStorage.setItem(STORE, JSON.stringify(db)); }catch(e){} }
+let db = load();
+// 同時開兩個分頁時，跟著最新的紀錄走
+addEventListener('storage', e => { if(e.key === STORE) db = load(); });
+
+// ---------- 工具 ----------
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const mark = s => esc(s).replace(/「([^」]+)」/g, '「<mark>$1</mark>」').replace(/（([\u3105-\u3129ˊˇˋ˙]+)）/g, '<mark class="zy">$1</mark>');
+const markQ = it => ['sound','shape','classic','grammar'].includes(it.z.k) ? mark(it.q) : esc(it.q);
+// 字形題：把注音換成正確的字
+const whole = it => it.z.k === 'shape' ? it.q.replace(/（.+?）/, it.a) : it.q;
+const wholeHTML = it => it.z.k === 'shape' ? esc(it.q).replace(/（.+?）/, `<mark>${esc(it.a)}</mark>`) : markQ(it);
+const answerText = it => it.z.k === 'shape' ? whole(it) : it.a;
+// ---------- 朗讀（字音題不朗讀，因為電腦語音可能念錯破音字） ----------
+let voice = null;
+function pickVoice(){ try{ const vs = speechSynthesis.getVoices(); voice = vs.find(v=>/zh[-_]TW/i.test(v.lang)) || vs.find(v=>/^zh/i.test(v.lang)) || null; }catch(e){} }
+try{ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }catch(e){}
+function say(text){ try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.replace(/[「」]/g,'').replace(/＿＿/g,'，什麼，')); u.lang='zh-TW'; u.rate=.85; if(voice) u.voice=voice; speechSynthesis.speak(u); }catch(e){} }
+const canSay = it => it.z.k !== 'sound';
+const sayBtn = (t, extra='') => `<button class="speak" data-t="${esc(t)}" aria-label="念給我聽" ${extra}>🔊</button>`;
+document.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if(b) say(b.dataset.t); });
+
+// ---------- 人物畫像（畫布 200×220） ----------
+const INK = '#22313a';
+const P = (d, f) => `<path d="${d}" fill="${f}"/>`;
+const L = (d, c, w=3) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const E = (x, y, rx, ry, f) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}"/>`;
+const both = s => s + `<g transform="matrix(-1 0 0 1 200 0)">${s}</g>`;
+const curls = (c, a) => a.map(([x,y,r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('');
+// 右衽交領：衣襟在觀看者看來像英文字母 y
+const robe = (c, edge, inner='#fff', wide=0) => P(`M${18-wide} 222Q${20-wide} 164 74 152L100 166L126 152Q${180+wide} 164 ${182+wide} 222z`, c)
+  + P('M76 150L100 178L124 150L112 140H88z', inner) + L('M75 152L104 188', edge, 10) + L('M127 151L84 222', edge, 11);
+const head = (skin, w=40) => P('M86 126h28v28q-14 12-28 0z', skin) + `<ellipse cx="100" cy="140" rx="17" ry="5" fill="#000" opacity=".1"/>`
+  + E(100-w, 102, 7, 10, skin) + E(100+w, 102, 7, 10, skin) + P(`M${100-w} 92Q${100-w} 54 100 54T${100+w} 92Q${100+w} 144 100 146T${100-w} 92z`, skin);
+const eyes = (m, o={}) => { const y = o.y || 101, dx = o.dx || 17, b = o.brow || INK, bw = o.bw || 3.5, t = o.tilt || 0;
+  const eye = m === 'happy' ? both(L(`M${100-dx-7} ${y+2}q7-8 14 0`, INK, 3.4))
+    : both((o.big ? E(100-dx, y, 8, 8, '#fff') : '') + E(100-dx, y, o.big ? 4.4 : 4, o.big ? 4.4 : 5, INK) + `<circle cx="${100-dx+1.4}" cy="${y-1.8}" r="1.3" fill="#fff"/>`) + (o.lash && m !== 'happy' ? both(L(`M${100-dx-8} ${y-3}q7-6 14 0`, INK, 2.4)) : '');
+  const up = m === 'think' ? 5 : 0;
+  return eye + L(`M${100-dx-9} ${y-13+t}L${100-dx+8} ${y-14-t}`, b, bw) + L(`M${100+dx-8} ${y-14-t-up}L${100+dx+9} ${y-13+t-up}`, b, bw); };
+const nose = c => L('M100 104q5 9-2 11', c, 2.6);
+const mouth = (m, y=125) => m === 'happy' ? P(`M89 ${y-3}h22q-2 13-11 13t-11-13z`, '#8f2f2c') + P(`M94 ${y+5}q6-4 12 0q-2 5-6 5t-6-5z`, '#e98a80') : m === 'think' ? L(`M94 ${y+1}q6-3 12 1`, '#8f3f38', 3) : L(`M91 ${y}q9 6 18 0`, '#8f3f38', 3);
+const cheek = both('<ellipse cx="72" cy="116" rx="7" ry="4.500" fill="#e8745f" opacity=".35"/>');
+const hair = c => P('M57 98Q50 44 100 44T143 98Q140 76 126 70Q100 78 74 70Q60 76 57 98z', c);
+const bun = (c, tie) => E(100, 38, 15, 13, c) + `<rect x="87" y="45" width="26" height="7" rx="3" fill="${tie}"/>`;
+const peaks = (a, b) => P('M-10 222V120L30 70L62 116L104 52L150 118L176 86L212 130V222z', a) + P('M-10 222V160L46 122L96 164L150 126L212 168V222z', b);
+
+// 鬍子、帽子、道具、背景
+const stache = c => P('M80 120Q90 113 100 118Q110 113 120 120Q110 123 100 121Q90 123 80 120z', c);
+const goatee = c => P('M91 141q9 4 18 0l-4 24q-5 6-10 0z', c);
+const beard = (c, y) => P(`M72 128Q74 ${y-14} 100 ${y}Q126 ${y-14} 128 128Q114 144 100 142Q86 144 72 128z`, c);
+const lips = P('M91 124q5-4 9-1q4-3 9 1q-9 9-18 0z', '#c93a45');
+const stubble = '<g fill="#7a5a44" opacity=".6">' + [[82,130],[90,136],[100,138],[110,136],[118,130],[86,122],[114,122]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="1.4"/>`).join('') + '</g>';
+const futou = P('M58 74Q56 28 88 28Q100 38 112 28Q146 28 142 74Q100 58 58 74z', '#26252d') + both(P('M58 66Q28 62 20 80Q40 82 60 76z', '#26252d'));
+const square = c => P('M62 66L66 22Q100 14 134 22L138 66Q100 52 62 66z', c) + L('M62 64Q100 50 138 64', '#ffffff55', 3);
+const slips = (x, y) => `<g transform="rotate(-10 ${x} ${y})">${[0,1,2,3,4].map(i => `<rect x="${x-29+i*12}" y="${y-24}" width="10" height="50" rx="2" fill="#dcc07e" stroke="#a8843c"/>`).join('')}<path d="M${x-30} ${y-12}h60M${x-30} ${y+12}h60" stroke="#7a4a2d" stroke-width="2.5"/></g>`;
+const book = (x, y, c) => `<g transform="translate(${x} ${y})"><path d="M0-14Q-18-24-38-16V20Q-18 12 0 22z" fill="#fffaf0" stroke="${c}" stroke-width="4"/><path d="M0-14Q18-24 38-16V20Q18 12 0 22z" fill="#fffaf0" stroke="${c}" stroke-width="4"/><path d="M-28-6v16M-18-8v16M18-8v16M28-6v16" stroke="#9aa7a5" stroke-width="2.5"/></g>`;
+const hands = P('M60 200Q100 176 140 200Q142 222 100 222T60 200z', '#eac49c') + P('M44 222Q44 192 76 190L82 222zM156 222Q156 192 124 190L118 222z', '#6f5430');
+const moon = '<circle cx="42" cy="42" r="26" fill="#f6e9b4"/>';
+const waves = P('M-10 160Q20 148 50 160T110 160T170 160T230 160V222H-10z', '#34557f') + L('M-10 176Q20 164 50 176T110 176T170 176T230 176', '#7f9fc4', 2.5);
+const waves2 = P('M-10 120Q40 112 100 120T210 118V222H-10z', '#8fb5ba') + L('M4 150h40M150 140h40M10 180h26M164 172h30', '#d6e8ea', 3);
+const flower = (c, a) => a.map(([x,y,r]) => curls(c, [0,1,2,3,4].map(i => [x + r*Math.sin(i*1.257), y - r*Math.cos(i*1.257), r*.8].map(n => +n.toFixed(1)))) + curls('#f8d84a', [[x,y,r*.5]])).join('');
+const blossom = L('M-6 40Q30 40 50 14M206 70Q176 60 160 30', '#7a5a48', 6) + flower('#f08aa4', [[18,36,8],[42,24,8],[50,6,6],[182,58,8],[164,38,8],[190,92,6],[12,74,6]]);
+const plum = L('M206 20Q170 40 160 84M182 34Q160 26 144 8M-6 90Q20 80 26 40', '#5a3a2a', 6) + flower('#e2506a', [[170,56,7],[150,14,6],[190,30,7],[24,52,7],[10,84,6]]);
+const windowed = '<rect x="126" y="16" width="64" height="86" fill="#fbf6dd" stroke="#8a6a48" stroke-width="7"/>' + L('M158 16v86M126 58h64', '#8a6a48', 4) + P('M0 0h20v222H0z', '#c4b796');
+const tree = L('M24 222V90', '#7a5a3a', 14) + curls('#5f9a5c', [[24,60,36],[-4,84,26],[56,84,24],[20,28,26]]) + curls('#f0b03c', [[14,70,6],[40,52,6],[30,92,6],[4,44,6]]);
+const leaf = L('M150 218Q150 190 166 170', '#7a5a3a', 4) + P('M166 172Q190 160 188 132Q160 140 166 172zM158 190Q132 184 130 160Q154 162 158 190z', '#5f9a5c') + curls('#f0b03c', [[168,190,6],[178,184,6]]);
+const fan = P('M150 214L112 172A56 56 0 0 1 188 172z', '#fff6e0') + L('M150 214L112 172A56 56 0 0 1 188 172L150 214M150 214L130 160M150 214V156M150 214L170 160', '#a8843c', 2.5) + curls('#f08aa4', [[140,172,4],[160,170,4],[150,164,3]]);
+const wall = P('M0 0h200v222H0z', '#d8dfd8') + L('M0 40h200M0 80h200M0 120h200M0 160h200M50 0v40M130 0v40M20 40v40M90 40v40M170 40v40M50 80v40M150 80v40M20 120v40M180 120v40', '#b9c6bf', 3);
+const mum = (x, y, k=1) => `<g transform="translate(${x} ${y}) scale(${k})">${Array.from({length:14}, (_, i) => `<ellipse cx="0" cy="-12" rx="3.6" ry="9" fill="${i%2 ? '#f0b52c' : '#f8cf4a'}" transform="rotate(${i*25.7})"/>`).join('')}<circle r="6" fill="#d98a1e"/></g>`;
+const mums = mum(28,40,1.3) + mum(174,36,1.2) + mum(16,100,1) + mum(186,96,1);
+const mumsLow = mum(24,150,1) + mum(12,186,1.1) + mum(44,178,.9);
+const PEOPLE = {
+  guide: { n:'阿墨', bg:'#cfe3dd', back:peaks('#9cc7ba','#7fb3a6'), d:m => robe('#4a7fa5','#22313a')
+    + head('#f6d3b3', 42) + P('M56 96Q50 46 100 46T144 96Q136 78 120 76L112 66L100 78L88 66L80 76Q64 78 56 96z', '#2b2a30') + both(E(62, 46, 16, 15, '#2b2a30') + '<rect x="58" y="56" width="14" height="6" rx="3" fill="#c23b2e" transform="rotate(-38 65 59)"/>')
+    + eyes(m) + nose('#d99b78') + mouth(m) + cheek + P('M126 110q9-4 9 4t-9 4q-5-4 0-8z', '#22313a') },
+  // ---- 燭之武退秦師 ----
+  zhu: { n:'燭之武', bg:'#22385a', back:P('M118 0h90v222h-90z','#6f7784') + L('M118 34h90M118 70h90M118 106h90M118 142h90M150 0v34M180 34v36M146 70v36M178 106v36','#59616e',3) + P('M112 0h100v14H112z','#59616e') + E(40,38,18,18,'#f3e6b0') + L('M150 0V150Q150 176 132 180','#d8b878',6),
+    d:m => robe('#8a7f6a','#5b5242') + L('M36 178Q90 214 150 172','#d8b878',7) + head('#e9c39d') + hair('#eef0ee') + bun('#eef0ee','#5b5242')
+    + L('M80 82q20-5 40 0M86 76q14-3 28 0','#cf9f78',2) + eyes(m,{brow:'#fff',bw:6,tilt:3}) + both(L('M66 104l-5-3M66 109l-6 2','#cf9f78',2)) + nose('#c98f68')
+    + P('M66 112Q64 176 100 206Q136 176 134 112Q124 118 116 116Q100 110 84 116Q76 118 66 112z','#f7f8f6') + L('M84 140Q86 168 98 186M116 140Q114 168 102 186','#d5dad8',2.5) + mouth(m,124) },
+  qin: { n:'秦穆公', bg:'#b98b2f', back:peaks('#cfa347','#a87a22'), d:m => robe('#26262e','#c23b2e','#fff',4) + L('M40 190q12-10 24 0t24 0M136 206q10-8 20 0','#c9a227',3)
+    + head('#ecc7a0') + hair('#23222a') + P('M66 60Q100 44 134 60L130 34H70z','#23222a') + P('M44 24H156L166 36H34z','#33323c') + L('M34 36H166','#c9a227',3)
+    + [46,58,70,130,142,154].map(x => L(`M${x} 38V66`,'#c9a227',1.2) + curls('#d9553f',[[x,46,2.6],[x,66,2.6]]) + curls('#4fa08c',[[x,56,2.6]])).join('')
+    + eyes(m,{bw:5}) + nose('#c98f68') + P('M78 119Q90 112 100 118Q110 112 122 119Q112 124 100 122Q88 124 78 119z','#23222a') + mouth(m,129) + P('M88 140q12 6 24 0l-4 26q-8 8-16 0z','#23222a') },
+  zheng: { n:'鄭文公', bg:'#c9d8b4', back:peaks('#a5c08a','#86a86c'), d:m => robe('#4d8a62','#2d5a3e') + head('#f0cba6') + hair('#33292a') + bun('#33292a','#c9a227') + P('M88 40V14Q100 6 112 14V40z','#2d5a3e') + L('M80 38L122 32','#c9a227',4)
+    + eyes(m,{tilt:5}) + nose('#cf9670') + both(L('M96 118q-10 0-16 6','#33292a',3.5)) + mouth(m === 'normal' ? 'think' : m, 128) + P('M94 141h12l-6 14z','#33292a') + P('M150 96q-8 12 0 16q8-4 0-16z','#9fd3ea') },
+  // ---- 鴻門宴 ----
+  liang: { n:'張良', bg:'#d9e4ee', back:P('M0 0h34v222H0zM166 0h34v222h-34z','#a9c0d4') + L('M34 0V222M166 0V222','#86a3bd',4), d:m => robe('#3f78a8','#1f4666') + head('#f5d2b2', 38) + hair('#26252d')
+    + P('M64 62Q66 24 100 22T136 62Q118 54 100 56T64 62z','#1f4666') + L('M84 26V56M100 22V56M116 26V56','#3f78a8',2.5) + eyes(m) + nose('#d99b78') + both(L('M97 118q-8 1-13 7','#26252d',2.4)) + mouth(m,126) + L('M100 140v14','#26252d',4)
+    + [[138,196],[164,186]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r="13" fill="none" stroke="#f4f7ee" stroke-width="9"/><circle cx="${x}" cy="${y}" r="17.500" fill="none" stroke="#b9cdb4" stroke-width="1.500"/>`).join('') },
+  kuai: { n:'樊噲', bg:'#c9553c', back:P('M0 0L70 222H0zM200 0L130 222H200z','#b04530'), d:m => robe('#6a4a34','#3a2a20','#e2b48c',14) + head('#dba277', 46) + curls('#241d1c',[[56,112,11],[60,130,13],[72,146,14],[88,154,14],[104,156,14],[120,150,14],[134,138,13],[142,122,12],[144,108,9]])
+    + P('M50 96Q44 40 100 40T150 96Q146 74 128 70L72 70Q54 76 50 96z','#241d1c') + curls('#241d1c',[[70,42,11],[88,34,12],[108,33,12],[128,41,11]]) + P('M52 68Q100 54 148 68L149 80Q100 66 51 80z','#c23b2e')
+    + eyes(m,{big:1,bw:8,tilt:-4,dx:19}) + P('M92 104q8-6 16 0q6 10-8 11t-8-11z','#c98960') + P('M76 121Q88 112 100 118Q112 112 124 121Q112 126 100 123Q88 126 76 121z','#241d1c') + mouth(m,131)
+    + '<circle cx="28" cy="196" r="36" fill="#8d6a3c" stroke="#5c4224" stroke-width="5"/><circle cx="28" cy="196" r="11" fill="#c9a227"/>' + P('M136 200Q138 168 168 170Q192 176 184 200Q176 220 150 216z','#e0847a') + P('M148 206Q150 184 168 184Q178 188 174 200Q166 210 148 206z','#f3b3a6') + L('M140 212L122 220','#f7efe0',9) },
+  yu: { n:'項羽', bg:'#5d2b36', back:P('M0 60Q50 20 100 60T200 60V0H0z','#7a3a46') + L('M18 222V40M182 222V40','#c9a227',5), d:m => robe('#7d2230','#c9a227','#fff',10) + both(P('M6 200Q8 158 56 156L66 178Q40 186 38 214z','#4a4f5c') + L('M16 190q20-20 42-20M20 204q16-16 28-20','#c9a227',2.5)) + L('M60 206h80M56 218h88','#4a4f5c',8)
+    + head('#e3b288', 43) + P('M54 104Q46 42 100 42T147 104L138 78Q100 64 62 78z','#1f1b20') + P('M88 44Q84 14 100 6Q116 14 112 44z','#c9a227') + P('M100 12Q124-14 156 6Q130 8 118 30z','#d9382e') + L('M62 76Q100 62 138 76','#c9a227',6)
+    + eyes(m,{bw:7.5,tilt:-5,dx:18}) + nose('#c08050') + both(P('M57 104Q60 134 80 142Q66 124 66 104z','#1f1b20')) + P('M80 119Q90 113 100 118Q110 113 120 119L122 124Q110 121 100 122Q90 121 78 124z','#1f1b20') + mouth(m,130) + P('M90 142q10 5 20 0l-6 14h-8z','#1f1b20')
+    + P('M132 176h38q-2 24-14 26v10h10v7h-30v-7h10v-10q-12-2-14-26z','#c9a227') },
+  // ---- 虬髯客傳 ----
+  jing: { n:'李靖', bg:'#bcd9d6', back:peaks('#8fc0ba','#6ea8a2'), d:m => robe('#2f7f86','#1a4c55') + head('#f3cda9', 40) + P('M57 92Q56 66 72 62H128Q144 66 143 92Q138 78 128 74H72Q62 78 57 92z','#26252d') + P('M58 74Q56 30 88 30Q100 38 112 30Q146 30 142 74Q100 60 58 74z','#26252d') + P('M58 74Q100 58 142 74L142 66Q100 50 58 66z','#3c3b46') + both(P('M58 66Q30 62 24 80Q42 82 60 76z','#26252d'))
+    + eyes(m,{bw:5,tilt:-2}) + nose('#d39a72') + mouth(m) + '<g transform="rotate(-18 150 190)"><rect x="112" y="176" width="78" height="26" rx="4" fill="#f4ead0"/><rect x="106" y="172" width="9" height="34" rx="4" fill="#7a4a2d"/><rect x="187" y="172" width="9" height="34" rx="4" fill="#7a4a2d"/><path d="M138 176v26M146 176v26" stroke="#c23b2e" stroke-width="4"/></g>' },
+  hong: { n:'紅拂女', bg:'#e6d3e6', back:'<circle cx="100" cy="92" r="82" fill="#f3e6ef"/>', d:m => E(100,92,52,54,'#2a2430') + robe('#7a4f9c','#d8b1dc') + head('#fbdcc4', 37) + P('M60 100Q54 46 100 46T140 100Q138 74 100 62Q62 74 60 100z','#2a2430') + both(P('M100 50Q70 54 66 24Q74 2 92 12Q104 24 100 50z','#2a2430'))
+    + L('M58 38L78 30M142 38L122 30','#c9a227',4) + curls('#d9382e',[[56,40,5],[144,40,5]]) + curls('#f3c94b',[[100,46,5]]) + eyes(m,{lash:1,bw:2.6}) + nose('#e0a585') + (m === 'happy' ? mouth(m) : P('M91 124q5-4 9-1q4-3 9 1q-9 9-18 0z','#c93a45')) + cheek + P('M100 72l4 6l-4 6l-4-6z','#d9382e')
+    + L('M168 222L150 150','#7a4a2d',6) + P('M150 152Q120 128 128 92Q138 108 142 112Q140 92 152 80Q154 102 160 110Q166 98 176 96Q178 130 156 154z','#d9382e') + L('M150 146Q138 124 136 110M153 146Q152 120 152 98M155 146Q164 126 170 112','#a82a24',2.2) },
+  qiu: { n:'虬髯客', bg:'#e3c07a', back:peaks('#d0a452','#b88a3a'), d:m => robe('#5a4636','#2f241c','#e6bb92',12) + P('M20 222Q20 168 72 154L84 172Q54 186 52 222z','#8a6a48') + curls('#a83a20',[[52,84,14],[50,104,14],[148,84,14],[150,104,14],[62,60,16],[82,46,17],[102,41,17],[122,47,17],[139,62,16]])
+    + head('#e0ac80', 43) + P('M60 82Q64 58 100 58T140 82Q120 72 100 74T60 82z','#a83a20') + curls('#c24a28',[[58,118,12],[60,136,14],[66,154,15],[80,166,16],[98,172,17],[116,168,16],[132,156,15],[140,138,14],[143,120,12],[76,140,12],[124,140,12],[90,152,13],[110,152,13]])
+    + ['M58 134q8-8 10 2t-6 6','M72 160q10-8 12 2t-8 6','M96 168q10-8 12 2t-8 6','M120 160q10-8 12 2t-8 6','M134 134q8-8 10 2t-6 6'].map(d => L(d,'#8a2a14',2.6)).join('')
+    + eyes(m,{bw:7.5,brow:'#a83a20',tilt:-3,dx:18}) + nose('#c08050') + P('M70 122Q86 110 100 118Q114 110 130 122Q114 128 100 123Q86 128 70 122z','#a83a20') + mouth(m,132) + E(160,206,24,20,'#6b4426') + L('M146 190Q160 176 174 190','#3f2817',5) + L('M140 204h40','#c9a227',3) },
+  // ---- 大同與小康 ----
+  kong: { n:'孔子', bg:'#d8cfa8', back:peaks('#bfb585','#a59a68'), d:m => robe('#8a6a3c','#4a3620','#fff',4) + head('#eac49c',42) + hair('#4a4342') + bun('#4a4342','#8a6a3c') + L('M80 40L120 34','#c9a227',4) + eyes(m,{bw:5.5,brow:'#4a4342',tilt:2}) + nose('#c98f68') + stache('#4a4342') + mouth(m,126) + beard('#4a4342',190) + L('M92 150Q92 168 98 180M108 150Q108 168 102 180','#6f6664',2) + hands },
+  ziyou: { n:'言偃（子游）', bg:'#cfe0ea', back:P('M0 150H200V222H0z','#a9c6d6') + L('M30 0V150M170 0V150','#8fb2c6',9), d:m => robe('#5f8f74','#33584a') + head('#f5d2b0',39) + hair('#2a2830') + bun('#2a2830','#5f8f74') + eyes(m) + nose('#d99b78') + mouth(m) + slips(140,186) },
+  // ---- 諫逐客書 ----
+  si: { n:'李斯', bg:'#c8b79a', back:P('M0 0h200v60H0z','#b3a080') + L('M40 60V222M160 60V222','#a08c6a',6), d:m => robe('#34495e','#1f2d3a') + head('#edc8a2',39) + hair('#29272e') + P('M80 50Q76 16 100 14Q124 16 120 50z','#1f2d3a') + L('M74 42H126','#c9a227',4) + eyes(m,{tilt:-2}) + nose('#cf9670') + stache('#29272e') + mouth(m,126) + goatee('#29272e') + slips(46,188) + L('M168 206L152 160','#7a4a2d',5) + P('M154 166Q142 156 146 142Q158 150 160 162z','#29272e') },
+  zheng2: { n:'秦王（後來的秦始皇）', bg:'#3b3a44', back:P('M0 222V90L100 30L200 90V222z','#4b4a57') + L('M0 90L100 30L200 90','#c9a227',4), d:m => robe('#17171d','#c9a227','#c23b2e',10) + L('M34 196q14-14 28 0t28 0M140 204q12-10 24 0','#c9a227',3) + head('#e6bd92',41) + hair('#1d1b22') + P('M66 60Q100 44 134 60L130 34H70z','#1d1b22') + P('M42 24H158L168 36H32z','#17171d') + L('M32 36H168M42 24H158','#c9a227',2.5) + [44,56,68,132,144,156].map(x => L(`M${x} 38V70`,'#c9a227',1.2) + curls('#e8e2d0',[[x,46,2.6],[x,58,2.6],[x,70,2.6]])).join('') + eyes(m,{bw:6.5,tilt:-5}) + nose('#c08050') + stache('#1d1b22') + mouth(m,127) + goatee('#1d1b22') },
+  // ---- 出師表 ----
+  liang2: { n:'諸葛亮', bg:'#cddccf', back:peaks('#aac7ae','#8bb092'), d:m => robe('#f2f0e4','#5a7d8c','#d8e4e6') + head('#f3cfaa',39) + hair('#2b2930') + P('M62 62Q60 18 100 16T138 62Q118 52 100 54T62 62z','#5a7d8c') + L('M78 24Q80 40 76 56M92 18V54M108 18V54M122 24Q120 40 124 56','#8fb0ba',3) + eyes(m) + nose('#d39a72') + stache('#2b2930') + mouth(m,126) + goatee('#2b2930') + L('M150 222L144 186','#7a4a2d',6) + [-44,-26,-8,10,28,46].map(a => `<g transform="rotate(${a} 145 190)"><path d="M145 190Q132 160 145 128Q158 160 145 190z" fill="#fff" stroke="#b8c4c0" stroke-width="1.6"/><path d="M141 146q4-8 4-18q2 10 4 18z" fill="#3a4448"/></g>`).join('') },
+  chan: { n:'劉禪', bg:'#ead9a6', back:P('M20 0h22v222H20zM158 0h22v222h-22z','#c23b2e') , d:m => robe('#d9a32c','#a8432c') + head('#fbdcbc',45) + hair('#2b2830') + bun('#2b2830','#c9a227') + P('M86 34L90 12L100 24L110 12L114 34z','#c9a227') + eyes(m,{bw:3,tilt:2,y:103}) + nose('#e0a585') + mouth(m,128) + cheek },
+  bei: { n:'劉備', bg:'#bcd0d9', back:P('M-10 222V120Q40 100 100 128T210 116V222z','#eaf2f4') + curls('#fff',[[24,30,4],[60,60,3],[160,26,4],[184,72,3],[36,92,3],[142,80,3],[108,20,3]]), d:m => robe('#4f7a4a','#2d4a2c','#fff',4) + head('#efc9a2',41) + both(E(56,106,9,17,'#efc9a2')) + hair('#2a272c') + bun('#2a272c','#c9a227') + eyes(m,{bw:4.5,tilt:3}) + nose('#cf9670') + stache('#2a272c') + mouth(m,126) + goatee('#2a272c') + P('M18 222Q26 168 60 158L70 172Q48 188 46 222z','#8a3a34') },
+  // ---- 桃花源記 ----
+  yuren: { n:'漁人', bg:'#f6d5dc', back:blossom, d:m => robe('#6f8f9a','#3d5862') + head('#dda77a',40) + hair('#33292a') + P('M18 70Q60 18 100 10Q140 18 182 70Q100 50 18 70z','#d9b468') + L('M40 60Q80 24 100 12Q120 24 160 60M66 54Q88 28 100 12Q112 28 134 54','#a8843c',2) + eyes(m,{bw:4.5}) + nose('#b87a52') + stubble + mouth(m) + L('M160 222L184 60','#7a5a34',6) + L('M184 60Q196 90 190 130','#fff',1.6) },
+  laoren: { n:'桃源老人', bg:'#dbe8c4', back:blossom + P('M0 180H200V222H0z','#a9c98a'), d:m => robe('#a88a5c','#6b5432') + head('#eec6a0',41) + P('M57 98Q54 64 70 58Q58 78 60 100zM143 98Q146 64 130 58Q142 78 140 100z','#f2f2ee') + bun('#f2f2ee','#6b5432') + L('M82 74q18-5 36 0','#d3a27c',2) + eyes(m,{brow:'#fff',bw:6,tilt:3}) + nose('#cf9670') + cheek + beard('#f7f8f6',194) + mouth(m,124) + P('M136 180h34l-4 26q-13 8-26 0z','#7a4a2d') + E(153,180,17,5,'#e9d9a0') },
+  // ---- 師說 ----
+  yu2: { n:'韓愈', bg:'#d3c3dc', back:P('M0 0h200v222H0z','#c6b4d2') + L('M20 20h160M20 200h160','#a792b8',4), d:m => robe('#7a3f56','#4a2434','#fff',8) + head('#efc8a0',44) + futou + eyes(m,{bw:6}) + nose('#cf9670') + stache('#2b272c') + mouth(m,127) + P('M66 124Q76 158 100 172Q124 158 134 124Q118 144 100 142Q82 144 66 124z','#2b272c') + book(152,194,'#1f5f8b') },
+  pan: { n:'李蟠', bg:'#d6e6d2', back:peaks('#b6d1b0','#96b98f'), d:m => robe('#3f8a86','#235653') + head('#fbdcbc',41) + hair('#2a2830') + bun('#2a2830','#c23b2e') + eyes(m) + nose('#e0a585') + mouth(m) + cheek + book(100,196,'#c23b2e') },
+  // ---- 赤壁賦 ----
+  shi: { n:'蘇軾', bg:'#1f3356', back:moon + waves, d:m => robe('#b9c6c4','#51666c') + head('#f0caa2',42) + hair('#2a282f') + P('M64 60V20H136V60Q100 48 64 60z','#23232b') + P('M56 62V34H70V58zM144 62V34H130V58z','#34343f') + eyes(m,{bw:5}) + nose('#cf9670') + stache('#2a282f') + mouth(m,126) + curls('#2a282f',[[74,136,4],[84,144,5],[116,144,5],[126,136,4]]) + beard('#2a282f',178) + P('M136 184h30q-2 18-15 18t-15-18z','#6fb0a0') + E(151,184,15,4,'#f6e6b0') },
+  ke: { n:'吹洞簫的客人', bg:'#2a4468', back:moon + waves, d:m => robe('#5b6fa0','#33426b') + head('#f5d2b0',39) + hair('#2a2830') + bun('#2a2830','#5b6fa0') + eyes(m,{tilt:4}) + nose('#d99b78') + (m === 'happy' ? mouth(m,127) : mouth('normal',127)) + `<g transform="rotate(20 130 170)"><rect x="124" y="126" width="12" height="96" rx="5" fill="#b98a3a"/><path d="M130 142v.1M130 158v.1M130 174v.1M130 190v.1" stroke="#5c4224" stroke-width="5" stroke-linecap="round"/></g>` },
+  // ---- 項脊軒志 ----
+  gui: { n:'歸有光', bg:'#d9d2bd', back:windowed, d:m => robe('#5c7f9a','#33506a') + head('#f3cfaa',39) + hair('#2a282f') + square('#23232b') + eyes(m,{tilt:3}) + nose('#d39a72') + stache('#2a282f') + mouth(m,126) + goatee('#2a282f') + leaf },
+  zumu: { n:'祖母（大母）', bg:'#e6cfc0', back:windowed, she:1, d:m => robe('#7d5a78','#4f3450') + head('#efc9a6',40) + P('M57 98Q50 44 100 44T143 98Q138 72 100 64Q62 72 57 98z','#e6e6e4') + bun('#e6e6e4','#4f3450') + L('M76 40L126 32','#c9a227',4) + L('M84 78q16-4 32 0','#d3a27c',2) + eyes(m,{brow:'#cfcfcc',bw:3.5,tilt:3}) + both(L('M66 106l-5-2M67 111l-6 3','#d3a27c',2)) + nose('#cf9670') + mouth(m) + cheek + '<rect x="142" y="130" width="17" height="80" rx="5" fill="#f3ead2" stroke="#c4b48c" stroke-width="2" transform="rotate(12 150 170)"/>' },
+  wei: { n:'妻子', bg:'#dbe6cf', back:tree, she:1, d:m => robe('#d08a94','#94505c') + head('#fbdcc4',38) + P('M60 100Q54 44 100 44T140 100Q136 72 100 62Q64 72 60 100z','#2a2430') + P('M78 50Q70 22 100 18T122 50Q100 40 78 50z','#2a2430') + curls('#f7f3e6',[[124,42,5],[132,48,4]]) + eyes(m,{lash:1,bw:2.6}) + nose('#e0a585') + (m === 'happy' ? mouth(m) : lips) + cheek + book(100,198,'#4d8a62') },
+  // ---- 晚遊六橋待月記 ----
+  yuan: { n:'袁宏道', bg:'#c9dfe6', back:'<circle cx="152" cy="42" r="24" fill="#fbf0c4"/>' + blossom, d:m => robe('#7fa36a','#46683a') + head('#f5d2b0',40) + hair('#2a282f') + square('#46683a') + eyes(m) + nose('#d99b78') + stache('#2a282f') + mouth(m,126) + fan },
+  tao: { n:'陶石簣', bg:'#eadfe8', back:plum, d:m => robe('#6d6a94','#3f3d60') + head('#eec6a0',42) + hair('#3a3436') + square('#23232b') + eyes(m,{bw:5}) + nose('#cf9670') + stache('#3a3436') + mouth(m === 'normal' ? 'happy' : m,126) + goatee('#3a3436') + L('M150 222Q156 190 176 160','#5a3a2a',5) + curls('#e2506a',[[176,160,7],[164,176,7],[158,194,6],[178,178,5]]) },
+  // ---- 勞山道士 ----
+  wang: { n:'王生', bg:'#cddbd6', back:wall, d:m => robe('#c98a3c','#80521c') + head('#f7d5b4',40) + hair('#2a2830') + bun('#2a2830','#c23b2e') + eyes(m,{tilt:3}) + nose('#d99b78') + mouth(m) + (m === 'happy' ? '' : '') + E(124,70,13,9,'#e2877a') + E(121,67,4,2.6,'#f6b8ac') + L('M132 56l5-9M140 64l9-4','#c23b2e',3) + L('M24 222L44 150','#8a5a34',8) + P('M30 158L58 136L64 160L48 168z','#8c979c') },
+  daoshi: { n:'勞山道士', bg:'#24375a', back:moon + peaks('#35507a','#2c4468'), d:m => robe('#4f6f8f','#24303f') + head('#efc8a0',39) + hair('#dfe3e2') + P('M72 50Q74 20 100 14Q126 20 128 50Q100 40 72 50z','#24303f') + '<circle cx="100" cy="34" r="8" fill="#fff"/><path d="M100 26a8 8 0 0 1 0 16a4 4 0 0 1 0-8a4 4 0 0 0 0-8z" fill="#22313a"/>' + eyes(m,{brow:'#eef0ee',bw:5}) + nose('#cf9670') + stache('#eef0ee') + mouth(m,127) + beard('#eef0ee',200) + L('M168 222L156 170','#7a4a2d',5) + P('M156 172Q136 166 132 200Q146 190 150 206Q156 186 162 178z','#fff') },
+  // ---- 勸和論 ----
+  xi: { n:'鄭用錫', bg:'#e2c9a4', back:P('M0 222V120Q50 60 100 120T200 120V222z','#c9553c') + P('M0 222V136Q50 76 100 136T200 136V222z','#e0b98a'), d:m => robe('#2f4f7f','#1b2f4f','#2f4f7f',4) + P('M76 152Q100 166 124 152L122 140H78z','#e8edf2') + '<rect x="78" y="176" width="44" height="40" rx="3" fill="#c9a227"/><path d="M84 206q8-18 16-8t16-10" fill="none" stroke="#1b2f4f" stroke-width="4"/>' + curls('#c23b2e',[[74,162,4],[82,168,4],[118,168,4],[126,162,4]]) + head('#eec6a0',42) + P('M56 80Q60 58 100 58T144 80L148 68Q140 40 100 38T52 68z','#23232b') + P('M66 54Q80 26 100 24T134 54Q100 44 66 54z','#a8322a') + curls('#c9a227',[[100,22,6]]) + eyes(m,{bw:5,tilt:3}) + nose('#cf9670') + stache('#4a4342') + mouth(m,127) + goatee('#4a4342') },
+  zixia: { n:'子夏', bg:'#d5dfc6', back:P('M0 150H200V222H0z','#b9c9a2') + L('M30 0V150M170 0V150','#a5b88c',9), d:m => robe('#a8553c','#6b3120') + head('#f3cfaa',40) + hair('#2a2830') + bun('#2a2830','#a8553c') + eyes(m,{bw:4.5}) + nose('#d39a72') + stache('#2a2830') + mouth(m,126) + slips(58,190) },
+  // ---- 鹿港乘桴記 ----
+  hong2: { n:'洪繻', bg:'#bfd3d6', back:'<circle cx="150" cy="46" r="20" fill="#f3d9a0"/>' + waves2, d:m => robe('#4a4a58','#2b2b36','#4a4a58') + P('M78 148Q100 160 122 148L122 140H78z','#e6e8e6') + curls('#2b2b36',[[112,170,3.5],[120,186,3.5],[126,204,3.5]]) + head('#eec6a0',40) + P('M58 80Q56 34 100 32T142 80Q100 66 58 80z','#23232b') + L('M58 78Q100 62 142 78','#4a4a58',6) + curls('#c23b2e',[[100,32,6]]) + L('M100 40V66M80 42Q76 54 76 70M120 42Q124 54 124 70','#3d3d4a',2) + eyes(m,{bw:4.5,tilt:4}) + nose('#cf9670') + stache('#2a282f') + mouth(m === 'normal' ? 'think' : m,127) },
+  // ---- 畫菊自序 ----
+  de: { n:'張李德和', bg:'#f0e3bd', back:mums, she:1, d:m => robe('#6a8fae','#6a8fae','#6a8fae') + P('M80 156Q100 168 120 156L118 138H82z','#86a8c4') + L('M100 160Q104 176 126 184','#33506a',4) + head('#fbdcc4',39) + P('M60 102Q52 44 100 44T140 102Q142 70 112 62Q84 78 66 78Q60 86 60 102z','#2a2430') + E(142,102,11,14,'#2a2430') + eyes(m,{lash:1,bw:2.8}) + nose('#e0a585') + (m === 'happy' ? mouth(m) : lips) + cheek + curls('#f7f3e6',[[60,118,3]]) + L('M160 222L146 160','#a8763c',6) + P('M146 164Q136 152 142 138Q154 146 152 162z','#e0a52a') },
+  yuanming: { n:'陶淵明', bg:'#dfe6cc', back:peaks('#bccfa4','#9db884') + mumsLow, d:m => robe('#9a8a68','#5f5238') + head('#eec6a0',41) + hair('#4a4342') + P('M60 70Q58 30 100 26T140 70Q100 54 60 70z','#e6dfc8') + P('M138 60Q162 66 160 96Q148 84 136 80z','#e6dfc8') + eyes(m,{bw:4.5,brow:'#4a4342'}) + nose('#cf9670') + cheek + stache('#4a4342') + mouth(m === 'normal' ? 'happy' : m,126) + beard('#4a4342',186) + mum(152,186,1.1) + mum(172,204,.8) + L('M152 196L146 222','#4d8a62',4) },
+};
+const portrait = (id, mood='normal', dark) => { const p = PEOPLE[id];
+  return `<svg class="${dark ? 'shade' : ''}" viewBox="0 0 200 220" aria-hidden="true"><g clip-path="url(#frame)"><rect width="200" height="220" fill="${dark ? '#c9d3d0' : p.bg}"/>${dark ? '' : p.back}<g ${dark ? 'class="sil"' : ''} ${mood === 'think' ? 'transform="rotate(-4 100 200)"' : ''}>${p.d(mood)}</g></g></svg>`; };
+const FRAME = '<clipPath id="frame"><rect width="200" height="220" rx="18"/></clipPath>';
+document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${FRAME}</svg>`);
+
+// ---------- 旅程：一篇課文一站，依時代排列 ----------
+// who：過關會遇見的人。intro 認識他｜story 他的故事｜quote 名句｜mean 白話｜by 誰說的
+const STOPS = [
+  {g:'燭之武退秦師', s:'燭', era:'春秋', scene:'秦國和晉國一起包圍鄭國。半夜，一位老人被繩子垂下城牆。', who:[
+    {id:'zhu', intro:'鄭國的老臣，口才很好，年輕時沒有受到重用。', story:['秦、晉兩國包圍鄭國，鄭國快要滅亡了。','鄭文公請燭之武去見秦穆公。他起先推辭，因為年輕時沒被重用，現在又老了。','最後他還是答應了，夜裡用繩子從城牆垂下去，見到秦穆公。','他說：滅了鄭國，得到土地的是晉國，對秦國沒有好處。秦穆公聽完就退兵了。'], quote:'臣之壯也，猶不如人；今老矣，無能為也已。', mean:'我年輕時尚且比不上別人，現在老了，做不了什麼了。', by:'燭之武對鄭文公說'},
+    {id:'zheng', intro:'鄭國的國君。因為從前對晉文公無禮，惹來戰爭。課文裡稱「鄭伯」或「公」。', story:['晉文公還沒當國君時，流亡經過鄭國，鄭文公沒有好好招待他。','後來晉國聯合秦國來攻打，鄭國非常危險。','燭之武推辭時，鄭文公馬上道歉，承認自己沒有早點重用他。','他又說：鄭國滅亡了，對你也不好。燭之武因此答應出城。'], quote:'吾不能早用子，今急而求子，是寡人之過也。', mean:'我沒有早點重用你，現在危急了才來求你，這是我的錯。', by:'鄭文公對燭之武說'},
+    {id:'qin', intro:'秦國的國君，原本和晉國一起包圍鄭國。課文裡稱「秦伯」。', story:['秦國在西邊，鄭國在東邊，中間隔著晉國。','燭之武告訴他：滅了鄭國，秦國很難越過晉國來管理這塊土地。','留下鄭國，秦國的使者經過時，反而有人招待。','秦穆公很高興，和鄭國結盟，留下一些人幫忙防守，自己就退兵了。'], quote:'越國以鄙遠，君知其難也。', mean:'越過別的國家，把遠方當作邊境，您知道這很困難。', by:'燭之武對秦穆公說'}]},
+  {g:'大同與小康', s:'同', era:'先秦', scene:'孔子嘆了一口氣，說起他心中最理想的世界。', who:[
+    {id:'kong', intro:'春秋時代的思想家、教育家，儒家的代表人物。', story:['孔子參加完祭典，走到門樓上，嘆了一口氣。','學生子游問他為什麼嘆氣。','孔子說，從前的人把天下當作大家的，選賢能的人做事，老人、孩子和生病的人都有人照顧。','後來大家只顧自己的家，只好用禮來維持秩序，這就是「小康」。'], quote:'大道之行也，天下為公。', mean:'大道實行的時候，天下是大家共有的。', by:'孔子對子游說'},
+    {id:'ziyou', intro:'孔子的學生，姓言名偃，字子游，擅長文學。', story:['子游陪著老師參加祭典。','他看見老師嘆氣，就開口問原因。','因為他這一問，孔子才說出「大同」和「小康」的道理。','會發現問題、敢開口問，也是很重要的能力。'], quote:'君子何嘆？', mean:'老師，您為什麼嘆氣呢？', by:'言偃對孔子說'}]},
+  {g:'諫逐客書', s:'諫', era:'戰國末', scene:'秦王下令趕走外國來的人，李斯也在名單上。他決定寫一封信。', who:[
+    {id:'si', intro:'楚國人，到秦國當官。課文就是他寫給秦王的信。', story:['秦國下令，把外國來的客卿全部趕走，李斯也要離開。','他寫信告訴秦王：從前幫助秦國變強的人，很多都是外國人。','秦王喜歡外國的珠寶和音樂，卻趕走外國的人才，這樣沒有道理。','秦王看完信就取消命令，李斯後來當上丞相。'], quote:'河海不擇細流，故能就其深。', mean:'大海不嫌棄小水流，所以才能那麼深。', by:'李斯寫給秦王'},
+    {id:'zheng2', intro:'姓嬴名政，後來統一六國，成為秦始皇。', story:['有人告訴秦王，外國來的人大多是來當間諜的。','秦王就下令把客卿都趕走。','讀了李斯的信，他發現趕走人才，等於幫助敵人。','他馬上改變決定，這些人才後來幫他統一天下。'], quote:'今乃棄黔首以資敵國，卻賓客以業諸侯。', mean:'現在拋棄百姓去幫助敵國，拒絕賓客去成就別的諸侯。', by:'李斯勸秦王的話'}]},
+  {g:'鴻門宴', s:'鴻', era:'秦末', scene:'劉邦來向項羽道歉。酒席上，有人拔劍起舞，目標卻是劉邦。', who:[
+    {id:'liang', intro:'劉邦的謀士，冷靜又講義氣。', story:['項伯半夜來找張良，叫他快逃，因為項羽明天要攻打劉邦。','張良認為自己逃走不合道義，把消息告訴劉邦。','宴會上項莊舞劍，想刺殺劉邦，張良趕快出去找樊噲來幫忙。','劉邦逃走後，張良留下來道歉，替他獻上白璧和玉斗。'], quote:'亡去不義，不可不語。', mean:'自己逃走是不合道義的，不能不告訴他。', by:'張良對項伯說'},
+    {id:'kuai', intro:'劉邦的部下，力氣很大，非常勇敢。', story:['樊噲聽說劉邦有危險，拿著劍和盾牌衝進軍營。','他瞪著項羽，生氣到頭髮都豎了起來。','項羽賞他酒和生的豬腿，他站著喝完，把肉放在盾牌上切來吃。','他責備項羽不該殺有功勞的人，項羽一時答不出話來。'], quote:'臣死且不避，卮酒安足辭！', mean:'我連死都不怕，一杯酒哪裡值得推辭！', by:'樊噲對項羽說'},
+    {id:'yu', intro:'楚軍的領袖，兵力最強，卻常常猶豫。課文裡稱「項王」。', story:['項羽聽說劉邦想在關中稱王，氣得要攻打他。','劉邦親自來道歉，項羽就留他一起喝酒。','范增好幾次舉起玉玦，暗示他動手，項羽都沒有回應。','最後劉邦藉口上廁所逃走了，項羽失去了最好的機會。'], quote:'壯士！能復飲乎？', mean:'真是勇士！還能再喝嗎？', by:'項羽對樊噲說'}]},
+  {g:'出師表', s:'表', era:'三國', scene:'諸葛亮要帶兵北伐了。出發前，他放心不下年輕的皇帝。', who:[
+    {id:'liang2', intro:'三國時代蜀漢的丞相，課文的作者。', story:['諸葛亮原本在南陽種田，過著平靜的日子。','劉備三次到草屋拜訪他，他很感動，答應幫忙。','劉備去世前，把國家大事託付給他。','他要出兵北伐，出發前寫了這篇文章，提醒劉禪怎麼治理國家。'], quote:'受任於敗軍之際，奉命於危難之間。', mean:'在打敗仗的時候接下任務，在危險困難的時候接受命令。', by:'諸葛亮在文章裡說自己'},
+    {id:'chan', intro:'劉備的兒子，十七歲就當上皇帝。諸葛亮寫信的對象。', story:['劉備去世後，劉禪接下皇帝的位子，年紀還很輕。','諸葛亮要離開京城去打仗，很不放心他。','信裡提醒他：多聽別人的意見、賞罰要公平、親近好的大臣。','信中一次又一次提到「先帝」，希望他記得父親的心願。'], quote:'親賢臣，遠小人，此先漢所以興隆也。', mean:'親近賢臣，遠離小人，這是前漢興盛的原因。', by:'諸葛亮勸劉禪的話'},
+    {id:'bei', intro:'蜀漢的開國皇帝。課文裡稱「先帝」。', story:['劉備聽說諸葛亮很有才能，親自去草屋拜訪。','他一連去了三次，請教天下大事。','他不嫌棄諸葛亮身分低，非常尊重他。','他還沒有完成統一的心願，就生病去世了。'], quote:'三顧臣於草廬之中，諮臣以當世之事。', mean:'三次到草屋來看我，問我天下大事。', by:'諸葛亮回憶劉備'}]},
+  {g:'桃花源記', s:'桃', era:'東晉', scene:'漁夫划著船，迷了路，眼前忽然出現一片桃花林。', who:[
+    {id:'yuren', intro:'東晉時代武陵的捕魚人，意外發現桃花源。', story:['漁人沿著溪水划船，忘記走了多遠，忽然看見一大片桃花林。','他穿過一個小山洞，看見一個和平快樂的村莊。','住了幾天要離開時，村民請他不要說出去，他卻沿路做記號。','他告訴太守，太守派人跟他去找，卻再也找不到路了。'], quote:'緣溪行，忘路之遠近。忽逢桃花林。', mean:'沿著溪水走，忘了走多遠，忽然遇見一片桃花林。', by:'課文寫漁人的經歷'},
+    {id:'laoren', intro:'住在桃花源裡的老人，熱情又好客。', story:['村裡的人看到漁人都很驚訝，請他到家裡，準備酒、殺雞請客。','他們說，祖先為了躲避秦朝的戰亂才來到這裡，從此沒有再出去。','他們不知道外面有過漢朝，更不用說魏晉了。','漁人離開時，他們請他不要告訴外面的人。'], quote:'不足為外人道也。', mean:'這裡不值得對外面的人說。', by:'桃花源的人對漁人說'}]},
+  {g:'師說', s:'說', era:'唐', scene:'大家都覺得拜老師很丟臉，韓愈偏偏要寫文章稱讚一個肯學習的年輕人。', who:[
+    {id:'yu2', intro:'唐代文學家，字退之，提倡古文運動。課文的作者。', story:['唐代的讀書人覺得拜老師很丟臉。','韓愈不怕別人笑，出來當老師，教導年輕人。','他說老師的工作是傳道、受業、解惑，不管年紀大小，懂道理的人就是老師。','他舉孔子做例子：連聖人都到處向人學習。'], quote:'聞道有先後，術業有專攻，如是而已。', mean:'懂道理有早有晚，每個人專長不同，只是這樣罷了。', by:'韓愈說明老師和學生的差別'},
+    {id:'pan', intro:'十七歲的年輕人，喜歡古文。韓愈寫這篇文章送給他。', story:['李蟠十七歲，喜歡古文，六經和解釋經書的書都學過。','當時大家都不肯拜老師，他卻不受影響。','他主動向韓愈學習。','韓愈很欣賞他，寫了〈師說〉送給他。'], quote:'余嘉其能行古道，作師說以貽之。', mean:'我讚賞他能實行古人的道理，寫這篇〈師說〉送給他。', by:'韓愈稱讚李蟠'}]},
+  {g:'虬髯客傳', s:'虬', era:'唐', scene:'故事發生在隋朝末年。小旅店裡，三個陌生人成了好朋友。', who:[
+    {id:'jing', intro:'有才能的年輕人，當時還是平民。', story:['李靖穿著平民的衣服去見大官楊素，獻上計策。','楊素態度傲慢，坐姿很隨便，李靖當面勸他要尊重人才。','旁邊拿紅拂的女子看見了，晚上就來投奔他。','後來他得到虬髯客送的財產，幫助李世民平定天下。'], quote:'天下方亂，英雄競起。', mean:'天下正混亂，英雄爭著出頭。', by:'李靖對楊素說'},
+    {id:'hong', she:1, intro:'原本是楊素家的侍女，手拿紅色拂塵，很會看人。', story:['她在楊素家見過很多大人物，卻覺得沒有人比得上李靖。','晚上她換了衣服、戴上帽子，自己跑去找李靖。','在旅店裡，虬髯客看著她梳頭，李靖很生氣。','她看出虬髯客不是普通人，主動和他認作兄妹，化解了衝突。'], quote:'絲蘿非獨生，願託喬木，故來奔耳。', mean:'藤蔓不能獨自生長，希望依靠大樹，所以我來投奔你。', by:'紅拂女對李靖說'},
+    {id:'qiu', intro:'滿臉紅色捲鬍子的俠客，豪爽又大方。', story:['虬髯客騎著一頭跛腳的驢子，來到旅店。','他本來想爭奪天下，見到李世民以後，知道自己比不上。','他把所有的財產送給李靖夫婦，要他們幫助李世民。','十幾年後，他在遠方的扶餘國當上了國王。'], quote:'真天子也！', mean:'這真的是能當皇帝的人！', by:'虬髯客見到李世民後，對李靖說'}]},
+  {g:'赤壁賦', s:'赤', era:'北宋', scene:'秋天的夜晚，蘇軾和朋友划船來到赤壁，月亮剛升起來。', who:[
+    {id:'shi', intro:'北宋文學家，號東坡居士。課文裡的「蘇子」就是他。', story:['蘇軾因為寫詩得罪人，被貶到黃州。','七月十六日的晚上，他和朋友划船到赤壁下面玩。','朋友感嘆生命很短，他用江水和月亮來安慰朋友。','他說，世上的東西有變的一面，也有不變的一面，清風和明月是大家都能享受的。'], quote:'惟江上之清風，與山間之明月。', mean:'只有江上的清風，和山間的明月（是用不完的）。', by:'蘇軾對客人說'},
+    {id:'ke', intro:'和蘇軾一起遊赤壁的朋友，會吹洞簫。課文裡稱「客」。', story:['大家喝酒唱歌時，客人吹起洞簫，聲音非常悲傷。','蘇軾問他為什麼這麼難過。','他說，曹操當年那麼威風，現在也不在了，我們的生命更是短暫。','聽了蘇軾的話，他開心地笑了，兩人洗了杯子，再喝起來。'], quote:'哀吾生之須臾，羨長江之無窮。', mean:'悲傷我們的生命這麼短，羨慕長江永遠流不完。', by:'客人對蘇軾說'}]},
+  {g:'項脊軒志', s:'軒', era:'明', scene:'一間小小的書房，裝著祖母、母親和妻子的回憶。', who:[
+    {id:'gui', intro:'明代文學家。項脊軒是他年輕時的書房。', story:['書房很小，只能住一個人，下雨還會漏水。','歸有光把它修好，開了窗戶，種上花和竹子，在裡面讀書。','這裡有他對母親、祖母和妻子的回憶。','妻子去世後，他看著院子裡的枇杷樹長大，思念卻沒有說出口。'], quote:'庭有枇杷樹，吾妻死之年所手植也，今已亭亭如蓋矣。', mean:'院子的枇杷樹是妻子去世那年親手種的，現在已經像傘一樣高大了。', by:'歸有光寫在文章最後'},
+    {id:'zumu', intro:'歸有光的祖母，很疼愛他，對他有很高的期望。課文裡稱「大母」。', story:['有一天祖母來書房看他，笑他整天安靜待著，像個女孩子。','她離開時輕輕關上門，自言自語說，這孩子也許會有成就。','過了一會兒，她拿來一塊象笏，是祖先上朝時用的。','歸有光後來想起這件事，忍不住大哭。'], quote:'他日汝當用之！', mean:'將來有一天，你應該會用到它！', by:'祖母拿著象笏對歸有光說'},
+    {id:'wei', intro:'歸有光的妻子，嫁來以後常到書房陪他。', story:['她常到書房來，問他從前的故事，或是學寫字。','回娘家時，妹妹們好奇地問她，什麼叫做「閣子」。','結婚六年後，她去世了，書房壞了也沒有人修。','她去世那年種的枇杷樹，後來長得很高大。'], quote:'聞姊家有閣子，且何謂閣子也？', mean:'聽說姊姊家有閣子，什麼叫做閣子呢？', by:'妻子轉述妹妹們的話'}]},
+  {g:'晚遊六橋待月記', s:'湖', era:'明', scene:'白天的西湖擠滿遊客，袁宏道卻說，最美的時候大家都錯過了。', who:[
+    {id:'yuan', intro:'明代文學家，公安派的代表。課文的作者。', story:['袁宏道春天來到西湖，桃花開得很美，他每天都捨不得離開。','杭州人只在上午十一點到下午五點遊湖。','他卻認為，最美的是太陽剛出來和快下山的時候。','月光下的西湖更美，可惜一般人都不知道。'], quote:'月景尤不可言，花態柳情，山容水意，別是一種趣味。', mean:'月下的景色更是說不出的美，花、柳、山、水都有不同的趣味。', by:'袁宏道寫月下的西湖'},
+    {id:'tao', intro:'袁宏道的朋友，名望齡，號石簣。', story:['那一年春天下雪，梅花比較晚開，和桃花、杏花一起開放。','陶石簣好幾次告訴袁宏道，有一園子的梅花很珍貴，要快去看。','袁宏道被桃花迷住了，捨不得離開湖上。','所以兩個人一個惦記梅花，一個只想看桃花。'], quote:'傅金吾園中梅，張功甫玉照堂故物也，急往觀之。', mean:'傅家園子裡的梅花，是張功甫玉照堂的舊東西，快去看看。', by:'陶石簣對袁宏道說'}]},
+  {g:'勞山道士', s:'勞', era:'清', scene:'王生上山拜師學法術，沒想到師父每天只叫他砍柴。', who:[
+    {id:'wang', intro:'有錢人家的孩子，想學法術，但是怕辛苦。', story:['王生到勞山拜師，道士每天只叫他砍柴，他覺得很辛苦。','過了一段時間，他想回家，要求學一點小法術。','道士教他穿牆，他真的穿過去了，非常高興。','回家後他向妻子炫耀，結果一頭撞上牆，額頭腫了一個大包。'], quote:'縱不能得長生術，或小有傳習，亦可慰求教之心。', mean:'就算學不到長生不老，教我一點小東西，也能安慰我來學習的心。', by:'王生對道士說'},
+    {id:'daoshi', intro:'住在勞山上的道士，會神奇的法術，早就看出王生吃不了苦。', story:['道士一見到王生，就說他嬌生慣養，恐怕不能吃苦。','晚上喝酒時，他把紙剪成圓形貼在牆上，紙就變成月亮。','王生要回家時，道士笑著教他穿牆的方法。','他提醒王生，回去要保持純潔的心，不然就不靈了。'], quote:'歸宜潔持，否則不驗。', mean:'回去要用純潔的心保持，不然就不靈了。', by:'道士對王生說'}]},
+  {g:'勸和論', s:'和', era:'清．臺灣', scene:'臺灣各地的移民互相打鬥。鄭用錫是新竹人，他寫文章勸大家停手。', who:[
+    {id:'xi', intro:'清代新竹人，臺灣有名的進士。課文的作者。', story:['清代臺灣的移民，常常因為祖籍不同而互相打鬥。','漳州人和泉州人打，福建人和廣東人打，村莊都毀了。','鄭用錫很難過，到各地勸大家停手，寫下這篇文章。','他說，朋友就像自己的左右手，怎麼可以自己傷害自己？'], quote:'甚矣，人心之變也，自分類始。', mean:'人心變得真嚴重啊，就是從分類開始的。', by:'鄭用錫寫在文章開頭'},
+    {id:'zixia', intro:'孔子的學生。鄭用錫在文章裡引用了他的話。', story:['《論語》記載，司馬牛很難過，因為別人都有兄弟，只有他沒有。','子夏安慰他：只要認真做事、待人有禮，天下的人都是你的兄弟。','兩千多年後，鄭用錫用這句話勸臺灣人。','住在同一塊土地上，不必分你是哪裡來的。'], quote:'四海之內，皆兄弟也。', mean:'天下的人，都像兄弟一樣。', by:'子夏對司馬牛說，出自《論語》'}]},
+  {g:'鹿港乘桴記', s:'鹿', era:'日治．臺灣', scene:'從前船隻來來往往的鹿港，現在變得好安靜。', who:[
+    {id:'hong2', intro:'鹿港人，字棄生，經歷了清代和日治時代。課文的作者。', story:['從前的鹿港很熱鬧，街道又長又直，有屋頂遮陽擋雨，商船來來往往。','後來港口淤積，再加上日本統治後的政策，生意越來越差。','洪繻和朋友坐著竹筏出海，看見荒涼的海邊和鹽田。','他難過的不只是鹿港，也是臺灣換了統治者。'], quote:'人煙猶是，而蕭條矣。', mean:'人家還是在這裡，卻變得冷清了。', by:'洪繻寫後來的鹿港'}]},
+  {g:'畫菊自序', s:'菊', era:'日治．臺灣', scene:'張李德和放下家事，拿起畫筆，畫下她最愛的菊花。', who:[
+    {id:'de', intro:'日治時期嘉義的女詩人、畫家。課文的作者。', story:['張李德和從小讀書，會寫詩、寫字，也會畫畫。','她要照顧家庭和孩子，還是把握空閒的時間創作。','她最愛菊花，因為菊花不怕寒冷，品格高尚。','她謙虛地說自己畫得不好，只希望菊花的美能永遠留下來。'], quote:'庶幾秋姿不老。', mean:'希望菊花在秋天的姿態永遠不老。', by:'張李德和說明畫菊的心願'},
+    {id:'yuanming', intro:'東晉詩人，最愛菊花。課文裡稱「陶彭澤」。', story:['陶淵明當過彭澤縣的縣令，所以被稱為陶彭澤。','他不想為了薪水向人低頭，只當了八十幾天就辭職回家。','他種田、喝酒、寫詩，還在院子裡種菊花。','從此以後，大家一想到菊花，就會想到他。'], quote:'採菊東籬下，悠然見南山。', mean:'在東邊的籬笆下摘菊花，悠閒地看見南山。', by:'陶淵明〈飲酒〉，不在這篇課文裡'}]},
+];
+STOPS.forEach(s => (s.who || []).forEach(w => { w.stop = s; w.n = PEOPLE[w.id].n; if(PEOPLE[w.id].she) w.she = 1; }));
+const WHO = STOPS.flatMap(s => s.who || []);
+const whoOf = id => WHO.find(w => w.id === id);
+
+const LINES = { ok:['答對了！','好眼力！','沒錯，繼續往前走！','記得真清楚！'], no:['差一點點，看看說明。','沒關係，這題很多人會錯。','先記下來，等一下再練。'] };
+const line = set => { const a = LINES[set]; return a[Math.floor(Math.random()*a.length)]; };
+
+// ---------- 題目回報 ----------
+const REASONS = ['答案好像不對', '有兩個答案都對', '說明看不懂', '有錯字', '畫面或按鈕有問題', '其他'];
+const canReport = () => /^https:\/\/script\.google\.com\//.test(REPORT_URL);
+let repCtx = null;
+const repBtn = (id, small) => !canReport() ? '' : db.reported[id]
+  ? `<span class="muted rep done">${small ? '✓ 已回報' : '✓ 這題已經回報，謝謝你'}</span>`
+  : `<button class="rep" data-rep="${esc(id)}" ${small ? `aria-label="回報這題有問題" title="回報這題有問題"` : ''}>${small ? '🚩' : '🚩 這題好像有錯'}</button>`;
+document.addEventListener('click', e => { const b = e.target.closest('[data-rep]'); if(b) openReport(b.dataset.rep); });
+function openReport(id){
+  const it = Q(id), ctx = repCtx && repCtx.id === id ? repCtx : null;
+  const dlg = document.createElement('dialog');
+  dlg.className = 'repdlg';
+  dlg.innerHTML = `<h2>哪裡怪怪的？</h2><div class="grid">${REASONS.map((r, n) => `<label class="why"><input type="radio" name="why" value="${n}"> ${r}</label>`).join('')}</div>
+    <label class="note">想補充可以寫在這裡（可以不寫，請不要寫名字）<textarea maxlength="100" rows="2"></textarea></label>
+    <p class="err" role="alert"></p>
+    <div class="row"><button class="btn ghost" data-x>取消</button><button class="btn right" data-ok>送出</button></div>`;
+  document.body.append(dlg);
+  dlg.addEventListener('close', () => dlg.remove());
+  dlg.onchange = () => { const er = dlg.querySelector('.err'); if(er) er.textContent = ''; };
+  dlg.querySelector('[data-x]').onclick = () => dlg.close();
+  dlg.querySelector('[data-ok]').onclick = () => {
+    const why = dlg.querySelector('input:checked');
+    if(!why){ dlg.querySelector('.err').textContent = '請先選一個原因。'; return; }
+    db.repQueue.push({ rid: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), word: it.q, pos: `國文・${it.z.t}`, level: '', zh: `${it.a}（${it.note}）`,
+      why: REASONS[+why.value], note: dlg.querySelector('textarea').value.trim(), mode: ctx ? ctx.mode : '題目列表', opts: ctx ? ctx.opts : '' });
+    db.reported[id] = 1; save();
+    dlg.innerHTML = `<h2>謝謝你！</h2><p>已經記下來了，老師會來檢查這一題。</p><div class="row"><button class="btn right" data-x>繼續練習</button></div>`;
+    dlg.querySelector('[data-x]').onclick = () => dlg.close();
+    document.querySelectorAll('[data-rep]').forEach(b => { if(b.dataset.rep === id) b.outerHTML = repBtn(id, b.textContent.trim() === '🚩'); });
+    sendReports();
+  };
+  dlg.showModal();
+}
+let sending = false;
+async function sendReports(){
+  if(sending || !canReport()) return;
+  sending = true;
+  try{ while(db.repQueue.length){ const r = db.repQueue[0];
+    const res = await fetch(REPORT_URL, { method:'POST', body: JSON.stringify(r) });
+    if(!(await res.json()).ok) break;
+    db.repQueue = db.repQueue.filter(x => x.rid !== r.rid); save(); } }catch(e){}
+  sending = false;
+}
+sendReports();
+addEventListener('online', sendReports);
+
+// ---------- 老師在試算表「改成」欄的修正 ----------
+const FIX_STORE = 'pawChinese.fix';
+function applyFixes(list){
+  Object.values(ITEMSQ).forEach(it => Object.assign(it, it.o));
+  list.forEach(f => { if(!Array.isArray(f) || typeof f[3] !== 'string' || !f[3].trim()) return;
+    Object.values(ITEMSQ).forEach(it => { if(it.q !== f[0] || f[1] !== `國文・${it.z.t}`) return;
+      const m = f[3].trim().match(/^答案[：:]\s*(.+)$/);
+      if(!m){ it.note = f[3].trim(); return; }
+      if(it.d) it.d = it.d.map(x => x === m[1] ? it.a : x);   // 新答案原本是錯誤選項：兩個對調
+      it.a = m[1]; }); });
+}
+async function loadFixes(){
+  if(!canReport()) return;
+  try{ applyFixes(JSON.parse(localStorage.getItem(FIX_STORE)) || []); }catch(e){}
+  try{ const r = await (await fetch(REPORT_URL + '?fix=1')).json();
+    if(r.ok && Array.isArray(r.fixes)){ const f = r.fixes.filter(x => Array.isArray(x) && String(x[1]).startsWith('國文・')); applyFixes(f); localStorage.setItem(FIX_STORE, JSON.stringify(f)); } }catch(e){}
+}
+
+// ---------- 行囊：全部由過關紀錄算出來，不會多扣或少給 ----------
+const SUPPLY = {
+  food:   { n:'乾糧', i:'🍙', zones:['sound','shape','classic'], use:'請人物吃飯，聽故事' },
+  letter: { n:'書信', i:'✉️', zones:['idiom'],          use:'寫信給人物，收到一句名句' },
+  horse:  { n:'馬匹', i:'🐎', zones:['grammar','author','culture'], use:'邀人物同行，陪你練習' },
+};
+const START = 1;   // 出發時每種各有幾個
+const stopOf = g => STOPS.find(s => s.g === g.t);
+const classicZ = ZONES.find(z => z.k === 'classic');
+const groupOf = s => classicZ.groups.find(g => g.t === s.g);
+const supplyKey = z => Object.keys(SUPPLY).find(k => SUPPLY[k].zones.includes(z.k));
+const roadZones = ZONES.map(z => z.k !== 'classic' ? z : {...z, base:z, t:'文言虛詞', d:'之、其、而、以、為、於', groups:z.groups.filter(g => !stopOf(g))});
+function bag(){
+  const b = {}; Object.keys(SUPPLY).forEach(k => b[k] = START);
+  ZONES.forEach(z => z.groups.forEach(g => { if(stopOf(g)) return;
+    modesFor(z).forEach(m => { if(m.k === 'cards') return; const key = keyOf(z, g, m.k);
+      if(db.won[key]) b[supplyKey(z)]++;
+      if(m.k !== 'judge' && db.best[key] === 3) b[supplyKey(z)]++; }); }));
+  Object.values(db.open).forEach(o => Object.keys(o).forEach(k => { b[k]--; }));
+  Object.keys(b).forEach(k => { b[k] = Math.max(0, b[k]); });
+  return b;
+}
+// 遇見的人：過一關來一位、兩關都過來第二位、四選一全對來第三位
+const HOW = ['任何一關過關', '兩關都過關', '「四選一」全部答對'];
+function met(w){
+  const g = groupOf(w.stop), j = db.won[keyOf(classicZ, g, 'judge')], p = db.won[keyOf(classicZ, g, 'pick')];
+  return !![j || p, j && p, db.best[keyOf(classicZ, g, 'pick')] === 3][w.stop.who.indexOf(w)];
+}
+const has = (w, k) => !!(db.open[w.id] && db.open[w.id][k]);
+const snapshot = () => ({ bag: bag(), met: WHO.filter(met).map(w => w.id) });
+function giftHTML(before, g){
+  const now = snapshot(), nw = now.met.filter(id => !before.met.includes(id)).map(whoOf);
+  let h = nw.length ? `<div class="card"><h2>你遇見了${nw.map(w => w.n).join('、')}！</h2><div class="people">${nw.map(w => cardHTML(w, 'happy')).join('')}</div><p class="muted">點一下，認識一下。</p></div>` : '';
+  const got = Object.keys(SUPPLY).filter(k => now.bag[k] > before.bag[k]);
+  if(got.length) h += `<div class="card"><h2>行囊多了東西</h2>${got.map(k => `<p class="get"><span>${SUPPLY[k].i}</span> <b>${SUPPLY[k].n} ＋${now.bag[k]-before.bag[k]}</b>　<span class="muted">可以${SUPPLY[k].use}</span></p>`).join('')}</div>`;
+  return h;
+}
+
+// ---------- 共用元件 ----------
+const mateId = () => db.mate && whoOf(db.mate) && has(whoOf(db.mate), 'horse') ? db.mate : 'guide';
+function topbar(){
+  const b = bag();
+  $('logo').innerHTML = `<span class="seal" aria-hidden="true">旅</span><span>古人旅程</span>`;
+  $('logo').onclick = home;
+  $('bag').innerHTML = Object.keys(SUPPLY).map(k => `<span title="${SUPPLY[k].n}" aria-label="${SUPPLY[k].n} ${b[k]} 個">${SUPPLY[k].i} ${b[k]}</span>`).join('');
+}
+function mascot(mood, text, anim){ return `<div class="mascot"><div class="${anim||''}">${portrait(mateId(), mood)}</div><div class="bubble">${text}</div></div>`; }
+const page = html => { $app.innerHTML = html; scrollTo(0, 0); };
+const cardHTML = (w, mood) => { const ok = met(w);
+  return `<button class="person" ${ok ? `data-w="${w.id}"` : 'disabled'}>${portrait(w.id, mood, !ok)}<b>${ok ? w.n : '？？？'}</b><span class="muted">${ok ? Object.keys(SUPPLY).map(k => `<i class="${has(w,k) ? 'on' : ''}">${SUPPLY[k].i}</i>`).join('') : HOW[w.stop.who.indexOf(w)]}</span></button>`; };
+const bindPeople = back => document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => personPage(whoOf(b.dataset.w), back));
+const knownIn = ids => ids.filter(id => db.known[id] === 1).length;
+
+// ---------- 地圖（首頁） ----------
+let mapCols = 0;
+const colsNow = () => innerWidth < 600 ? 3 : 5;
+function mapHTML(){
+  const C = mapCols = colsNow(), W = C * 160, H = 170, rows = Math.ceil(STOPS.length / C);
+  const at = i => { const r = Math.floor(i / C), c = i % C; return [(r % 2 ? C - 1 - c : c) * 160 + 80, r * H + 84 + (c % 2 ? 16 : -8)]; };
+  // 青綠山水：每一排後面一層遠山、一層近山
+  let land = '';
+  for(let r = 0; r < rows; r++){ const y = r * H;
+    for(let x = -60 + (r % 2) * 70; x < W + 80; x += 150) land += `<path d="M${x} ${y+76}Q${x+34} ${y+18} ${x+62} ${y+4}Q${x+82} ${y+28} ${x+100} ${y+36}Q${x+126} ${y+50} ${x+150} ${y+76}z" fill="url(#mt)"/>`; }
+  let d = ''; STOPS.forEach((_, i) => { const [x, y] = at(i); if(!i){ d = `M${x} ${y}`; return; } const [a, b] = at(i-1);
+    if(i % C === 0){ const o = x < W/2 ? -62 : 62; d += `C${a+o} ${b+40} ${x+o} ${y-40} ${x} ${y}`; } else d += `C${(a+x)/2} ${b} ${(a+x)/2} ${y} ${x} ${y}`; });
+  const here = STOPS.find(s => s.g === db.at) || STOPS[0];
+  return `<div class="map" style="aspect-ratio:${W}/${rows*H+24}"><svg viewBox="0 0 ${W} ${rows*H+24}" aria-hidden="true"><defs><linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f78a8"/><stop offset=".45" stop-color="#4fa08c"/><stop offset="1" stop-color="#d7e6d4"/></linearGradient></defs>${land}<path d="${d}" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#b08a4a" stroke-width="4" stroke-dasharray="2 11" stroke-linecap="round"/></svg>
+    ${STOPS.map((s, i) => { const [x, y] = at(i), g = groupOf(s), n = ['judge','pick'].filter(m => db.won[keyOf(classicZ, g, m)]).length;
+      return `<button class="stop s${n}" data-s="${i}" style="left:${x/W*100}%;top:${y/(rows*H+24)*100}%">${s === here ? `<span class="me">${portrait(mateId(),'happy')}</span>` : ''}<span class="dot">${s.s}</span><b>${s.g}</b><small>${s.era}${n === 2 ? '｜完成' : n ? '｜1/2' : ''}</small></button>`; }).join('')}</div>`;
+}
+addEventListener('resize', () => { if(document.querySelector('.map') && colsNow() !== mapCols) home(); });
+function home(){
+  topbar();
+  const b = bag(), m = WHO.filter(met).length;
+  const say1 = !db.at ? '我是書僮阿墨。我們沿著時間往前走，每一站都是一篇課文，過關就會遇見課文裡的人！' : m ? `我們遇見 ${m} 個人了。想去哪一站都可以，不用照順序。` : '選一站出發吧，想去哪裡都可以，不用照順序。';
+  page(`<div class="card">${mascot('happy', say1)}</div>
+    <h2 class="out">十五站，十五篇課文</h2>${mapHTML()}
+    <div class="card"><h2>準備行囊</h2><p class="muted">在這裡過關，會得到旅途用的東西。第一次過關得到 1 個，第一次全對再多 1 個（「對不對？」不另外加）。</p>
+      <div class="grid gz">${roadZones.map((z, n) => { const ids = z.groups.flatMap(g => g.ids), k = knownIn(ids), s = SUPPLY[supplyKey(z)];
+        return `<button class="tile" data-z="${n}"><b>${z.t}　<span class="pw">${s.i} ${s.n}</span></b><span class="muted">${z.d}<br>${ids.length} 題｜已會 ${k}</span><div class="bar"><div style="width:${k/ids.length*100}%"></div></div></button>`; }).join('')}</div></div>
+    <div class="card"><div class="row">
+      <button class="btn" id="album">人物冊・換陪讀（${m}/${WHO.length}）</button>
+      <button class="btn ghost" id="mix">隨機練 10 題</button>
+      <button class="btn ghost" id="wrong">錯題本（${db.wrong.length}）</button>
+      <button class="btn ghost small right" id="reset">清除紀錄</button></div>
+      <p class="muted">紀錄只存在這台裝置的瀏覽器裡，不記錄姓名、不會上傳${canReport() ? '；只有你按「回報」的題目會傳給老師，也不含姓名' : ''}。</p></div>`);
+  document.querySelectorAll('[data-s]').forEach(x => x.onclick = () => stopPage(STOPS[+x.dataset.s]));
+  document.querySelectorAll('[data-z]').forEach(x => x.onclick = () => zonePage(roadZones[+x.dataset.z]));
+  $('album').onclick = album;
+  $('mix').onclick = () => quiz('pick', shuffle(shuffle(ALL).sort((a,b) => (db.known[a]===1) - (db.known[b]===1)).slice(0,10)), {t:'隨機練習', back: home});
+  $('wrong').onclick = wrongPage;
+  $('reset').onclick = () => { if(confirm('確定要清除這台裝置上國文的練習紀錄、錯題本、行囊和人物冊嗎？')){ db = blank(); save(); home(); } };
+}
+
+// ---------- 一站（一篇課文） ----------
+const MODES = [
+  {k:'cards', t:'看卡片', d:'先認識這一組，不計分'},
+  {k:'judge', t:'對不對？', d:'只要選 ○ 或 ✗，最簡單。全對才算過關'},
+  {k:'pick',  t:'四選一', d:'選出正確的答案。錯 2 題以內就過關'},
+  {k:'rev',   t:'看意思選成語', d:'反過來，想得起成語', only:'idiom'},
+  {k:'fill',  t:'填進句子', d:'哪個成語放得進去？大考最常考', only:'idiom'},
+  {k:'order', t:'排字挑戰', d:'把打亂的字排成成語，可以用提示', only:'idiom'},
+];
+const modeOf = k => MODES.find(m => m.k === k);
+const modesFor = z => MODES.filter(m => !m.only || m.only === z.k);
+const keyOf = (z, g, m) => `${z.k}/${g.t}/${m}`;
+const rowHTML = id => { const it = Q(id); return `<div class="li"><div class="liq"><b>${wholeHTML(it)}</b>${canSay(it) ? sayBtn(whole(it)) : ''}</div><div>${it.z.k === 'shape' ? '' : `<span class="ans">${esc(it.a)}</span><br>`}<span class="muted">${esc(it.note)}</span> ${repBtn(id, true)}</div></div>`; };
+const modeTiles = (z, g) => modesFor(z).map(m => { const key = keyOf(z, g, m.k), full = db.best[key] === 3;
+  return `<button class="tile" data-m="${m.k}"><b>${m.t} <span class="pw">${m.k === 'cards' ? '' : full ? '全對 ✓' : db.won[key] ? '過關 ✓' : ''}</span></b><span class="muted">${m.d}</span></button>`; }).join('');
+const listHTML = g => `<details class="card"><summary>看這一組的全部內容</summary>${g.ids.map(rowHTML).join('')}</details>`;
+const bindModes = (z, g, back) => document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => b.dataset.m === 'cards' ? cards(g.ids, back) : quiz(b.dataset.m, g.ids, {t:g.t, z, g, back}));
+function stopPage(s){
+  db.at = s.g; save(); topbar();
+  const g = groupOf(s), back = () => stopPage(s);
+  page(`<div class="scene"><button class="btn ghost small" id="back">← 回地圖</button><p class="era">${s.era}</p><h2>${s.g}</h2><p>${s.scene}</p>${sayBtn(s.scene)}</div>
+    <div class="card"><h2>這一站會遇見誰？</h2>${s.who ? `<div class="people">${s.who.map(w => cardHTML(w)).join('')}</div>` : '<p style="margin:0">這一站的人物還在路上。先練習也沒關係，過關紀錄會留著，等他們到了就會來找你。</p>'}</div>
+    <div class="card"><h2>練習</h2><div class="grid g2 three">${modeTiles(classicZ, g)}</div></div>${listHTML(g)}`);
+  $('back').onclick = home; bindPeople(back); bindModes(classicZ, g, back);
+}
+
+// ---------- 準備行囊的分區 ----------
+function zonePage(z){
+  topbar();
+  const s = SUPPLY[supplyKey(z)], ms = modesFor(z).filter(m => m.k !== 'cards');
+  page(`<div class="card"><div class="row"><button class="btn ghost small" id="back">← 回地圖</button><h2 style="margin:0">${z.t}</h2></div>
+    <p class="muted">過關得到${s.n} ${s.i}，可以${s.use}。</p><div class="grid gz">${z.groups.map((g, i) => { const k = knownIn(g.ids), n = ms.filter(m => db.won[keyOf(z,g,m.k)]).length;
+      return `<button class="tile" data-g="${i}"><b>${esc(g.t)}</b><span class="muted">會 ${k}/${g.ids.length} 題｜過關 ${n}/${ms.length}${n === ms.length ? ' ✓' : ''}</span><div class="bar"><div style="width:${k/g.ids.length*100}%"></div></div></button>`; }).join('')}</div></div>`);
+  $('back').onclick = home;
+  document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => groupPage(z, z.groups[+b.dataset.g]));
+}
+function groupPage(z, g){
+  topbar();
+  page(`<div class="card"><div class="row"><button class="btn ghost small" id="back">← ${z.t}</button><h2 style="margin:0">${esc(g.t)}</h2></div><div class="grid g2" style="margin-top:12px">${modeTiles(z, g)}</div></div>${listHTML(g)}`);
+  $('back').onclick = () => zonePage(z);
+  bindModes(z, g, () => groupPage(z, g));
+}
+
+// ---------- 人物 ----------
+function personPage(w, back){
+  topbar();
+  const ta = w.she ? '她' : '他', b = bag(), again = () => personPage(w, back), mate = mateId() === w.id;
+  const block = (k, title, lock, body) => `<div class="card"><h2>${title}</h2>${has(w, k) ? body : `<p>${lock}</p><button class="btn" data-o="${k}" ${b[k] > 0 ? '' : 'disabled'}>用 1 個${SUPPLY[k].n} ${SUPPLY[k].i}</button>${b[k] > 0 ? '' : `<p class="muted">${SUPPLY[k].n}用完了，去練「${roadZones.filter(z => supplyKey(z) === k).map(z => z.t).join('」或「')}」就能得到。</p>`}`}</div>`;
+  page(`<div class="card who"><div>${portrait(w.id, 'happy')}</div><div><button class="btn ghost small" id="back">← 返回</button><h2>${w.n}</h2><p class="muted">${w.stop.era}｜〈${w.stop.g}〉</p><p>${w.intro}</p>
+      <div class="row">${has(w,'horse') ? (mate ? '<span class="muted">正在陪你練習</span>' : `<button class="btn" id="mate">請${ta}陪我練習</button>`) : `<button class="btn" data-o="horse" ${b.horse > 0 ? '' : 'disabled'}>用 1 匹馬 🐎 邀${ta}同行</button>`}<button class="btn ghost" id="card">做成明信片</button></div>
+      ${!has(w,'horse') && b.horse < 1 ? '<p class="muted">沒有馬了，去練語法、作家或文化常識就能得到。</p>' : ''}</div></div>
+    ${block('food', `${ta}的故事`, `請${w.n}吃頓飯，聽${ta}說發生了什麼事。`, `<ol class="story">${w.story.map(t => `<li>${t}</li>`).join('')}</ol>${sayBtn(w.story.join(''))}`)}
+    ${block('letter', '一句名句', `寫封信給${w.n}，${ta}會回你一句課文裡的名句。`, `<blockquote>${w.quote}</blockquote><p>${w.mean}</p><p class="muted">${w.by}　${sayBtn(w.quote)}</p>`)}`);
+  $('back').onclick = back;
+  document.querySelectorAll('[data-o]').forEach(x => x.onclick = () => { const k = x.dataset.o; if(bag()[k] < 1 || has(w, k)) return;
+    (db.open[w.id] = db.open[w.id] || {})[k] = 1; if(k === 'horse') db.mate = w.id; save(); const y = scrollY; again(); scrollTo(0, y); });
+  if($('mate')) $('mate').onclick = () => { db.mate = w.id; save(); again(); };
+  $('card').onclick = () => postcard(w);
+}
+function album(){
+  topbar();
+  page(`<div class="card"><div class="row"><button class="btn ghost small" id="back">← 回地圖</button><h2 style="margin:0">人物冊｜${WHO.filter(met).length} / ${WHO.length}</h2></div>
+    <h3 class="kd" style="margin-top:14px">誰陪我練習？</h3><div class="row">${['guide', ...WHO.filter(w => has(w,'horse')).map(w => w.id)].map(id => `<button class="mate${mateId() === id ? ' on' : ''}" data-mate="${id}" aria-pressed="${mateId() === id}">${portrait(id,'happy')}<span>${PEOPLE[id].n}</span></button>`).join('')}</div>
+    <p class="muted">遇見人物以後，點他的卡片，用 1 匹馬 🐎 邀請，就會出現在這裡。邀請過的可以隨時換，不用再花馬。</p>
+    ${STOPS.filter(s => s.who).map(s => `<h3 class="kd">${s.g} <span class="muted">${s.era}</span></h3><div class="people">${s.who.map(w => cardHTML(w)).join('')}</div>`).join('')}</div>`);
+  $('back').onclick = home; bindPeople(album);
+  document.querySelectorAll('[data-mate]').forEach(b => b.onclick = () => { db.mate = b.dataset.mate === 'guide' ? '' : b.dataset.mate; save(); album(); });
+}
+// 明信片：只在這台裝置上產生，不會上傳
+function postcard(w){
+  const q = has(w, 'letter'), dlg = document.createElement('dialog'); dlg.className = 'repdlg photo';
+  dlg.innerHTML = `<h2>${w.n}的明信片</h2><img alt="${w.n}的明信片"><p class="muted">${q ? '' : `寫信給${w.n}，明信片就會加上${w.she ? '她' : '他'}的名句。`}手機也可以長按圖片儲存。</p><div class="row"><button class="btn ghost" data-x>關閉</button><a class="btn right" data-d download="${w.n}.png">存圖片</a></div>`;
+  document.body.append(dlg); dlg.addEventListener('close', () => dlg.remove()); dlg.querySelector('[data-x]').onclick = () => dlg.close();
+  const pic = new Image();
+  pic.onload = () => { const c = document.createElement('canvas'); c.width = 1080; c.height = 1500; const g = c.getContext('2d');
+    const font = (px, k) => { g.font = `${k ? 'bold ' : ''}${px}px ${k ? '"DFKai-SB","BiauKai","標楷體",' : ''}"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif`; };
+    const text = (t, y, max, lh) => { let cur = ''; [...t].forEach(ch => { if(g.measureText(cur + ch).width > max && !'，。！？；'.includes(ch)){ g.fillText(cur, 540, y); y += lh; cur = ch; } else cur += ch; }); g.fillText(cur, 540, y); return y + lh; };
+    g.fillStyle = '#1f5f8b'; g.fillRect(0, 0, 1080, 1500); g.fillStyle = '#fff'; g.fillRect(40, 40, 1000, 1420);
+    g.drawImage(pic, 190, 90, 700, 770); g.textAlign = 'center'; g.fillStyle = INK; font(72, 1); g.fillText(w.n, 540, 960);
+    g.fillStyle = '#5d6f74'; font(32); g.fillText(`${w.stop.era}｜〈${w.stop.g}〉`, 540, 1015);
+    g.fillStyle = INK; let y = 1105; if(q){ font(52, 1); y = text(w.quote, y, 860, 66); g.fillStyle = '#5d6f74'; font(36); text(w.mean, y + 4, 860, 48); } else { font(40); text(w.intro, y, 820, 56); }
+    g.fillStyle = '#c23b2e'; g.fillRect(940, 1360, 64, 64); g.fillStyle = '#fff'; font(44, 1); g.fillText('旅', 972, 1408);
+    const url = c.toDataURL('image/png'); dlg.querySelector('img').src = url; dlg.querySelector('[data-d]').href = url; };
+  pic.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(portrait(w.id, 'happy').replace('<svg class="" viewBox="0 0 200 220" aria-hidden="true">', `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1100" viewBox="0 0 200 220">${FRAME}`));
+  dlg.showModal();
+}
+
+// ---------- 卡片 ----------
+function cards(ids, back){
+  const order = shuffle(ids); let i = 0, shown = false;
+  function draw(){
+    const it = Q(order[i]);
+    repCtx = { id: it.id, mode:'看卡片', opts:'' };
+    page(`<div class="card"><div class="progress"><span>看卡片｜${esc(it.g.t)}</span><span>${i+1} / ${order.length}</span></div>
+      <button class="flash" id="fc"><span class="ask">${esc(it.g.ask)}</span><span class="big ${it.q.length > 9 ? 'long' : ''}">${shown ? wholeHTML(it) : markQ(it)}</span>
+        ${shown ? `<span class="gl ans">${esc(answerText(it))}</span><span class="nt">${esc(it.note)}</span>${it.sent ? `<span class="nt">例：${esc(it.sent.replace('＿＿', it.q))}</span>` : ''}` : '<span class="muted">先想一想，再點一下看答案</span>'}</button>
+      ${canSay(it) ? `<div class="row" style="justify-content:center">${sayBtn(shown ? whole(it) + '。' + answerText(it) + '。' + it.note : whole(it))}</div>` : ''}
+      <div class="row" style="margin-top:14px"><button class="btn ghost" id="prev" ${i?'':'disabled'}>上一張</button><button class="btn ghost small" id="back">結束</button><button class="btn right" id="next">${i+1<order.length?'下一張':'完成'}</button></div><div class="reprow">${repBtn(it.id)}</div></div>`);
+    $('fc').onclick = () => { shown = !shown; draw(); };
+    $('prev').onclick = () => { i--; shown = false; draw(); };
+    $('next').onclick = () => { if(i+1 < order.length){ i++; shown = false; draw(); } else back(); };
+    $('back').onclick = back;
+  }
+  draw();
+}
+
+// ---------- 出題 ----------
+// 成語的錯誤選項從同一組抽，意思太接近的（題庫第五欄）不會一起出現
+const others = it => shuffle(it.g.ids.map(Q).filter(o => o !== it && !it.no.includes(o.q) && !o.no.includes(it.q))).slice(0, 3);
+function build(mode, it){
+  if(it.z.k === 'idiom'){
+    const o = others(it);
+    if(mode === 'rev')  return { ask:'哪一個成語是這個意思？', big:esc(it.a), say:it.a, ans:it.q, opts:shuffle([it.q, ...o.map(x => x.q)]) };
+    if(mode === 'fill') return { ask:'空格要填哪一個成語？', big:esc(it.sent).replace('＿＿','<span class="bk"></span>'), say:it.sent, ans:it.q, opts:shuffle([it.q, ...o.map(x => x.q)]) };
+    return { ask:it.g.ask, big:esc(it.q), say:it.q, ans:it.a, opts:shuffle([it.a, ...o.map(x => x.a)]) };
+  }
+  return { ask:it.g.ask, big:markQ(it), say:canSay(it) ? whole(it) : '', ans:it.a, opts:shuffle([it.a, ...it.d]) };
+}
+const explain = it => `<div class="ex"><b>${wholeHTML(it)}</b>${it.z.k === 'shape' ? '' : `<br><span class="ans">${esc(it.a)}</span>`}<br>${esc(it.note)}</div>`;
+
+function quiz(mode, ids, ctx){
+  const qs = shuffle(ids), M = modeOf(mode); let n = 0, right = 0; const wrongs = [];
+  const headHTML = () => `<div class="progress"><span>${M.t}｜${esc(ctx.t)}</span><span>${n+1} / ${qs.length}　答對 ${right}</span></div><div class="bar"><div style="width:${n/qs.length*100}%"></div></div>`;
+  const quit = `<button class="btn ghost small" id="quit">結束</button>`;
+  function next(){
+    if(n >= qs.length) return finish();
+    topbar();
+    const it = Q(qs[n]);
+    if(mode === 'order') return order(it);
+    const b = build(mode, it);
+    let opts = b.opts, truth = b.ans, stmt = '';
+    if(mode === 'judge'){
+      const yes = Math.random() < .5, shown = yes ? b.ans : b.opts.find(x => x !== b.ans);
+      stmt = `<div class="stmt">${it.z.k === 'shape' ? '這個字是' : '答案是'}<b>${esc(shown)}</b></div>`; opts = ['○ 對', '✗ 不對']; truth = yes ? opts[0] : opts[1];
+      repCtx = { id:it.id, mode:M.t, opts:shown };
+    } else repCtx = { id:it.id, mode:M.t, opts:b.opts.join('／') };
+    page(`<div class="card">${headHTML()}
+      <div class="ask">${esc(b.ask)}</div>
+      <div class="qbig ${b.big.replace(/<[^>]+>/g,'').length > 9 ? 'long' : ''}">${b.big}</div>
+      ${b.say ? `<div class="row" style="justify-content:center">${sayBtn(b.say)}</div>` : ''}${stmt}
+      <div class="opts ${mode === 'judge' ? 'two' : ''} ${it.z.k === 'sound' || it.z.k === 'shape' ? 'bigopt' : ''}">${opts.map((o, k) => `<button class="opt" data-c="${k}">${esc(o)}</button>`).join('')}</div>
+      <div id="fb" aria-live="polite"></div><div class="row foot">${quit}<span class="right">${repBtn(it.id)}</span></div></div>`);
+    $('quit').onclick = ctx.back;
+    document.querySelectorAll('[data-c]').forEach(x => x.onclick = () => {
+      const ok = opts[+x.dataset.c] === truth;
+      document.querySelectorAll('[data-c]').forEach(y => { y.disabled = true; if(opts[+y.dataset.c] === truth) y.classList.add('ok'); });
+      if(!ok) x.classList.add('no');
+      answered(it, ok);
+    });
+  }
+  function answered(it, ok, msg){
+    // 「對不對？」答對不算學會，因為有一半是猜的；答錯還是會進錯題本
+    record(it.id, ok, mode !== 'judge');
+    if(ok) right++; else wrongs.push(it.id);
+    topbar();
+    $('fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}">${mascot(ok ? 'happy' : 'think', msg || (ok ? line('ok') : line('no')), ok ? 'pop' : 'wiggle')}
+      ${explain(it)}<div class="row"><button class="btn right" id="go">${n+1 < qs.length ? '下一題' : '看成績'}</button></div></div>`;
+    $('go').onclick = () => { n++; next(); };
+    $('go').focus({preventScroll:true}); $('fb').scrollIntoView({block:'nearest', behavior:'smooth'});
+  }
+  function order(it){
+    const target = [...it.q];
+    // 加兩個別的成語的字當干擾
+    const extra = shuffle(others(it).flatMap(o => [...o.q]).filter(c => !target.includes(c))).slice(0, 2);
+    const pool = shuffle([...target, ...extra].map(c => ({c, used:false}))); let filled = [], hints = 0;
+    repCtx = { id:it.id, mode:M.t, opts:'' };
+    function draw(msg){
+      $app.innerHTML = `<div class="card">${headHTML()}<div class="ask">排出這個意思的成語（有兩個字是多的）</div><div class="qbig long">${esc(it.a)}</div>
+        <div class="row" style="justify-content:center">${sayBtn(it.a)}</div>
+        <div class="slots">${target.map((_, k) => `<div class="slot">${filled[k] ? esc(filled[k].c) : ''}</div>`).join('')}</div>
+        <div class="letters">${pool.map((t, k) => `<button class="letter" data-k="${k}" ${t.used ? 'disabled' : ''}>${esc(t.c)}</button>`).join('')}</div>
+        <div class="row" style="margin-top:14px;justify-content:center"><button class="btn ghost small" id="undo">退一格</button><button class="btn ghost small" id="hint">提示一個字</button><button class="btn ghost small" id="skip">看答案</button></div>
+        <div id="fb" aria-live="polite">${msg || ''}</div><div class="row foot">${quit}<span class="right">${repBtn(it.id)}</span></div></div>`;
+      $('quit').onclick = ctx.back;
+      document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { if(filled.length >= target.length) return; const t = pool[+b.dataset.k]; t.used = true; filled.push(t); check(); });
+      $('undo').onclick = () => { const t = filled.pop(); if(t) t.used = false; draw(); };
+      $('hint').onclick = () => { const bad = filled.findIndex((t, k) => t.c !== target[k]); if(bad >= 0) filled.splice(bad).forEach(t => t.used = false);
+        const t = pool.find(x => !x.used && x.c === target[filled.length]); if(t){ t.used = true; filled.push(t); hints++; } check(); };
+      $('skip').onclick = () => done(false, '答案在這裡，下次一定排得出來！');
+    }
+    function check(){
+      if(filled.length < target.length) return draw();
+      if(filled.map(t => t.c).join('') !== it.q) return draw(`<div class="fb no">${mascot('think', '好像不太對，按「退一格」改改看，或用提示。', 'wiggle')}</div>`);
+      hints ? done(false, '排對了！不過用了提示，先放進錯題本，之後再練一次。') : done(true);
+    }
+    function done(ok, msg){ draw(); $app.querySelectorAll('.letter,#undo,#hint,#skip').forEach(b => b.disabled = true); answered(it, ok, msg); }
+    draw(); scrollTo(0, 0);
+  }
+  function finish(){
+    const miss = qs.length - right, pass = miss <= (mode === 'judge' ? 0 : ALLOW), stars = miss === 0 ? 3 : miss <= 2 ? 2 : miss <= 4 ? 1 : 0;
+    let gift = '';
+    if(ctx.g){
+      const key = keyOf(ctx.z, ctx.g, mode), before = snapshot();
+      db.best[key] = Math.max(db.best[key] || 0, stars);
+      if(pass) db.won[key] = 1;
+      gift = giftHTML(before, ctx.g);
+    }
+    save(); topbar();
+    const talk = miss === 0 ? '太神了！全部答對！' : pass ? '過關了，很棒！' : mode === 'judge' ? '這一關要全對才算過關，再試一次吧！' : ctx.g ? `再多對 ${miss - ALLOW} 題就過關了，先看看下面的說明。` : '錯的題目已經放進錯題本。';
+    page(`<div class="card">${mascot(pass ? 'happy' : 'think', `${qs.length} 題答對 ${right} 題。${talk}`, 'pop')}</div>${gift}
+      ${wrongs.length ? `<div class="card"><h2>這次答錯的（已放進錯題本）</h2>${wrongs.map(rowHTML).join('')}</div>` : ''}
+      <div class="card row"><button class="btn ghost" id="again">再練一次</button><button class="btn ghost" id="map">回地圖</button><button class="btn right" id="back">回上一頁</button></div>`);
+    $('map').onclick = home;
+    bindPeople(() => home());
+    $('again').onclick = () => quiz(mode, ids, ctx);
+    $('back').onclick = ctx.back;
+  }
+  next();
+}
+function record(id, ok, counts){
+  if(!ok) db.known[id] = 0; else if(counts) db.known[id] = 1;
+  if(ok && counts) db.wrong = db.wrong.filter(x => x !== id);
+  else if(!ok && !db.wrong.includes(id)) db.wrong.push(id);
+  save();
+}
+
+// ---------- 錯題本 ----------
+function wrongPage(){
+  topbar();
+  const ids = db.wrong.slice();
+  page(`<div class="card"><div class="row"><button class="btn ghost small" id="back">← 回地圖</button><h2 style="margin:0">錯題本｜${ids.length} 題</h2></div>
+    ${ids.length ? `<p class="muted">「四選一」答對，就會離開錯題本。一次最多練 10 題。</p>
+      <div class="grid g2"><button class="tile" id="wc"><b>看卡片</b><span class="muted">先複習一次</span></button><button class="tile" id="wp"><b>四選一</b><span class="muted">把錯的題目練會</span></button></div>` : mascot('happy', '錯題本是空的，太厲害了！')}</div>
+    ${ids.length ? `<div class="card">${ids.map(rowHTML).join('')}</div>` : ''}`);
+  $('back').onclick = home;
+  if(ids.length){ $('wc').onclick = () => cards(shuffle(ids).slice(0,10), wrongPage); $('wp').onclick = () => quiz('pick', shuffle(ids).slice(0,10), {t:'錯題本', back: wrongPage}); }
+}
+home();
+loadFixes();
+</script>
+</body>
+</html>
