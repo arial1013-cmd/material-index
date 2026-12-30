@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>數學夜市｜身障甄試數學概念遊戲</title>
+<style>
+:root{--bg:#1b1640;--card:#282155;--line:#453d84;--ink:#f7f3ff;--sub:#cfc9f5;--y:#ffd35c;--ok:#1f5b52;--no:#6a2f4a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:4px solid #7fe0ff;outline-offset:2px}g[data-hit]{cursor:pointer}g[data-hit]:focus{outline:none}g[data-hit]:focus-visible circle,g[data-hit]:focus-visible ellipse{stroke:#7fe0ff;stroke-width:6}
+header{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 16px;background:#120e30;position:sticky;top:0;z-index:5}
+#hm{background:none;border:0;font-size:22px;font-weight:800;color:var(--y);padding:6px 0}.bag{margin-left:auto;display:flex;gap:14px;font-size:16px}.bag b{color:var(--y);font-size:19px}
+main{max-width:860px;margin:0 auto;padding:14px 14px 50px}
+.hero{padding:0 4px 12px}.hero h2{font-size:28px;margin:14px 0 4px}.hero p{margin:0;color:var(--sub);max-width:34em}
+.bulbs{display:flex;justify-content:space-between;border-top:2px solid #6f68ad;padding:0 6px}.bulbs i{width:13px;height:17px;border-radius:45% 45% 50% 50%;background:var(--y);box-shadow:0 0 14px 3px #ffd35c88}.bulbs i:nth-child(3n+2){background:#ff8ab5;box-shadow:0 0 14px 3px #ff8ab588}.bulbs i:nth-child(3n){background:#7fe0ff;box-shadow:0 0 14px 3px #7fe0ff88}
+.street{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6px 0 14px}
+.stall{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:0 0 12px;overflow:hidden;text-align:center}.stall:hover,.big:hover,.lv:hover{border-color:var(--y)}
+.awn{display:block;width:100%;height:34px}.stall b{display:block;font-size:22px;margin-top:8px}.stall>span{color:var(--sub);font-size:16px}
+.got{display:flex;justify-content:center;gap:6px;margin-top:8px}.got .sn{width:44px}.sn{display:block;flex:none}.sn.off{filter:brightness(0) invert(1);opacity:.16}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.big{background:#3a2f7a;border:2px solid var(--line);border-radius:14px;padding:16px;text-align:left}.big b{display:block;font-size:20px;color:var(--y)}.big span{font-size:16px;color:var(--sub)}
+footer{text-align:center;font-size:15px;color:var(--sub);margin-top:22px}.link,.back{background:none;border:0;color:var(--sub);padding:9px 0;text-decoration:underline;text-underline-offset:4px}.back{text-decoration:none;color:var(--y)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;overflow:hidden}.card>.awn{margin:-18px -18px 12px;width:calc(100% + 36px)}
+h2{font-size:26px;margin:0 0 6px;line-height:1.4}h2 small{font-size:17px;font-weight:400;color:var(--sub);margin-left:12px}h3{margin:18px 0 8px}p{margin:0 0 10px}.note{font-size:16px;color:var(--sub);margin-top:12px}
+.lvs{display:grid;gap:10px}.lv{display:flex;gap:14px;align-items:center;text-align:left;background:#332b69;border:2px solid var(--line);border-radius:12px;padding:10px 14px}.lv .sn{width:58px}.lv b{display:block;font-size:20px}.lv small{font-size:16px;color:var(--sub)}
+.dots{display:flex;gap:7px;align-items:center;margin-bottom:8px}.dots i{width:14px;height:14px;border-radius:50%;background:#453d84}.dots .d{background:var(--y)}.dots .n{background:none;border:4px solid var(--y)}.dots span{margin-left:auto;font-size:16px;color:var(--sub)}
+.q{font-size:22px;line-height:1.6}.q b{color:var(--y);white-space:nowrap}.q .ca{color:#5fd6c4}.q .cb{color:#ff9d3c}.stage svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.live{text-align:center;font-size:20px;margin:6px 0;min-height:1.65em}.live:empty{display:none}.live b{color:#5fd6c4}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:center;margin:8px 0}.stp{display:grid;grid-template-columns:52px 54px 52px;align-items:center;text-align:center;background:#1e1846;border-radius:14px;padding:6px 10px}.stp span{grid-column:1/-1;font-size:16px;color:var(--sub)}.stp output{font-size:26px;font-weight:700}.stp button{height:50px;border:0;border-radius:12px;background:#5a50a8;font-size:26px;line-height:1}.stp button:disabled{opacity:.35;cursor:default}
+.pk{background:#1e1846;border:3px solid var(--line);border-radius:12px;padding:10px 20px;min-height:54px}.pk.on{border-color:var(--y);background:#4a3f16}
+.msg{border-radius:12px;padding:10px 14px;margin-top:10px;background:#332b69}.msg:empty{display:none}.msg.ok{background:var(--ok)}.msg.no{background:var(--no)}.msg b{color:var(--y)}
+.act{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.btn{flex:1;min-width:130px;min-height:52px;background:var(--y);color:#2a2350;font-weight:700;border:2px solid var(--y);border-radius:12px;padding:8px 18px}.btn.alt{background:none;color:var(--y)}.btn.small{flex:none;min-width:0;min-height:44px;padding:4px 18px;font-size:16px}
+.end{text-align:center}.end .sn{width:170px;margin:0 auto}.key{font-size:21px;background:#1e1846;border-radius:12px;padding:12px 16px;text-align:left}.pop{animation:pop .7s}@keyframes pop{0%{transform:scale(.2) rotate(-20deg)}60%{transform:scale(1.15) rotate(6deg)}100%{transform:none}}
+.bk{display:grid;grid-template-columns:1fr 1fr;gap:10px}.it{display:flex;gap:12px;background:#332b69;border-radius:12px;padding:12px}.it .sn{width:70px;height:70px}.it b{font-size:19px;display:block}.it small{color:var(--sub);font-size:15px}.it p{margin:4px 0 0;font-size:17px}.it .btn{margin-top:6px;display:block}
+.scene svg{display:block;width:100%;border-radius:12px}.cols{display:flex;gap:12px;align-items:center;margin-top:12px}.sw{width:48px;height:48px;border-radius:50%;border:4px solid var(--line)}.sw.on{border-color:var(--y)}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.buy{background:#332b69;border:2px solid var(--line);border-radius:12px;padding:10px;text-align:left}.buy b{display:block}.buy span{font-size:15px;color:var(--sub)}.buy.on{border-color:var(--y)}.buy:disabled{cursor:default;opacity:.7}
+@media(max-width:700px){.street{grid-template-columns:1fr 1fr;gap:10px}.bk{grid-template-columns:1fr}.stage{margin:0 -12px}}@media(max-width:460px){.two{grid-template-columns:1fr}.got .sn{width:38px}.stp{grid-template-columns:46px 42px 46px;padding:6px}.ctl{gap:8px}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+</style>
+</head>
+<body>
+<header><button id="hm">數學夜市</button><div class="bag"><span>小吃 <b id="cnt"></b></span><span>夜市幣 <b id="coin"></b></span></div></header>
+<main id="app"></main>
+<!-- ===== 小吃和重點句（要改文字改這裡） ===== -->
+<script>
+/* 小吃圖（畫布 100×100）與收藏的重點句：[名稱, 圖, 重點] */
+const c=(x,y,r,f,s='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${s}/>`,
+e=(x,y,a,b,f)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"/>`,
+r=(x,y,w,h,f,q=4,s='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${f}" ${s}/>`,
+p=(d,f)=>`<path d="${d}" fill="${f}"/>`,
+l=(d,f,w=3)=>`<path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,
+stick=(x=50,a=60,b=98)=>l(`M${x} ${a}V${b}`,'#c9a06a',4), plate=e(50,82,42,10,'#e9eef2')+e(50,80,34,7,'#fff'),
+bowl=f=>p('M12 52H88Q84 90 50 90T12 52z',f)+e(50,52,38,10,'#fff6e6'), bag=(f='#f6efe0')=>p('M24 44H76L70 94H30z',f)+l('M32 60H68M33 72H67','#d9534a',3);
+const SN={
+abs:[['地瓜球',bag()+[[34,40],[50,36],[66,40],[42,26],[58,26],[50,16]].map(a=>c(...a,10,'#f0a93a')+c(a[0]-3,a[1]-3,3,'#ffd98a')).join(''),'絕對值就是「距離」。離 3 不超過 2，就是從 1 到 5。'],
+ ['鹽酥雞',bag('#fff3d6')+[[32,40],[50,34],[66,42],[42,24],[60,22]].map(a=>r(a[0]-10,a[1]-8,20,16,'#c9762c',6)).join('')+p('M46 14q8-10 14 0q-6 8-14 0zM26 30q4-10 12-6q0 9-12 6z','#3f8a3f'),'|x − 3| ≤ 2：中間是 3，左右各走 2。看到 x + 2，要想成 x − (−2)，中間是 −2。'],
+ ['甜不辣',bag()+[[-18,34],[-4,50],[12,66]].map((a,i)=>`<g transform="rotate(${a[0]} ${a[1]} 40)">${r(a[1]-7,8,14,44,'#e8a24c',7)}</g>`).join(''),'≤ 是「不超過」，取中間；≥ 是「至少」，往兩邊跑。']],
+para:[['珍珠奶茶',p('M28 26H72L66 94H34z','#d9ab78')+r(24,20,52,8,'#fff',4)+l('M54 22L60 4','#e0546a',6)+[[40,86],[50,88],[60,86],[45,78],[56,78],[39,73],[62,72]].map(a=>c(...a,4.5,'#3a2620')).join(''),'y = (x − h)² + k 的頂點是 (h, k)。h 管左右，k 管上下。'],
+ ['木瓜牛奶',p('M30 24H70L65 94H35z','#f7a55b')+r(26,18,48,8,'#fff',4)+l('M46 20L40 4','#4a9c6d',6)+p('M42 50Q62 40 62 62T42 76Q34 62 42 50z','#e8702a')+[[48,58],[52,64],[48,69]].map(a=>c(...a,2.6,'#3a2620')).join(''),'括號裡是 x − 2，讓括號變成 0 的是 x = 2，所以頂點在右邊 2 格，不是左邊。'],
+ ['西瓜汁',p('M30 24H70L65 94H35z','#e8485a')+r(26,18,48,8,'#fff',4)+l('M56 20L64 4','#4a9c6d',6)+p('M58 30A22 22 0 0 1 90 12L86 34z','#3f8a3f')+p('M62 30A18 18 0 0 1 86 16L83 32z','#ff8a94'),'a 是正的開口向上，負的開口向下；a 離 0 愈遠，開口愈窄。']],
+circ:[['車輪餅',plate+e(50,60,32,18,'#c98238')+e(50,52,32,18,'#eab063')+e(50,52,22,11,'#d6953f'),'圓心到直線的距離，和半徑比大小，就知道交幾點。'],
+ ['甜甜圈',c(50,50,34,'#d9954a')+c(50,48,30,'#f28bb0')+c(50,49,11,'#2a2350')+[[34,34],[62,30],[72,50],[62,68],[36,66],[28,50]].map((a,i)=>r(a[0],a[1],8,3,['#fff','#ffe27a','#7fd3f0'][i%3],1.5)).join(''),'距離 < 半徑：交 2 點。距離 = 半徑：相切，1 點。距離 > 半徑：不相交。'],
+ ['蔥抓餅',plate+c(50,50,32,'#e9b659')+l('M50 50q6-8 12 0t-14 12t-20-14t26-18t24 24','#c98a30',3)+[[36,38],[64,36],[60,64],[38,62]].map(a=>r(...a,7,3,'#3f8a3f',1)).join(''),'題目給方程式時，先算「圓心到直線的距離」，再和半徑比。']],
+wave:[['棉花糖',stick(50,62)+[[36,44,17],[62,44,18],[50,28,18],[50,52,18],[34,30,12],[66,28,12]].map(a=>c(...a,'#ffc2dc')).join('')+l('M36 40q14-14 26 0','#ff9cc4',3),'y = A sin Bx：A 管高低，B 管快慢。'],
+ ['霜淇淋',p('M34 56H66L50 97z','#dca35a')+l('M40 62L56 82M60 62L44 82','#b97f38',2)+e(50,54,22,9,'#fff4dc')+e(50,42,17,9,'#fff9ec')+e(50,31,12,8,'#fff4dc')+p('M42 28Q46 10 56 12Q54 20 58 28z','#fff9ec'),'週期 = 2π ÷ B。B 變大，波變擠，週期反而變短。'],
+ ['旋風薯',stick(50,6,98)+[16,32,48,64,80].map((y,i)=>`<ellipse cx="50" cy="${y}" rx="${24-i%2*3}" ry="7" fill="none" stroke="#f0b440" stroke-width="7" transform="rotate(-14 50 ${y})"/>`).join(''),'最高到最低是「半個」週期；振幅是最高和最低相差的「一半」。']],
+prob:[['花枝丸',stick(50,10)+[22,44,66].map(y=>c(50,y,14,'#f0d9b0')+c(45,y-4,4,'#fff')+c(55,y+4,2,'#c98a4a')).join(''),'機率 = 想要的 ÷ 全部的。先數全部，再數想要的。'],
+ ['彩虹糖',bag('#cfe8f7')+[['#e8485a',36,38],['#f5c542',52,34],['#5ab56a',66,40],['#5a9be0',44,24],['#a56ad0',60,22]].map(a=>c(a[1],a[2],9,a[0])).join(''),'看到「已知抽到紅球」，分母就只剩下紅球。'],
+ ['綜合滷味',bowl('#b8483a')+r(22,36,18,14,'#7a4a2a',3)+c(52,40,10,'#d9a066')+r(64,34,14,16,'#c9803a',3)+p('M36 40q8-18 16-6q-4 10-16 6z','#3f8a3f'),'「紅球裡面是★」和「★裡面是紅球」不一樣，因為分母不同。']],
+vec:[['大腸包小腸',plate+`<g transform="rotate(-14 50 54)">${r(12,40,76,30,'#f2e3c8',15)}${r(8,40,84,16,'#b5402f',8)}</g>`+l('M26 48q8-6 14 0t14-2t14-2','#f5c542',3),'向量 AB = 終點 B − 起點 A。後面減前面。'],
+ ['潤餅',`<g transform="rotate(-24 50 50)">${r(32,8,36,78,'#fbf1dc',16)}${e(50,14,17,9,'#f0dfbc')}${c(44,13,4,'#5ab56a')}${c(52,16,4,'#e0702a')}${c(58,12,4,'#f5c542')}</g>`,'走 2 次 a、再走 1 次 b，寫成 2a + b。先後順序不影響終點。'],
+ ['烤香腸',stick(50,70)+r(36,8,28,66,'#b8402f',14)+l('M42 22l16 6M42 38l16 6M42 54l16 6','#7a2218',3),'垂直就是內積等於 0：x 乘 x、y 乘 y，相加剛好抵銷。']],
+seq:[['糖葫蘆',stick(50,8)+[20,40,60,80].map(y=>c(50,y,11,'#d9303e')+c(46,y-4,3,'#ff9aa2')).join(''),'從第 1 顆到第 n 顆，只走 n − 1 步。'],
+ ['烤玉米',stick(50,74)+e(50,44,18,38,'#f5c23a')+[0,1,2,3,4,5].map(i=>l(`M35 ${20+i*10}H65`,'#d99a1e',2)).join('')+l('M43 8V80M57 8V80','#d99a1e',2),'等差：a<sub>n</sub> = a<sub>1</sub> + (n − 1)d。最常錯的是寫成加 n 次。'],
+ ['烤麻糬',stick(50,8)+[22,46,70].map(y=>r(34,y-11,32,22,'#fff3df',8)+l(`M40 ${y-4}q10 8 20 0`,'#b9742c',4)).join(''),'等比是一直「乘」：a<sub>n</sub> = a<sub>1</sub> × r<sup>n − 1</sup>。']],
+pow:[['雞蛋糕',bag()+[[36,36],[60,34],[48,20]].map(a=>e(...a,14,11,'#f0b95a')+c(a[0]-4,a[1]-2,1.8,'#5a3a1a')+c(a[0]+4,a[1]-2,1.8,'#5a3a1a')+l(`M${a[0]-3} ${a[1]+3}q3 3 6 0`,'#5a3a1a',1.6)).join(''),'每次變 2 倍，按 3 次是 2 × 2 × 2 = 8 倍，不是 6 倍。'],
+ ['豆花',bowl('#4a7fa5')+e(50,51,32,7,'#fff')+[[34,50],[44,53],[58,50],[68,52]].map(a=>c(...a,4,'#a8622a')).join(''),'先算經過「幾個週期」，那就是乘了幾次。'],
+ ['芒果冰',bowl('#6a5acd')+p('M20 50Q30 18 50 14T80 50z','#f4fbff')+[[36,36],[52,26],[62,40],[46,44]].map(a=>r(a[0]-6,a[1]-6,13,12,'#f9b52b',3)).join(''),'log 1000 = 3，是在問「10 的幾次方是 1000」。小於 1 的數，答案是負的。']]};
+</script>
+<!-- ===== 八攤遊戲 ===== -->
+<script>
+/* 八攤遊戲。每個 round(lv) 回傳 {q:題目, s:狀態, ui:控制項, draw(s):畫面, check(s):{ok,msg}, show(s):示範答案} */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),K=a=>a[Math.floor(Math.random()*a.length)],SG=()=>Math.random()<.5?-1:1;
+const N=n=>String(n).replace('-','−'),PN=n=>n<0?`(${N(n)})`:N(n),sgn=(n,v='')=>n?(n<0?' − ':' + ')+Math.abs(n)+v:'';
+const svg=(b,h=300,n='')=>`<svg viewBox="0 0 640 ${h}" role="group" aria-label="${n}">${b}</svg>`;
+const tx=(x,y,t,f='#fff',z=20,a='middle')=>`<text x="${x}" y="${y}" fill="${f}" font-size="${z}" text-anchor="${a}">${t}</text>`;
+const ln=(d,f,w=3,x='')=>`<path d="${d}" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+const Y='#ffd35c',G='#8d86c9',W='#f7f3ff',C1='#5fd6c4',RD='#ff6f7d',DASH='stroke-dasharray="9 9"';
+const step=(k,t,a,b)=>({k,t,a,b}); // 加減控制項
+const GC=(a,b)=>b?GC(b,a%b):a;
+const grid=(u,cx,cy,nx,ny)=>{let s='';for(let i=-nx;i<=nx;i++)s+=ln(`M${cx+i*u} ${cy-ny*u}V${cy+ny*u}`,i?'#3a3470':G,i?1.5:3);for(let i=-ny;i<=ny;i++)s+=ln(`M${cx-nx*u} ${cy-i*u}H${cx+nx*u}`,i?'#3a3470':G,i?1.5:3);
+  for(let i=-nx;i<=nx;i++)if(i&&i%2===0)s+=tx(cx+i*u,cy+18,N(i),'#b9b3e6',14);for(let i=-ny;i<=ny;i++)if(i&&i%2===0)s+=tx(cx-12,cy-i*u+5,N(i),'#b9b3e6',14,'end');return s};
+const pq=(a,h,k)=>'y = '+(a===1?'':a===-1?'−':a===.5?'½':a===-.5?'−½':N(a))+(h?`(x${sgn(-h)})²`:'x²')+sgn(k);
+
+const GAMES=[
+{k:'abs',t:'射氣球',c:'絕對值',col:['#e8485a','#fff'],lv:['看距離射','看算式射','至少也來了'],how:'點氣球選起來，再按「確定」。再點一次可以取消。',
+round(lv){const a=lv===1?R(2,5):R(1,4)*(lv>1?SG():1),b=R(1,3),ge=lv===3&&Math.random()<.6,o=a-5,xs=[...Array(11)].map((_,i)=>o+i),ok=x=>ge?Math.abs(x-a)>=b:Math.abs(x-a)<=b;
+  return{q:lv===1?`射破離 <b>${a}</b> 不超過 <b>${b}</b> 格的氣球`:`射破符合 <b>|x${sgn(-a)}| ${ge?'≥':'≤'} ${b}</b> 的氣球`,s:{on:[]},
+  draw(s,end){return svg(ln('M20 250H620',G,4)+xs.map((x,i)=>{const X=45+i*55,y=i%2?80:145,on=s.on.includes(x);return ln(`M${X} 244V256`,W,3)+tx(X,284,N(x),x===a&&(lv===1||end)?Y:W,22)+`<g data-hit="${x}" tabindex="0" role="checkbox" aria-checked="${on}" aria-label="${N(x)}"><rect x="${X-38}" y="${y-45}" width="76" height="92" fill="transparent"/>`+ln(`M${X} ${y+34}V236`,'#6f68ad',1.5)+`<ellipse cx="${X}" cy="${y}" rx="25" ry="31" fill="${on?Y:['#e8485a','#4aa3df','#5ab56a','#b06ad8'][i%4]}" ${on?'stroke="#fff" stroke-width="4"':''}/>`+tx(X,y+8,on?'✓':N(x),on?'#2a2350':'#fff',22)+'</g>'}).join('')+(end?ln(`M${45+(5-b)*55} 298H${45+(5+b)*55}`,Y,5)+c(320,298,7,Y):''),310,'氣球排在數線上')},
+  hit(s,v){v=+v;s.on=s.on.includes(v)?s.on.filter(x=>x!==v):[...s.on,v]},
+  check(s){const w=xs.find(x=>ok(x)!==s.on.includes(x));if(w===undefined)return{ok:1,msg:`中間是 ${N(a)}，${ge?`離它至少 ${b} 格，所以往左右兩邊跑：x ≤ ${N(a-b)} 或 x ≥ ${N(a+b)}`:`左右各走 ${b} 格：${N(a-b)} ≤ x ≤ ${N(a+b)}`}。`};
+    return{msg:`看看 ${N(w)}：它離 ${N(a)} 有 ${Math.abs(w-a)} 格，題目要「${ge?'至少':'不超過'} ${b} 格」，所以${ok(w)?'要射破':'不能射'}。`}},
+  show(s){s.on=xs.filter(ok)}}}},
+
+{k:'para',t:'投籃機',c:'拋物線的頂點',col:['#ff9d3c','#fff'],lv:['邊玩邊看','看算式投籃','開口也要調'],how:'按加減移動曲線，讓最尖的那一點（頂點）到對的位置。',
+round(lv){let h,k;do{h=R(-4,4);k=R(-3,3)}while(!h||!k);const a=lv===3?K([-2,-1,-.5,.5,2]):1,A=[-2,-1,-.5,.5,1,2];
+  const cv=(a,h,k,col,x='')=>{let d='';for(let i=-70;i<=70;i++){const X=i/10,yv=a*(X-h)**2+k;if(Math.abs(yv)<=5.2)d+=(d?'L':'M')+(320+X*42)+' '+(180-yv*32).toFixed(1)}return ln(d,col,5,x)};
+  return{q:lv===1?'把曲線的頂點移到籃框上，看看算式怎麼變':`把曲線調成 <b>${pq(a,h,k)}</b>`,s:{h:0,k:0,a:4},ui:[step('h','左右',-5,5),step('k','上下',-4,4)].concat(lv===3?[step('a','開口',0,5)]:[]),lab:{a:s=>'a = '+{'-0.5':'−½','0.5':'½'}[A[s.a]]||'a = '+N(A[s.a]),...(lv===3?{}:{})},A,
+  draw(s,end){const hoop=lv===1||end?`<g>${`<ellipse cx="${320+h*42}" cy="${180-k*32}" rx="22" ry="8" fill="none" stroke="${RD}" stroke-width="5"/>`}</g>`:'';return svg(`<clipPath id="cp"><rect x="26" y="20" width="588" height="320"/></clipPath><g clip-path="url(#cp)">`+[...Array(15)].map((_,i)=>ln(`M${26+i*42} 20V340`,i===7?G:'#3a3470',i===7?3:1.5)).join('')+[...Array(11)].map((_,i)=>ln(`M26 ${20+i*32}H614`,i===5?G:'#3a3470',i===5?3:1.5)).join('')+[-6,-4,-2,2,4,6].map(i=>tx(320+i*42,199,N(i),'#b9b3e6',15)).join('')+[-4,-2,2,4].map(i=>tx(310,185-i*32,N(i),'#b9b3e6',15,'end')).join('')+cv(A[s.a],s.h,s.k,C1)+c(320+s.h*42,180-s.k*32,10,'#ff9d3c')+hoop+'</g>',360,'坐標平面上的拋物線')},
+  live:s=>lv===1?'現在的算式：<b>'+pq(1,s.h,s.k)+'</b>':'',
+  check(s){if(s.h===h&&s.k===k&&A[s.a]===a)return{ok:1,msg:`${pq(a,h,k)} 的頂點是 (${N(h)}, ${N(k)})${lv===3?`；a ${a>0?'是正的，開口向上':'是負的，開口向下'}`:''}。`};
+    if(s.h!==h)return{msg:lv===1?'左右還沒對準籃框。':s.h===-h?`左右方向反了。括號裡是 x${sgn(-h)}，要讓括號變成 0，x 要等於 ${N(h)}。`:`先看括號 (x${sgn(-h)})：x 等於多少時會變成 0？頂點就在那裡。`};
+    if(s.k!==k)return{msg:lv===1?'上下還沒對準籃框。':`左右對了。再看括號外面的「${sgn(k).trim()}」，它管上下。`};
+    return{msg:a*A[s.a]<0?`頂點對了。a 是${a>0?'正的，開口要向上':'負的，開口要向下'}。`:'頂點對了。a 離 0 愈遠，開口愈窄；愈靠近 0，開口愈寬。'}},
+  show(s){s.h=h;s.k=k;s.a=A.indexOf(a)}}}},
+
+{k:'circ',t:'套圈圈',c:'圓和直線',col:['#4aa3df','#fff'],lv:['移動直線','先猜再看','看方程式'],how:'比一比「圓心到直線的距離」和「半徑」。',
+round(lv){const r=R(2,4),want=R(0,2),nm=['完全不相交','剛好碰到 1 點（相切）','相交 2 點'];let d=want===1?r:want===2?R(0,r-1):R(r+1,r+2);if(lv===3&&!d)d=1;
+  const pic=(d,sh)=>{const u=26,cx=320,cy=140,y=cy+d*u,m=Math.sqrt(Math.max(0,r*r-d*d))*u;return svg(`<circle cx="${cx}" cy="${cy}" r="${r*u}" fill="#4aa3df33" stroke="#4aa3df" stroke-width="6"/>`+c(cx,cy,6,W)+ln(`M${cx} ${cy}L${cx-r*u*.8} ${cy-r*u*.6}`,'#4aa3df',4)+tx(cx-r*u*.8-12,cy-r*u*.6-6,'半徑 '+r,W,18,'end')+(sh?ln(`M60 ${y}H580`,Y,6)+(d?ln(`M${cx} ${cy}V${y}`,RD,4,DASH):'')+tx(cx+14,d?Math.max(cy+20,cy+d*u/2+6):cy-12,'距離 '+d,'#ffb3ba',18,'start')+(d<=r?(d===r?[0]:[-m,m]).map(z=>c(cx+z,y,9,RD)).join(''):''):''),320,'圓和直線')};
+  if(lv===1)return{q:`移動黃色直線，讓它和圓<b>${nm[want]}</b>`,s:{d:want===1?0:r},ui:[step('d','距離',0,6)],draw:s=>pic(s.d,1),
+    check:s=>((s.d<r?2:s.d===r?1:0)===want?{ok:1,msg:`半徑 ${r}，距離 ${s.d}。${['距離比半徑大，碰不到','距離等於半徑，剛好相切','距離比半徑小，穿過圓，交 2 點'][want]}。`}:{msg:`現在距離 ${s.d}、半徑 ${r}，交點有 ${s.d<r?2:s.d===r?1:0} 個。${['直線要離遠一點','距離要剛好等於半徑','直線要靠近一點'][want]}。`}),show(s){s.d=want===1?r:want===2?r-1:r+1}};
+  const eq=lv===3;return{q:eq?`圓 <b>x² + y² = ${r*r}</b> 和直線 <b>3x + 4y = ${5*d}</b> 有幾個交點？`:`圓的半徑是 <b>${r}</b>，圓心到直線的距離是 <b>${d}</b>，有幾個交點？`,s:{},pick:['0 個','1 個（相切）','2 個'],
+    draw:(s,end)=>eq&&!end?svg(tx(320,60,'距離 =',W,24)+tx(320,104,`|3 × 0 + 4 × 0 − ${5*d}|`,Y,26)+ln('M190 118H450',W,3)+tx(320,150,'√(3² + 4²)',Y,26)+tx(320,200,'圓心 (0, 0)；半徑是右邊的數開根號',C1,20),230,'距離算式'):pic(d,end),
+    check:s=>s.p===want?{ok:1,msg:`距離 ${d}、半徑 ${r}，${['距離比較大，沒有交點','兩個一樣大，剛好相切','距離比較小，交 2 點'][want]}。`}:{msg:eq?`分子是 ${5*d}，分母是 5，距離是 ${d}。半徑是 √${r*r} = ${r}，再比一次大小。`:`距離 ${d} 和半徑 ${r}，哪個大？距離愈大，直線離圓心愈遠。`},show(s){s.p=want}}}},
+
+{k:'wave',t:'摩天輪',c:'正弦函數的波',col:['#b06ad8','#fff'],lv:['邊玩邊看','看算式調波','看故事找數字'],how:'按加減改變波的高度和快慢。',
+round(lv){const wv=(A,B,col,x='',hu=26)=>{let d='';for(let i=0;i<=288;i++)d+=(i?'L':'M')+(32+i*2)+' '+(150-A*hu*Math.sin(B*i/288*2*Math.PI)).toFixed(1);return ln(d,col,5,x)};
+  const ax=ln('M32 150H612M32 20V280',G,3)+[-4,-2,2,4].map(i=>ln(`M26 ${150-i*26}H612`,'#3a3470',1.5)+tx(22,156-i*26,N(i),'#b9b3e6',15,'end')).join('')+tx(320,172,'π','#b9b3e6',18)+tx(604,172,'2π','#b9b3e6',18);
+  const pe=B=>({1:'2π',2:'π',3:'⅔π',4:'½π'}[B]);
+  if(lv<3){let A,B;do{A=R(1,4);B=R(1,4)}while(A===2&&B===1);const f=(A,B)=>`y = ${A===1?'':A} sin ${B===1?'':B}x`;
+   return{q:lv===1?'讓你的波和虛線的波疊在一起':`調出 <b>${f(A,B)}</b> 的波`,s:{A:2,B:1},ui:[step('A','高度',1,4),step('B','快慢',1,4)],
+    draw:(s,end)=>svg(ax+(lv===1||end?wv(A,B,Y,DASH):'')+wv(s.A,s.B,C1),300,'正弦波'),hide:lv===2,live:s=>lv===1?`現在的算式：<b>${f(s.A,s.B)}</b>`:'',
+    check:s=>s.A===A&&s.B===B?{ok:1,msg:`振幅是 ${A}；0 到 2π 有 ${B} 個完整的波，週期 = 2π ÷ ${B} = ${pe(B)}。`}:{msg:s.A!==A?(lv===1?'高度還不一樣。看最高點到中線幾格。':s.A===B&&s.B===A?'兩個數字放反了。sin 前面的數管高度，x 前面的數管快慢。':'先看 sin 前面的數，它是最高點的高度。'):(lv===1?'快慢還不一樣。數數看虛線有幾個完整的波。':`高度對了。x 前面是 ${B===1?'1（省略不寫）':B}，表示 0 到 2π 之間要有 ${B} 個完整的波。`)},show(s){s.A=A;s.B=B}}}
+  const hf=R(2,6),am=R(2,6),mid=am+R(1,4);return{q:`摩天輪從最高點轉到最低點要 <b>${hf} 分鐘</b>。最高 <b>${(mid+am)*2} 公尺</b>，最低 <b>${(mid-am)*2} 公尺</b>。週期和振幅是多少？`,s:{T:1,M:1},ui:[step('T','週期（分）',1,14),step('M','振幅（公尺）',1,24)],
+    draw:(s,end)=>{let d='';for(let i=0;i<=270;i++)d+=(i?'L':'M')+(50+i*2)+' '+(150-90*Math.cos(i/270*3*Math.PI)).toFixed(1);return svg(ln('M50 150H600',G,2,DASH)+ln(d,C1,5)+c(50,60,8,Y)+c(230,240,8,Y)+tx(70,46,`最高 ${(mid+am)*2}`,Y,18,'start')+tx(230,270,`最低 ${(mid-am)*2}`,Y,18)+ln('M50 290H230M50 283v14M230 283v14',RD,3)+tx(140,314,hf+' 分鐘','#ffb3ba',18)+(end?ln('M50 335H410M50 328v14M410 328v14',Y,3)+tx(430,341,`一個週期 ${2*hf} 分鐘`,Y,18,'start')+ln('M590 150V60M583 150h14M583 60h14',Y,3)+tx(576,110,`振幅 ${2*am}`,Y,18,'end'):''),352,'摩天輪高度的波')},
+    check:s=>s.T===2*hf&&s.M===2*am?{ok:1,msg:`最高到最低是半個週期，所以週期 ${2*hf} 分鐘。高低差 ${4*am} 公尺的一半，振幅 ${2*am} 公尺。`}:{msg:s.T!==2*hf?(s.T===hf?'從最高到最低，只轉了半圈。轉完一整圈要幾分鐘？':'一個週期是轉一整圈，從最高再回到最高。'):(s.M===4*am?'你算的是最高和最低的差。振幅是從中間算起，只要一半。':'週期對了。振幅 =（最高 − 最低）÷ 2。')},show(s){s.T=2*hf;s.M=2*am}}}},
+
+{k:'prob',t:'抽獎箱',c:'機率和條件機率',col:['#f5c542','#c0392b'],lv:['數一數','已知條件','小心分母'],how:'點球選起來。先圈「全部可能的球」，再圈「想要的球」。',
+round(lv){let B;const cnt=f=>B.filter(f).length;do{B=[...Array(12)].map(()=>({r:Math.random()<.5,s:Math.random()<.45}))}while(cnt(b=>b.r&&b.s)<1||cnt(b=>b.r&&!b.s)<1||cnt(b=>!b.r&&b.s)<1||cnt(b=>!b.r&&!b.s)<1||cnt(b=>b.r)===cnt(b=>b.s));
+  const r1=b=>b.r,r0=b=>!b.r,s1=b=>b.s,s0=b=>!b.s,t=lv===1?K([['','紅球',()=>1,r1],['','有★的球',()=>1,s1],['','藍球',()=>1,r0]]):lv===2?K([['抽到紅球','有★',r1,s1],['抽到藍球','有★',r0,s1]]):K([['抽到有★的球','是紅球',s1,r1],['抽到有★的球','是藍球',s1,r0],['抽到沒有★的球','是紅球',s0,r1],['抽到的不是紅球','沒有★',r0,s0]]);
+  const den=B.map((b,i)=>t[2](b)?i:-1).filter(i=>i>=0),num=den.filter(i=>t[3](B[i]));
+  return{q:lv===1?`抽 1 顆球，抽到<b>${t[1]}</b>的機率`:`<b>已知${t[0]}</b>，這顆球<b>${t[1]}</b>的機率`,s:{on:[],st:1},
+  live:s=>s.st===1?'第 1 步：圈出<b>所有可能的球</b>（分母）':`分母是 ${den.length}。第 2 步：在亮著的球裡，圈出<b>想要的球</b>（分子）`,
+  draw(s,end){return svg(`<rect x="70" y="14" width="500" height="292" rx="22" fill="#1e1846" stroke="${Y}" stroke-width="5"/>`+B.map((b,i)=>{const X=132+i%4*125,y=66+Math.floor(i/4)*94,on=s.on.includes(i),dim=(s.st===2||end)&&!den.includes(i);return`<g data-hit="${i}" tabindex="0" role="checkbox" aria-checked="${on}" aria-label="${b.r?'紅':'藍'}球${b.s?'有星星':''}" opacity="${dim?.22:1}"><rect x="${X-50}" y="${y-44}" width="100" height="90" fill="transparent"/>`+c(X,y,34,b.r?'#d93a4a':'#2f7fc4',on?`stroke="${Y}" stroke-width="8"`:'')+tx(X,y-8+(b.s?18:15),b.s?'★':b.r?'紅':'藍',b.s?'#fff3a8':'#ffffffcc',b.s?34:18)+'</g>'}).join(''),320,'抽獎箱裡的 12 顆球')},
+  hit(s,v){v=+v;if(s.st===2&&!den.includes(v))return;s.on=s.on.includes(v)?s.on.filter(x=>x!==v):[...s.on,v]},
+  check(s){const T=s.st===1?den:num,w=B.findIndex((b,i)=>T.includes(i)!==s.on.includes(i));if(s.st===1){if(w<0){s.st=2;s.on=[];return{next:1,msg:`對，可能的球有 ${den.length} 顆。`}}return{msg:lv===1?'還沒有任何條件，12 顆都有可能，全部都要圈。':`已經知道${t[0]}了，只圈符合這個條件的球，其他的不可能。`}}
+    return w<0?{ok:1,msg:`機率是 ${num.length} ÷ ${den.length}，也就是 ${den.length} 分之 ${num.length}${GC(num.length,den.length)>1?`，約分後是 ${den.length/GC(num.length,den.length)} 分之 ${num.length/GC(num.length,den.length)}`:''}。${lv>1?`分母不是 12，因為已知${t[0]}。`:''}`}:{msg:`只看亮著的球，圈出${lv===1?t[1]:'「'+t[1]+'」的'}。`}},
+  show(s){s.st=2;s.on=num.slice()},all:den}}},
+
+{k:'vec',t:'遙控車',c:'向量',col:['#5ab56a','#fff'],lv:['從 A 開到 B','兩種按鈕','轉直角'],how:'按加減，讓小車開到星星。',
+round(lv){const u=36,cx=320,cy=180,X=x=>cx+x*u,V=y=>cy-y*u,G0=grid(u,cx,cy,8,4),st=(x,y,t)=>tx(X(x),V(y)+10,'★',Y,32)+(t?tx(X(x)+20,V(y)-8,t,Y,20):'');
+  const ar=(a,b,x,y,f,w=5)=>{if(a===x&&b===y)return'';const g=Math.atan2(V(y)-V(b),X(x)-X(a)),q=z=>`${(X(x)-15*Math.cos(g+z)).toFixed(1)} ${(V(y)-15*Math.sin(g+z)).toFixed(1)}`;return ln(`M${X(a)} ${V(b)}L${X(x)} ${V(y)}M${q(.5)}L${X(x)} ${V(y)}L${q(-.5)}`,f,w)};
+  if(lv===1){let a,b,x,y;do{a=R(-5,5);b=R(-3,3);x=R(-5,5);y=R(-3,3)}while(Math.abs(x-a)>8||x===a||y===b||(!a&&!b));return{q:`A(${N(a)}, ${N(b)}) 開到 B(${N(x)}, ${N(y)})，向量 AB 是多少？`,s:{x:0,y:0},ui:[step('x','左右',-10,10),step('y','上下',-6,6)],
+    draw:s=>svg(G0+st(x,y,'B')+ar(a,b,a+s.x,b+s.y,C1)+c(X(a),V(b),9,RD)+tx(X(a)-18,V(b)-10,'A','#ffb3ba',20),360,'方格上的 A 和 B'),live:s=>`向量 = <b>(${N(s.x)}, ${N(s.y)})</b>`,
+    check:s=>s.x===x-a&&s.y===y-b?{ok:1,msg:`B − A = (${N(x)} − ${PN(a)}, ${N(y)} − ${PN(b)}) = (${N(x-a)}, ${N(y-b)})。`}:{msg:s.x===a-x&&s.y===b-y?'方向剛好相反。要從 A 出發，用終點 B 減起點 A。':s.x===x&&s.y===y?'那是 B 的坐標。車子是從 A 出發，不是從原點，要數「走了幾格」。':'從 A 出發，左右走幾格？上下走幾格？往左、往下是負的。'},show(s){s.x=x-a;s.y=y-b}}}
+  if(lv===2){let a,b,p,q,x,y;do{a=[R(1,3),R(-1,2)];b=[R(-2,2),R(1,2)];p=R(-2,3);q=R(-2,3);x=p*a[0]+q*b[0];y=p*a[1]+q*b[1]}while(a[0]*b[1]===a[1]*b[0]||!p||!q||Math.abs(x)>7||Math.abs(y)>4);const f=v=>`(${N(v[0])}, ${N(v[1])})`;
+   return{q:`只能用 <b class="ca">a = ${f(a)}</b> 和 <b class="cb">b = ${f(b)}</b>，開到星星 (${N(x)}, ${N(y)})`,s:{p:0,q:0},ui:[step('p','a 走幾次',-4,4),step('q','b 走幾次',-4,4)],live:s=>`現在到了 <b>(${N(s.p*a[0]+s.q*b[0])}, ${N(s.p*a[1]+s.q*b[1])})</b>`,
+    draw:s=>{let o='',m=0,n=0;for(let i=0;i<Math.abs(s.p);i++){const z=Math.sign(s.p);o+=ar(m,n,m+z*a[0],n+z*a[1],C1);m+=z*a[0];n+=z*a[1]}for(let i=0;i<Math.abs(s.q);i++){const z=Math.sign(s.q);o+=ar(m,n,m+z*b[0],n+z*b[1],'#ff9d3c');m+=z*b[0];n+=z*b[1]}return svg(G0+st(x,y)+o+c(X(m),V(n),9,RD),360,'用兩種向量走到星星')},
+    check:s=>s.p===p&&s.q===q?{ok:1,msg:`${p===1?'':p===-1?'−':N(p)}a${q<0?' − ':' + '}${Math.abs(q)===1?'':Math.abs(q)}b = (${N(x)}, ${N(y)})。負的次數就是反方向走。`}:{msg:'還沒到星星。先試一種按鈕，看它往哪個方向走；次數可以是負的，會倒著走。'},show(s){s.p=p;s.q=q}}}
+  let a,t;do{a=[R(1,4)*SG(),R(1,3)*SG()];t=R(1,2)*SG()}while(Math.abs(a[1]*t)>6||Math.abs(a[0]*t)>4||Math.abs(a[0])===Math.abs(a[1]));const bx=-a[1]*t,by=a[0]*t;
+   return{q:`<b class="ca">a = (${N(a[0])}, ${N(a[1])})</b>，<b class="cb">b = (${N(bx)}, ?)</b>。調整 ?，讓 b 和 a 垂直`,s:{y:0},ui:[step('y','b 的 y',-4,4)],live:s=>`b = <b>(${N(bx)}, ${N(s.y)})</b>`,
+    draw:(s,end)=>svg(G0+ar(0,0,a[0],a[1],C1,6)+ar(0,0,bx,s.y,'#ff9d3c',6)+(end?(()=>{const L=Math.hypot(...a),M=Math.hypot(bx,s.y)||1,p1=[a[0]/L*.5,a[1]/L*.5],p2=[bx/M*.5,s.y/M*.5];return ln(`M${X(p1[0])} ${V(p1[1])}L${X(p1[0]+p2[0])} ${V(p1[1]+p2[1])}L${X(p2[0])} ${V(p2[1])}`,W,3)})():''),360,'兩個向量'),
+    check:s=>{const v=a[0]*bx+a[1]*s.y,z=`${N(a[0])} × ${PN(bx)} + ${PN(a[1])} × ${PN(s.y)} = ${N(v)}`;return v===0?{ok:1,msg:`內積 ${z}，剛好是 0，所以垂直。`}:{msg:`內積 ${z}。要變成 0 才垂直，再調一下 y。`}},show(s){s.y=by}}}},
+
+{k:'seq',t:'糖葫蘆',c:'數列走幾步',col:['#d9303e','#ffe9ec'],lv:['數得到的','串很長的','加還是乘'],how:'想一想：從第 1 顆走到那一顆，要走幾步？',
+round(lv){const m=lv===3&&Math.random()<.6,n=lv===1?R(4,7):m?R(5,7):R(9,25),a=R(1,5),d=m?R(2,3):R(2,7),val=k=>m?a*d**k:a+k*d;
+  return{q:`第 1 顆寫 <b>${a}</b>，每往後一顆就<b>${m?'乘':'加'} ${d}</b>。第 <b>${n}</b> 顆，要${m?'乘':'加'}幾次 ${d}？`,s:{k:0},ui:[step('k',m?'乘幾次':'加幾次',0,30)],live:s=>`${a}${m?` × ${d}<sup>${s.k}</sup>`:` + ${s.k} × ${d}`}`,
+  draw(s,end){const sh=lv===1?n:3,X=i=>lv===1?320+(i-(n-1)/2)*84:[90,190,290,550][i],ball=(x,t,b,f='#d9303e')=>c(x,150,33,f)+c(x-11,138,7,'#ff9aa2')+tx(x,158,t,'#fff',24)+tx(x,212,b,'#cfc9f5',17);let o=ln(`M${X(0)-50} 150H${(lv===1?X(n-1):550)+50}`,'#c9a06a',7);
+    for(let i=0;i<sh;i++){const last=lv===1&&i===n-1;o+=ball(X(i),i===0?a:last&&!end?'?':i<2||end?val(i):'',`第 ${i+1} 顆`,last?'#b06ad8':undefined);if(i<sh-1&&(lv===1||i<2))o+=ln(`M${X(i)+8} 108Q${(X(i)+X(i+1))/2} 70 ${X(i+1)-8} 108`,i<s.k?Y:'#4b448a',4)+tx((X(i)+X(i+1))/2,74,(m?'×':'+')+d,i<s.k?Y:'#8d86c9',18)}
+    if(lv>1)o+=tx(420,158,'……',W,34)+ball(550,end?val(n-1):'?',`第 ${n} 顆`,'#b06ad8');return svg(o,240,'一串糖葫蘆')},
+  check:s=>s.k===n-1?{ok:1,msg:`第 1 顆到第 ${n} 顆走 ${n-1} 步：${m?`${a} × ${d} 的 ${n-1} 次方`:`${a} + ${n-1} × ${d}`} = ${val(n-1)}。`}:{msg:s.k===n?`最常見的錯！第 1 顆本來就有了，不用${m?'乘':'加'}。想想第 2 顆${m?'乘':'加'}了幾次？`:`第 2 顆${m?'乘':'加'} 1 次，第 3 顆${m?'乘':'加'} 2 次，那第 ${n} 顆呢？`},show(s){s.k=n-1}}}},
+
+{k:'pow',t:'雞蛋糕',c:'倍數成長和 log',col:['#f0b95a','#6b3f1d'],lv:['按幾次才夠','算經過幾輪','log 在問什麼'],how:'找出「乘了幾次」，也就是幾次方。',
+round(lv){const dots=(n,k)=>{const q=Math.min(n,128),co=q>32?16:8,g=q>32?36:62,rr=q>32?14:24;return[...Array(q)].map((_,i)=>e(320+(i%co-(Math.min(q,co)-1)/2)*g,46+Math.floor(i/co)*(q>32?30:54),rr,rr*.8,'#f0b95a')).join('')};
+  if(lv===1){const b=R(2,3),k=b===2?R(2,6):R(2,4),t=b**k;return{q:`機器每按 1 次，雞蛋糕就變成 <b>${b} 倍</b>。從 1 個變成 <b>${t} 個</b>，要按幾次？`,s:{k:0},ui:[step('k','按幾次',0,b===2?7:4)],draw:s=>svg(dots(b**s.k),260,'雞蛋糕'),live:s=>`現在有 <b>${b**s.k}</b> 個`,
+    check:s=>s.k===k?{ok:1,msg:`${Array(k).fill(b).join(' × ')} = ${t}，也就是 ${b} 的 ${k} 次方。`}:{msg:b**s.k<t?'還不夠，繼續按。注意每次增加的數量愈來愈多。':'太多了，少按幾次。'},show(s){s.k=k}}}
+  if(lv===2){const T=R(2,6),k=R(2,6),b=K([2,3,10]),n0=K([5,10,20,100]);return{q:`細菌每 <b>${T} 小時</b>變成 ${b} 倍，一開始有 ${n0} 個。<b>${T*k} 小時</b>後，總共乘了幾次 ${b}？`,s:{k:0},ui:[step('k','乘幾次',0,30)],live:s=>`${n0} × ${b}<sup>${s.k}</sup>`,
+    draw:(s,end)=>svg(ln('M40 90H600',G,4)+[...Array(k+1)].map((_,i)=>{const x=50+i*540/k;return ln(`M${x} 80V100`,W,4)+tx(x,128,i<2||i===k||end?i*T+' 時':'',W,18)+(end&&i<k?ln(`M${x+6} 74Q${x+270/k} 34 ${x+540/k-6} 74`,Y,4)+tx(x+270/k,40,'×'+b,Y,18):'')}).join(''),150,'時間線'),
+    check:s=>s.k===k?{ok:1,msg:`${T*k} ÷ ${T} = ${k} 輪，所以乘 ${k} 次：${n0} × ${b} 的 ${k} 次方 = ${n0*b**k} 個。`}:{msg:s.k===T*k?`不是每小時都乘，是每 ${T} 小時才乘 1 次。`:`${T*k} 小時裡面，有幾個 ${T} 小時？`},show(s){s.k=k}}}
+  const b=K([10,10,2,3]),k=b===10?K([-3,-2,-1,1,2,3,4,5]):R(1,b===2?6:4),v=k<0?(10**k).toFixed(-k):b**k;return{q:`<b>log${b===10?'':`<sub>${b}</sub>`} ${v}</b> 是多少？也就是 ${b} 的幾次方會等於 ${v}？`,s:{k:0},ui:[step('k','幾次方',-4,7)],live:s=>`${b}<sup>${N(s.k)}</sup> = ?`,
+    draw:(s,end)=>svg(tx(320,72,`${b} 的 ? 次方 = ${v}`,Y,34)+(end?tx(320,122,`? = ${N(k)}`,C1,30):b===10?tx(320,122,'10 的 0 次方是 1；每少 1 次，就除以 10','#cfc9f5',20):tx(320,122,`${b} 的 0 次方是 1；每多 1 次，就乘 ${b}`,'#cfc9f5',20)),150,'log 題目'),
+    check:s=>s.k===k?{ok:1,msg:`${b} 的 ${N(k)} 次方 = ${v}，所以 log${b===10?'':'（底數 '+b+'）'} ${v} = ${N(k)}。`}:{msg:`${b} 的 ${N(s.k)} 次方是 ${s.k<0?(b===10?(10**s.k).toFixed(-s.k):`${b**-s.k} 分之 1`):b**s.k}，${b**s.k<b**k?'太小了，次方要大一點':'太大了，次方要小一點'}。`},show(s){s.k=k}}}}
+];
+</script>
+<!-- ===== 介面 ===== -->
+<script>
+(function(){'use strict';
+const KEY='exam-math-market.v1',RN=5,blank=()=>({got:{},best:{},coin:0,own:{},off:{},col:0});
+let S;try{S=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY))||{})}catch(x){S=blank()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}};
+const app=document.getElementById('app'),$=h=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild},add=h=>app.appendChild($(h));
+const id=(k,l)=>k+l,ns=()=>Object.keys(S.got).length,coin=()=>{document.getElementById('coin').textContent=S.coin;document.getElementById('cnt').textContent=ns()+' / 24'};
+const pic=(k,l,off)=>`<svg class="sn${off?' off':''}" viewBox="0 0 100 100" aria-hidden="true">${SN[k][l-1][1]}</svg>`;
+const awn=(a,b)=>`<svg class="awn" viewBox="0 0 160 34" preserveAspectRatio="none" aria-hidden="true">${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${i*20} 0h20v22a10 11 0 0 1-20 0z" fill="${i%2?b:a}"/>`).join('')}</svg>`;
+function scr(back,f){app.innerHTML='';scrollTo(0,0);coin();if(back){add('<button class="back">← '+back+'</button>').onclick=f||home}}
+
+function home(){scr();
+  add(`<section class="hero"><div class="bulbs" aria-hidden="true">${'<i></i>'.repeat(14)}</div><h2>${ns()?ns()===24?'整條夜市都吃完了！':'今天想逛哪一攤？':'歡迎光臨數學夜市'}</h2><p>每一攤玩一個數學概念，過關就得到小吃。答錯不扣分，會告訴你哪裡要再想。</p></section>`);
+  const g=add('<div class="street"></div>');GAMES.forEach(q=>{const b=$(`<button class="stall">${awn(...q.col)}<b>${q.t}</b><span>${q.c}</span><div class="got">${[1,2,3].map(l=>pic(q.k,l,!S.got[id(q.k,l)])).join('')}</div></button>`);b.onclick=()=>stall(q);g.appendChild(b)});
+  const n=add('<div class="two"><button class="big"><b>我的攤位</b><span>用夜市幣布置，展示收集到的小吃</span></button><button class="big"><b>小吃圖鑑</b><span>每樣小吃都附一句數學重點</span></button></div>');n.children[0].onclick=mine;n.children[1].onclick=book;
+  add('<footer><button class="link">清除這台裝置的紀錄</button><p>新竹市立成德高中　杜昀蓁</p></footer>').querySelector('button').onclick=()=>{if(confirm('確定要清除全部小吃、夜市幣和布置嗎？')){S=blank();save();home()}}}
+
+function stall(q){scr('回夜市');const p=add(`<section class="card">${awn(...q.col)}<h2>${q.t}<small>${q.c}</small></h2><p>${q.how}</p><div class="lvs"></div><p class="note">一關 ${RN} 題，答對 3 題就得到小吃。每一關都可以直接玩。</p></section>`).querySelector('.lvs');
+  [1,2,3].forEach(l=>{const h=S.got[id(q.k,l)],b=$(`<button class="lv">${pic(q.k,l,!h)}<span><b>第 ${l} 關　${q.lv[l-1]}</b><small>${h?'已收集：'+SN[q.k][l-1][0]+'，最佳 '+S.best[id(q.k,l)]+' / '+RN:'過關得到：'+SN[q.k][l-1][0]}</small></span></button>`);b.onclick=()=>play(q,l);p.appendChild(b)})}
+
+function play(q,lv){let i=0,good=0,pay=0,last='';const seen=[];
+  function next(){if(i>=RN)return end();let g,t=0;do g=q.round(lv);while(seen.includes(g.q)&&t++<20);seen.push(g.q);turn(g)}
+  function turn(g){const s=g.s;let miss=0,done=false;scr('離開這一攤',()=>stall(q));
+    const box=add(`<section class="card play"><div class="dots" aria-label="第 ${i+1} 題，共 ${RN} 題">${[...Array(RN)].map((_,j)=>`<i class="${j<i?'d':j===i?'n':''}"></i>`).join('')}<span>${q.t}　第 ${lv} 關</span></div><p class="q">${g.q}</p><div class="stage"></div><p class="live"></p><div class="ctl"></div><div class="msg" role="status"></div><div class="act"><button class="btn go">確定</button></div></section>`);
+    const ST=box.querySelector('.stage'),LV=box.querySelector('.live'),CT=box.querySelector('.ctl'),MS=box.querySelector('.msg'),AC=box.querySelector('.act'),val={};
+    (g.ui||[]).forEach(u=>{const w=$(`<div class="stp"><span>${u.t}</span><button aria-label="${u.t}減少">−</button><output></output><button aria-label="${u.t}增加">＋</button></div>`),[a,b]=w.querySelectorAll('button'),m=d=>{if(done)return;s[u.k]=Math.max(u.a,Math.min(u.b,s[u.k]+d));draw()};a.onclick=()=>m(-1);b.onclick=()=>m(1);val[u.k]=()=>{w.querySelector('output').textContent=u.k==='a'?{'-0.5':'−½','0.5':'½'}[g.A[s.a]]||N(g.A[s.a]):N(s[u.k]);a.disabled=done||s[u.k]<=u.a;b.disabled=done||s[u.k]>=u.b};CT.appendChild(w)});
+    if(g.pick)g.pick.forEach((t,j)=>{const b=$(`<button class="pk">${t}</button>`);b.onclick=()=>{if(done)return;s.p=j;draw()};val['p'+j]=()=>{b.classList.toggle('on',s.p===j);b.setAttribute('aria-pressed',s.p===j);b.disabled=done};CT.appendChild(b)});
+    function draw(){const f=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.hit:undefined;ST.innerHTML=g.draw(s,done);LV.innerHTML=g.live&&!done?g.live(s):'';Object.values(val).forEach(x=>x());
+      ST.querySelectorAll('[data-hit]').forEach(el=>{if(done)return el.removeAttribute('tabindex');const h=()=>{if(done)return;g.hit(s,el.dataset.hit);draw()};el.onclick=h;el.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();h()}}});if(f!==undefined){const el=ST.querySelector(`[data-hit="${f}"]`);if(el&&!done)el.focus()}}
+    if(g.all&&lv===1){const b=$('<button class="btn alt">全部圈起來</button>');b.onclick=()=>{if(s.st===1){s.on=g.all.slice();draw();b.remove()}};AC.prepend(b)}
+    AC.querySelector('.go').onclick=()=>{if(g.pick&&s.p===undefined){MS.className='msg';MS.textContent='先選一個答案。';return}const v=g.check(s);
+      if(v.next){MS.className='msg ok';MS.textContent=v.msg;AC.querySelectorAll('.alt').forEach(b=>b.remove());draw();return}
+      if(v.ok)return fin(true,v.msg);miss++;MS.className='msg no';MS.textContent=v.msg;if(miss===2){const b=$('<button class="btn alt">看示範</button>');b.onclick=()=>{g.show(s);fin(false,g.check(s).msg)};AC.prepend(b)}};
+    function fin(ok,m){done=true;draw();const w=ok?miss?1:2:0;if(ok)good++;pay+=w;MS.className='msg '+(ok?'ok':'');MS.innerHTML=`<b>${ok?(miss?'想通了！':'漂亮！')+' 夜市幣 +'+w:'示範'}</b>　${m}`;AC.innerHTML='';const b=$(`<button class="btn">${i+1>=RN?'看結果':'下一題'}</button>`);b.onclick=()=>{i++;next()};AC.appendChild(b);b.focus({preventScroll:true})}
+    draw()}
+  function end(){const k=id(q.k,lv),ok=good>=3,neu=ok&&!S.got[k];S.coin+=pay+(neu?5:0);if(ok)S.got[k]=1;S.best[k]=Math.max(S.best[k]||0,good);if(!ok)delete S.best[k+'x'];save();scr('回夜市');
+    const n=SN[q.k][lv-1],p=add(`<section class="card end">${ok?`<div class="${neu?'pop':''}">${pic(q.k,lv)}</div><h2>${neu?'得到新的小吃：':'又吃了一份：'}${n[0]}</h2><p class="key">${n[2]}</p>`:'<h2>差一點點</h2><p>再答對 '+(3-good)+' 題就能得到小吃。題目會換數字，可以馬上再試。</p>'}<p>答對 ${good} / ${RN} 題，夜市幣 +${pay+(neu?5:0)}${neu?'（含新小吃獎勵 5）':''}</p><div class="act"><button class="btn alt">${ok&&lv<3?'再玩這一關':'再玩一次'}</button>${ok&&lv<3?`<button class="btn">玩第 ${lv+1} 關</button>`:'<button class="btn">換一攤</button>'}</div></section>`).querySelectorAll('.act button');
+    p[0].onclick=()=>play(q,lv);p[1].onclick=()=>ok&&lv<3?play(q,lv+1):home()}
+  next()}
+
+function book(){scr('回夜市');const g=add(`<section class="card"><h2>小吃圖鑑<small>${ns()} / 24</small></h2><p>考前把重點句看一遍，就是一份概念筆記。</p><div class="bk"></div></section>`).querySelector('.bk');
+  GAMES.forEach(q=>[1,2,3].forEach(l=>{const h=S.got[id(q.k,l)],n=SN[q.k][l-1],b=$(`<div class="it">${pic(q.k,l,!h)}<div><b>${h?n[0]:'？？？'}</b><small>${q.t}　第 ${l} 關</small>${h?`<p>${n[2]}</p>`:''}</div></div>`);if(!h){const y=$('<button class="btn small">去玩</button>');y.onclick=()=>play(q,l);b.lastElementChild.appendChild(y)}g.appendChild(b)}))}
+
+const DECO=[['lan','紅燈籠',10,[80,560].map(x=>ln(`M${x} 62v18`,Y,3)+e(x,102,24,22,'#e0323f')+r(x-12,78,24,6,Y,2)+r(x-12,120,24,6,Y,2)+ln(`M${x} 126v16`,Y,3)).join('')],
+['flag','彩色旗',15,ln('M20 22Q320 70 620 22','#cfc9f5',2)+[...Array(12)].map((_,i)=>{const x=46+i*50,y=24+22*(1-((x-320)/300)**2);return p(`M${x-13} ${y}h26l-13 24z`,['#e8485a','#f5c542','#5ab56a','#4aa3df'][i%4])}).join('')],
+['sign','霓虹招牌',20,r(215,74,210,46,'#1a1440',10,`stroke="#ff5fa2" stroke-width="5"`)+tx(320,106,'數學好好吃','#ff9cc8',27)],
+['menu','手寫菜單',15,r(24,286,84,104,'#24523f',6,'stroke="#a8743c" stroke-width="7"')+tx(66,318,'今日','#fff',19)+tx(66,344,'a²+b²','#ffe27a',20)+tx(66,372,'=c²','#ffe27a',20)+ln('M34 394l-8 16M98 394l8 16','#a8743c',6)],
+['plant','發財樹',10,p('M546 372h52l-7 38h-38z','#c0572e')+ln('M572 372V320','#7a5030',7)+[[552,322],[592,322],[572,302],[558,304],[588,304]].map(a=>e(...a,18,12,'#4fa35a')).join('')],
+['cat','招財貓',30,`<g transform="translate(284 292)">${p('M12 26L16 0L32 16H48L64 0L68 26z','#fff')+e(40,36,32,26,'#fff')+e(40,76,29,28,'#fff')+c(29,34,3.5,'#2a2350')+c(51,34,3.5,'#2a2350')+p('M36 42h8l-4 5z','#ff8a94')+ln('M34 50q3 4 6 0q3 4 6 0','#2a2350',2)+r(20,56,40,7,'#e0323f',3)+c(40,64,6,Y)+e(72,30,9,18,'#fff')+e(40,84,13,16,Y)}</g>`],
+['stool','紅色塑膠椅',15,[210,380].map(x=>p(`M${x} 366h54l8 48h-11l-4-30h-40l-4 30h-11z`,'#e0323f')+r(x-4,360,62,10,'#f0525e',4)).join('')],
+['fire','煙火',40,[[110,70,'#ffd35c'],[330,34,'#ff8ab5'],[540,64,'#7fe0ff']].map(a=>[...Array(12)].map((_,i)=>{const g=i*Math.PI/6;return ln(`M${(a[0]+12*Math.cos(g)).toFixed(1)} ${(a[1]+12*Math.sin(g)).toFixed(1)}L${(a[0]+34*Math.cos(g)).toFixed(1)} ${(a[1]+34*Math.sin(g)).toFixed(1)}`,a[2],3)}).join('')).join('')]];
+const COL=[['#e8485a','#fff'],['#4aa3df','#fff'],['#5ab56a','#fff'],['#b06ad8','#ffe27a']];
+function scene(){const on=k=>S.own[k]&&!S.off[k],D=k=>on(k)?DECO.find(d=>d[0]===k)[3]:'',[a,b]=COL[S.col],L=[];GAMES.forEach(q=>[1,2,3].forEach(l=>{if(S.got[id(q.k,l)])L.push([q.k,l])}));
+  return`<svg viewBox="0 0 640 430" role="img" aria-label="我的攤位"><rect width="640" height="430" fill="#17123a"/>${[[60,40],[180,24],[270,70],[420,30],[500,90],[600,30],[30,120],[610,130]].map(q=>c(...q,2.5,'#fff')).join('')}<rect y="396" width="640" height="34" fill="#2c2558"/>${D('fire')}${r(128,130,384,130,'#4a2f22',0)}${[...Array(12)].map((_,i)=>p(`M${116+i*34} 122h34v26a17 14 0 0 1-34 0z`,i%2?b:a)).join('')}${r(116,112,408,14,'#7a4a2a',4)}${r(128,126,9,270,'#7a4a2a',0)}${r(503,126,9,270,'#7a4a2a',0)}${r(108,262,424,16,'#d9a45c',5)}${r(120,278,400,118,'#a8693a',0)}${r(140,204,360,8,'#d9a45c',2)}${D('flag')}${D('sign')}${L.map((q,i)=>`<svg x="${143+i%12*29.5}" y="${i<12?172:230}" width="32" height="32" viewBox="0 0 100 100">${SN[q[0]][q[1]-1][1]}</svg>`).join('')}${L.length?'':tx(320,340,'過關後，小吃會擺在架上','#ffe9c9',20)}${D('cat')}${D('lan')}${D('stool')}${D('menu')}${D('plant')}</svg>`}
+function mine(){scr('回夜市');const p1=add(`<section class="card"><h2>我的攤位</h2><div class="scene">${scene()}</div><div class="cols"><span>棚子顏色</span></div><h3>布置</h3><div class="shop"></div></section>`),re=()=>{const y=scrollY;mine();scrollTo(0,y)};
+  COL.forEach((q,i)=>{const b=$(`<button class="sw${S.col===i?' on':''}" aria-pressed="${S.col===i}" aria-label="棚子顏色 ${i+1}" style="background:repeating-linear-gradient(90deg,${q[0]} 0 11px,${q[1]} 11px 22px)"></button>`);b.onclick=()=>{S.col=i;save();re()};p1.querySelector('.cols').appendChild(b)});
+  DECO.forEach(d=>{const h=S.own[d[0]],lack=d[2]-S.coin,b=$(`<button class="buy${h&&!S.off[d[0]]?' on':''}" ${!h&&lack>0?'disabled':''}><b>${d[1]}</b><span>${h?S.off[d[0]]?'已收起，點一下擺出來':'擺出來了，點一下收起':lack>0?`${d[2]} 幣，還差 ${lack}`:`${d[2]} 幣，點一下買`}</span></button>`);b.onclick=()=>{if(h){S.off[d[0]]=!S.off[d[0]]}else{S.coin-=d[2];S.own[d[0]]=1}save();re()};p1.querySelector('.shop').appendChild(b)})}
+document.getElementById('hm').onclick=home;
+home();
+})();
+</script>
+</body>
+</html>
