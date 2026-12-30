@@ -24,6 +24,14 @@ body.ancient{ --main:#7A5C46; --mainl:#F2E8DE; }
 .rare.r2{ background:#dcefdc; color:#2c6338; } .rare.r3{ background:#dbe8fa; color:#24508f; } .rare.r4{ background:#eadcf8; color:#65359a; } .rare.r5{ background:#ffe9a3; color:#7a4b00; }
 .pet .rare{ display:table; margin:4px auto 0; }
 .rarebar{ display:flex; flex-wrap:wrap; gap:8px 16px; margin:10px 0 4px; }
+.bk.due{ background:var(--mainl); border-radius:12px; padding:10px 14px; margin:14px 0 0; }
+.bkmsg:empty{ display:none; } .bkmsg{ margin:12px 0; } .bkmsg.bad{ color:var(--no); font-weight:bold; }
+.bkt{ width:100%; border-collapse:collapse; margin:12px 0; } .bkt th,.bkt td{ text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; }
+#rtext{ font-family:monospace; font-size:16px; }
+.picks{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0 4px; } .picks .wide{ grid-column:1/-1; } .picks label{ font-size:15px; color:var(--sub); min-width:0; }
+.picks select{ display:block; width:100%; min-height:46px; margin-top:4px; padding:8px 10px; font:inherit; font-size:16px; color:var(--ink); background:#fff; border:2px solid var(--line); border-radius:12px; } .picks select:focus{ outline:none; border-color:var(--main); }
+@media(max-width:520px){ .picks{ grid-template-columns:1fr 1fr; } .picks label:last-child{ grid-column:1/-1; } }
+.none{ text-align:center; padding:30px 0; }
 .loot{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:10px 0; } .loot .item{ width:210px; cursor:default; border-color:#f0b83a; background:#fff9e6; }
 .snap{ text-align:center; margin-top:10px; } .photo img{ display:block; width:100%; max-width:340px; aspect-ratio:4/5; margin:0 auto; border-radius:12px; } .photo a.btn{ text-decoration:none; }
 .card.gift{ display:flex; align-items:center; gap:16px; border:3px solid #f0b83a; background:#fff8e2; }
@@ -146,7 +154,7 @@ button.pet:not(:disabled):hover{border-color:var(--main)}
 .wiggle{animation:wig .5s}
 @keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
 @media(max-width:640px){.room{grid-template-columns:1fr}.stage{max-width:260px;margin:0 auto;width:100%}.shop{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.mascot>div>svg{width:92px}.ga{grid-template-columns:1fr 1fr}.opts{grid-template-columns:1fr}.qword{font-size:34px}.g2{grid-template-columns:1fr}}
+@media(max-width:560px){.mascot>div>svg{width:92px}.ga{grid-template-columns:repeat(2,minmax(0,1fr))}.pet .rare{white-space:normal}.opts{grid-template-columns:1fr}.qword{font-size:34px}.g2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1044,8 +1052,115 @@ function choosePet(){
   topbar();
   $app.innerHTML = `<div class="card"><h2>選一位陪你背單字的夥伴</h2>
     <div class="pick">${Object.keys(PARTNER).map(k => `<button class="tile" data-p="${k}">${petSVG(PARTNER[k],'happy')}<b>${KINDS[k].t}</b><span class="muted">答對得到${KINDS[k].food} ${KINDS[k].i}</span></button>`).join('')}</div>
-    <p class="muted">之後可以在首頁換夥伴，點心數量和進度都不會不見。</p></div>`;
+    <p class="muted">之後可以在首頁換夥伴，點心數量和進度都不會不見。</p>${db.pet ? '' : '<div class="row"><span>以前在別的裝置練過？</span><button class="btn ghost" id="backup">從備份還原</button></div>'}</div>`;
+  const bk = document.getElementById('backup'); if(bk) bk.onclick = backupPage;
   document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { db.pet = b.dataset.p; db.buddy = null; save(); home(); });
+}
+
+// ---------- 備份與還原（只在這台裝置上產生，不會上傳，也沒有姓名） ----------
+// 備份碼：PAW1.（壓縮）或 PAW0.（舊瀏覽器，沒壓縮）＋內容。備份檔裡面就是同一串備份碼。
+const UNDO_STORE = 'pawVocab.undo';
+const CODE_HEAD = /PAW([01])\.([A-Za-z0-9_-]+)/;
+const b64 = u8 => { let t = ''; for(let i = 0; i < u8.length; i += 8192) t += String.fromCharCode(...u8.subarray(i, i + 8192)); return btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const unb64 = t => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+const zip = (u8, S, way) => new Response(new Blob([u8]).stream().pipeThrough(new S(way))).arrayBuffer().then(b => new Uint8Array(b));
+async function makeCode(){
+  const { known, repQueue, backup, ...rest } = db;
+  const data = { ...rest, known: WORDS.map((_, i) => known[i] === 1 ? '1' : known[i] === 0 ? '0' : '.').join('') };
+  const u8 = new TextEncoder().encode(JSON.stringify({ app: 'pawVocab', at: Date.now(), data }));
+  if(typeof CompressionStream === 'function') try{ return 'PAW1.' + b64(await zip(u8, CompressionStream, 'gzip')); }catch(e){}
+  return 'PAW0.' + b64(u8);
+}
+async function readCode(text){   // 讀不懂就丟出錯誤，訊息直接給學生看
+  const m = CODE_HEAD.exec(String(text).replace(/\s+/g, ''));
+  if(!m) throw new Error('這不是單字動物所的備份，請再檢查一次。');
+  if(m[1] === '1' && typeof DecompressionStream !== 'function') throw new Error('這個瀏覽器太舊，讀不了這份備份，請更新瀏覽器或換一台裝置。');
+  let o; try{ let u8 = unb64(m[2]); if(m[1] === '1') u8 = await zip(u8, DecompressionStream, 'gzip'); o = JSON.parse(new TextDecoder().decode(u8)); }catch(e){}
+  if(!o || o.app !== 'pawVocab' || !o.data) throw new Error('備份不完整，可能少複製了一段，請重新複製或改用備份檔。');
+  return { at: +o.at || 0, db: cleanDb(o.data) };
+}
+function cleanDb(d){   // 只收看得懂的內容，壞掉的欄位略過
+  const out = blank(), int = (v, max) => Math.max(0, Math.min(max, Math.floor(+v) || 0)), obj = v => v && typeof v === 'object' ? v : {};
+  const pet = k => /^\d+$/.test(k) && +k < PETS.length, grp = k => { const m = /^([1-5])-(\d+)$/.exec(k); return m && +m[2] < GROUPS[m[1] - 1].length; };
+  const each = (src, ok, f) => Object.keys(obj(src)).filter(ok).forEach(k => f(k, src[k]));
+  if(PARTNER[d.pet]) out.pet = d.pet;
+  out.treats = int(d.treats, 1e6); out.petCount = int(d.petCount, 1e6);
+  each(d.best, grp, (k, v) => { out.best[k] = int(v, 100); });
+  each(d.won, grp, k => { out.won[k] = 1; });
+  [...String(d.known || '')].slice(0, WORDS.length).forEach((c, i) => { if(c === '1' || c === '0') out.known[i] = +c; });
+  out.wrong = [...new Set(Array.isArray(d.wrong) ? d.wrong : [])].filter(i => Number.isInteger(i) && WORDS[i]);
+  each(d.reported, k => WORDS[k], k => { out.reported[k] = 1; });
+  each(d.pets, pet, (k, v) => { out.pets[k] = int(v, 1e4) || 1; });
+  each(d.feeds, pet, (k, v) => { out.feeds[k] = int(v, 1e6); });
+  each(d.closet, pet, (k, v) => each(v, itemOf, id => { (out.closet[k] = out.closet[k] || {})[id] = 1; }));
+  each(d.wear, pet, (k, v) => { out.wear[k] = {}; Object.values(obj(v)).map(itemOf).filter(Boolean).forEach(it => { out.wear[k][it.slot] = it.id; }); });
+  each(d.chests, k => /^[1-5]$/.test(k), (k, v) => { out.chests[k] = int(v, 4); });
+  if(d.buddy != null && pet(String(d.buddy)) && out.pets[d.buddy]) out.buddy = +d.buddy;
+  return out;
+}
+const wonCount = o => Object.keys(o.won).length;
+const petTotal = o => Object.keys(o.pets).length;
+const knownTotal = o => Object.values(o.known).filter(v => v === 1).length;
+const dayText = t => { const d = new Date(t); return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; };
+function backupLine(){   // 首頁的一行提醒
+  const n = wonCount(db), b = db.backup;
+  if(!b) return n >= 3 ? `<p class="bk due">💾 已經過了 ${n} 組，還沒有備份過，要不要先存一份？</p>` : '';
+  const more = n - b.won;
+  return more >= 5 ? `<p class="bk due">💾 上次備份之後，又過了 ${more} 組，可以再備份一次了。</p>` : `<p class="muted">💾 上次備份：${dayText(b.at)}</p>`;
+}
+const backed = () => { db.backup = { at: Date.now(), won: wonCount(db) }; save(); };
+const undoCopy = () => { try{ return JSON.parse(localStorage.getItem(UNDO_STORE)); }catch(e){ return null; } };
+function backupPage(){
+  topbar();
+  const has = !!db.pet, undo = undoCopy();
+  $app.innerHTML = `<div class="card"><div class="row"><button class="btn ghost small" id="back">← 返回</button><h2 style="margin:0">備份與還原</h2></div>
+      <p class="muted">換手機、換電腦，或怕紀錄不見，都可以用。備份裡有分數、已會的字、錯字本、動物、裝扮和點心，沒有姓名，也不會上傳。</p></div>
+    ${has ? `<div class="card"><h2>1. 備份</h2><p>存一份帶走，選一種方法就好。</p>
+      <div class="row"><button class="btn" id="bfile">存成檔案</button><button class="btn ghost" id="bcopy">複製備份碼</button><button class="btn ghost" id="bshare" hidden>傳到別的地方</button></div>
+      <p class="muted">備份碼可以貼到自己的雲端硬碟、記事本或通訊軟體。</p><p class="bkmsg" id="bmsg" role="status"></p></div>` : ''}
+    <div class="card"><h2>${has ? '2. ' : ''}還原</h2><p>選備份檔，或貼上備份碼。會先給你看內容，確定了才會換過去。</p>
+      <div class="row"><button class="btn ${has ? 'ghost' : ''}" id="rfile">選擇備份檔</button><input type="file" id="rinput" accept=".txt,text/plain" hidden></div>
+      <label class="note">或把備份碼貼在這裡<textarea id="rtext" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="PAW1. 開頭的一長串文字"></textarea></label>
+      <div class="row" style="margin-top:10px"><button class="btn ghost" id="rread">讀取備份碼</button></div>
+      <p class="bkmsg" id="rmsg" role="alert"></p><div id="rview"></div></div>
+    ${undo && undo.db ? `<div class="card"><h2>復原</h2><p>${dayText(undo.at)} 還原過一次。如果換錯了，可以回到還原之前的紀錄（過關 ${wonCount(undo.db)} 組、動物 ${petTotal(undo.db)} 隻）。</p><button class="btn ghost" id="undo">回到還原之前</button></div>` : ''}`;
+  const $ = id => document.getElementById(id), say = (id, t, bad) => { $(id).textContent = t; $(id).classList.toggle('bad', !!bad); };
+  $('back').onclick = () => db.pet ? home() : choosePet();
+  if(has){
+    const day = new Date(), name = `單字動物所備份-${day.getFullYear()}${String(day.getMonth()+1).padStart(2,'0')}${String(day.getDate()).padStart(2,'0')}.txt`;
+    const asFile = code => new File([code], name, { type: 'text/plain' });
+    let ready = null; makeCode().then(c => { ready = c; try{ if(navigator.canShare && navigator.canShare({ files: [asFile(c)] }) && $('bshare')) $('bshare').hidden = false; }catch(e){} });   // 先做好，按下去才不會被瀏覽器擋
+    $('bfile').onclick = async () => { const url = URL.createObjectURL(asFile(ready || await makeCode())), a = document.createElement('a');
+      a.href = url; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+      backed(); say('bmsg', `檔案「${name}」已經開始下載。如果沒看到檔案，請改用「複製備份碼」。`); };
+    $('bcopy').onclick = async () => { const code = ready || await makeCode(); let ok = false;
+      try{ await navigator.clipboard.writeText(code); ok = true; }catch(e){
+        const t = document.createElement('textarea'); t.value = code; t.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(t); t.select(); try{ ok = document.execCommand('copy'); }catch(e2){} t.remove(); }
+      if(ok) backed(); say('bmsg', ok ? '備份碼已經複製，請貼到一個找得到的地方。' : '這個瀏覽器不能複製，請改用「存成檔案」。', !ok); };
+    $('bshare').onclick = () => navigator.share({ files: [asFile(ready)] }).then(() => { backed(); say('bmsg', '傳出去了，備份完成。'); }).catch(() => {});
+  }
+  const show = async text => {
+    $('rview').innerHTML = ''; say('rmsg', '');
+    let r; try{ r = await readCode(text); }catch(e){ say('rmsg', e.message, true); return; }
+    const rows = [['過關組數', wonCount], ['動物', petTotal], ['已會的字', knownTotal], ['點心', o => o.treats]], less = has && wonCount(r.db) < wonCount(db);
+    $('rview').innerHTML = `<table class="bkt"><thead><tr><th></th><th>備份</th>${has ? '<th>這台裝置</th>' : ''}</tr></thead><tbody>
+      <tr><td>時間</td><td>${r.at ? dayText(r.at) : '不明'}</td>${has ? '<td>現在</td>' : ''}</tr>
+      ${rows.map(([t, f]) => `<tr><td>${t}</td><td>${f(r.db)}</td>${has ? `<td>${f(db)}</td>` : ''}</tr>`).join('')}</tbody></table>
+      ${has ? `<p class="bkmsg ${less ? 'bad' : ''}">${less ? '這台裝置練得比備份多！' : ''}還原之後，這台裝置現在的紀錄會被備份換掉，兩邊不會加在一起。</p>` : ''}
+      <div class="row"><button class="btn" id="rok">${less ? '還是要用備份換掉' : '用這份備份'}</button><button class="btn ghost" id="rno">不要</button></div>`;
+    $('rno').onclick = () => { $('rview').innerHTML = ''; $('rtext').value = ''; };
+    $('rok').onclick = () => {
+      if(has) try{ localStorage.setItem(UNDO_STORE, JSON.stringify({ at: Date.now(), db })); }catch(e){}
+      const queue = db.repQueue;   // 還沒送出的題目回報留著
+      db = r.db; db.repQueue = queue; db.backup = { at: r.at, won: wonCount(db) }; save();
+      db.pet ? home() : choosePet(); scrollTo(0, 0);
+    };
+    $('rview').scrollIntoView({ block: 'nearest' });
+  };
+  $('rfile').onclick = () => $('rinput').click();
+  $('rinput').onchange = async () => { const f = $('rinput').files[0]; $('rinput').value = ''; if(!f) return; if(f.size > 1e6){ say('rmsg', '這不是單字動物所的備份，請再檢查一次。', true); return; } show(await f.text()); };
+  $('rread').onclick = () => show($('rtext').value);
+  if($('undo')) $('undo').onclick = () => { const queue = db.repQueue; db = Object.assign(blank(), undo.db); db.repQueue = queue; localStorage.removeItem(UNDO_STORE); save(); db.pet ? home() : choosePet(); scrollTo(0, 0); };
 }
 
 // ---------- 首頁 ----------
@@ -1062,14 +1177,17 @@ function home(){
       <button class="btn ghost" id="wrong">錯字本（${db.wrong.length}）</button>
       <button class="btn ghost" id="album">動物圖鑑（${petsGot}/${WILDS.length}）</button>
       <button class="btn ghost" id="swap">換夥伴</button>
+      <button class="btn ghost" id="backup">備份與還原</button>
       <button class="btn ghost small right" id="reset">清除紀錄</button></div>
+      ${backupLine()}
       <p class="muted">紀錄只存在這台裝置的瀏覽器裡，不記錄姓名、不會上傳${canReport() ? '；只有你按「回報」的題目會傳給老師，也不含姓名' : ''}。</p></div>`;
   document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => levelPage(+b.dataset.l));
   document.getElementById('wrong').onclick = wrongPage;
   document.getElementById('album').onclick = album;
   document.getElementById('care').onclick = () => room(petIdx(partner()), home);
   document.getElementById('swap').onclick = choosePet;
-  document.getElementById('reset').onclick = () => { if(confirm('確定要清除這台裝置上所有的練習紀錄、錯字本、動物和裝扮嗎？')){ db = blank(); save(); choosePet(); } };
+  document.getElementById('backup').onclick = backupPage;
+  document.getElementById('reset').onclick = () => { if(confirm('確定要清除這台裝置上所有的練習紀錄、錯字本、動物和裝扮嗎？清除之後，只能用備份找回來。')){ db = blank(); save(); choosePet(); } };
 }
 
 // ---------- 級別頁 ----------
@@ -1285,17 +1403,31 @@ function wrongPage(){
 }
 
 // ---------- 動物圖鑑 ----------
+const albumView = { show: 'all', kind: '', rare: '' };   // 篩選的選擇，從房間回來還在；重新整理就回到全部
 function album(){
   topbar();
   const cell = (p,k) => { const got = db.pets[k]; return `<button class="pet ${got?'':'locked'} ${p.k === 'legend' ? 'legendary' : ''}" ${got?`data-k="${k}"`:'disabled'}>${petSVG(p, !got ? 'normal' : loveLv(k)>=3 ? 'love' : 'happy', !got)}<small>${got ? `<b>${p.n}${got>1?` ×${got}`:''}</b><span class="muted">${p.b}</span><span>${'💛'.repeat(loveLv(k))}${'🤍'.repeat(3-loveLv(k))}</span>` : `<b>？？？</b><span class="muted">${k === LEGEND ? `集滿其他 ${WILDS.length - 1} 隻才會現身` : p.lv ? `第 ${p.lv} 級全部過關才會現身` : isPartner(k) ? '到首頁「換夥伴」選牠' : '還沒遇見'}</span>`}${rareTag(p)}</small></button>`; };
-  const parts = Object.keys(KINDS).map(kd => { const ks = PETS.map((_, k) => k).filter(k => PETS[k].k === kd);
-    return `<h3 class="kd">${KINDS[kd].t} <span class="muted">${ks.filter(k => db.pets[k]).length} / ${ks.length}</span></h3><div class="grid ga">${ks.map(k => cell(PETS[k], k)).join('')}</div>`; }).join('');
+  const V = albumView, pass = k => (V.show === 'all' || !!db.pets[k] === (V.show === 'got')) && (!V.rare || PETS[k].r === +V.rare);
+  const mine = PETS.map((_, k) => k).filter(k => db.pets[k]);
+  const opt = (v, t, now) => `<option value="${v}"${String(v) === String(now) ? ' selected' : ''}>${t}</option>`;
+  const picks = `<div class="picks">
+      <label class="wide">我的動物<select id="jump"><option value="">已收集 ${mine.length} 隻，選一隻去看牠</option>${Object.keys(KINDS).map(kd => { const ks = mine.filter(k => PETS[k].k === kd);
+        return ks.length ? `<optgroup label="${KINDS[kd].t}（${ks.length}）">${ks.map(k => `<option value="${k}">${PETS[k].n}｜${PETS[k].b} ${'★'.repeat(PETS[k].r)}</option>`).join('')}</optgroup>` : ''; }).join('')}</select></label>
+      <label>顯示<select data-v="show">${opt('all', '全部', V.show)}${opt('got', '已收集', V.show)}${opt('not', '還沒遇見', V.show)}</select></label>
+      <label>種類<select data-v="kind">${opt('', '全部種類', V.kind)}${Object.keys(KINDS).map(kd => opt(kd, KINDS[kd].t, V.kind)).join('')}</select></label>
+      <label>稀有度<select data-v="rare">${opt('', '全部稀有度', V.rare)}${[1,2,3,4,5].map(r => opt(r, '★'.repeat(r) + ' ' + RARE_NAME[r], V.rare)).join('')}</select></label></div>`;
+  const parts = Object.keys(KINDS).filter(kd => !V.kind || V.kind === kd).map(kd => { const all = PETS.map((_, k) => k).filter(k => PETS[k].k === kd && (!V.rare || PETS[k].r === +V.rare)), ks = all.filter(pass);
+    return !ks.length ? '' : `<h3 class="kd">${KINDS[kd].t} <span class="muted">${all.filter(k => db.pets[k]).length} / ${all.length}</span></h3><div class="grid ga">${ks.map(k => cell(PETS[k], k)).join('')}</div>`; }).join('');
   $app.innerHTML = `<div class="card"><div class="row"><button class="btn ghost small" id="back">← 回首頁</button><h2 style="margin:0">動物圖鑑｜${metWilds()} / ${WILDS.length}</h2><span class="muted">夥伴 ${PETS.filter((_, k) => isPartner(k) && db.pets[k]).length} / 5　神獸 ${PETS.filter((p, k) => p.lv && db.pets[k]).length} / 5</span></div>
     <p class="muted">每一組第一次拿到 80 分以上，就會隨機來一隻還沒收集到的動物；同一組重複練習不會再來。整級 50 組都過關，會有神獸現身。點一隻動物，可以餵牠、幫牠打扮。</p>
     <div class="rarebar">${[1,2,3,4,5].map(r => { const a = PETS.map((_, k) => k).filter(k => PETS[k].r === r); return `<span>${rareTag({r})} ${a.filter(k => db.pets[k]).length} / ${a.length}</span>`; }).join('')}</div>
-    ${parts}</div>`;
+    ${picks}
+    ${parts || `<p class="none">${V.show === 'not' ? '這裡的動物都收集到了！' : '這裡還沒有收集到的動物，再練幾組看看。'}</p>`}</div>`;
+  const visit = k => { const y = scrollY; room(k, () => { album(); scrollTo(0, y); }); scrollTo(0, 0); };
+  document.getElementById('jump').onchange = e => { if(e.target.value !== '') visit(+e.target.value); };
+  document.querySelectorAll('[data-v]').forEach(s => s.onchange = () => { const f = s.dataset.v, y = scrollY; V[f] = s.value; album(); scrollTo(0, y); document.querySelector(`[data-v="${f}"]`).focus({ preventScroll: true }); });
   document.getElementById('back').onclick = home;
-  document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => room(+b.dataset.k, album));
+  document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => visit(+b.dataset.k));
 }
 
 moveOldCloset();
